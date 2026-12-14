@@ -1,0 +1,1917 @@
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #f3f6fa;
+
+    color: #333;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   BARRA SUPERIOR
+===================================================== */
+
+.barra-superior {
+    width: 100%;
+
+    min-height: 70px;
+
+    background: #ffffff;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 22px;
+
+    gap: 18px;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.10);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   ZONA IZQUIERDA
+===================================================== */
+
+.zona-izquierda {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    flex-shrink: 0;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BOTÓN MENÚ
+===================================================== */
+
+.boton-menu {
+    width: 42px;
+    height: 42px;
+
+    min-width: 42px;
+
+    border: none;
+
+    background: #1e90ff;
+
+    color: white;
+
+    border-radius: 7px;
+
+    font-size: 22px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.boton-menu:hover {
+    background: #0f7fee;
+}
+
+.boton-menu:active {
+    transform: scale(0.96);
+}
+
+
+/* =====================================================
+   BOTONES DE ACCIÓN
+===================================================== */
+
+.boton-accion {
+    border: none;
+
+    background: #1e90ff;
+
+    color: white;
+
+    padding: 10px 15px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    white-space: nowrap;
+}
+
+.boton-accion:hover {
+    background: #0f7fee;
+
+    transform: translateY(-1px);
+}
+
+.boton-accion:active {
+    transform: scale(0.97);
+}
+
+.boton-accion:disabled {
+    opacity: 0.6;
+
+    cursor: wait;
+
+    transform: none;
+}
+
+
+/* =====================================================
+   COPE
+===================================================== */
+
+.contenedor-cope {
+    position: relative;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+}
+
+.boton-cope {
+    min-width: 110px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================================
+   MENÚ COPE
+===================================================== */
+
+.menu-cope {
+    position: absolute;
+
+    top: calc(100% + 8px);
+
+    left: 0;
+
+    width: 160px;
+
+    max-width: calc(100vw - 20px);
+
+    background: white;
+
+    border: 1px solid #d9d9d9;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.15);
+
+    padding: 6px;
+
+    display: none;
+
+    z-index: 9999;
+}
+
+.menu-cope.activo {
+    display: block;
+}
+
+
+/* =====================================================
+   OPCIONES COPE
+===================================================== */
+
+.opcion-cope {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: white;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.opcion-cope:hover {
+    background: #eaf3ff;
+
+    color: #0066cc;
+}
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+.buscador {
+    height: 42px;
+
+    flex: 1;
+
+    width: 100%;
+
+    max-width: 520px;
+
+    min-width: 180px;
+
+    display: flex;
+
+    align-items: center;
+
+    background: #f4f6f8;
+
+    border: 1px solid #d9dee4;
+
+    border-radius: 8px;
+
+    padding: 0 13px;
+
+    overflow: hidden;
+}
+
+.icono-busqueda {
+    font-size: 17px;
+
+    margin-right: 8px;
+
+    flex-shrink: 0;
+}
+
+.buscador input {
+    width: 100%;
+
+    min-width: 0;
+
+    border: none;
+
+    outline: none;
+
+    background: transparent;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   ZONA DERECHA
+===================================================== */
+
+.zona-derecha {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 12px;
+
+    margin-left: auto;
+
+    flex-shrink: 0;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BOTÓN EDITAR
+===================================================== */
+
+.boton-editar {
+    border: none;
+
+    background: #1e90ff;
+
+    color: white;
+
+    padding: 10px 15px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+
+    white-space: nowrap;
+}
+
+.boton-editar:hover {
+    background: #0f7fee;
+
+    transform: translateY(-1px);
+}
+
+.boton-editar:active {
+    transform: scale(0.97);
+}
+
+
+/* =====================================================
+   BOTÓN GUARDAR
+===================================================== */
+
+.boton-editar.modo-guardar {
+    background: #198754;
+}
+
+.boton-editar.modo-guardar:hover {
+    background: #157347;
+}
+
+
+/* =====================================================
+   USUARIO
+===================================================== */
+
+.zona-usuario {
+    position: relative;
+
+    flex-shrink: 0;
+}
+
+.boton-usuario {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    border: none;
+
+    background: #eeeeee;
+
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    overflow: hidden;
+
+    transition: 0.2s;
+}
+
+.boton-usuario:hover {
+    background: #dfe5eb;
+}
+
+.imagen-usuario {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    display: block;
+}
+
+
+/* =====================================================
+   MENÚ USUARIO
+===================================================== */
+
+.menu-usuario {
+    display: none;
+
+    position: absolute;
+
+    top: 54px;
+
+    right: 0;
+
+    width: 220px;
+
+    max-width: calc(100vw - 20px);
+
+    background: white;
+
+    border-radius: 10px;
+
+    padding: 15px;
+
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.18);
+
+    border: 1px solid #e5e7eb;
+
+    z-index: 2000;
+}
+
+.menu-usuario.activo {
+    display: block;
+}
+
+
+/* =====================================================
+   NOMBRE USUARIO
+===================================================== */
+
+.nombre-usuario {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    margin-bottom: 12px;
+
+    padding: 5px;
+
+    min-width: 0;
+}
+
+.nombre-usuario strong {
+    font-size: 15px;
+
+    color: #222;
+
+    word-wrap: break-word;
+}
+
+.nombre-usuario span {
+    font-size: 12px;
+
+    color: #777;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   BOTÓN CERRAR SESIÓN
+===================================================== */
+
+.btn-cerrar-sesion {
+    width: 100%;
+
+    border: none;
+
+    background: #dc3545 !important;
+
+    color: white !important;
+
+    text-align: center !important;
+
+    padding: 10px;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #bb2d3b !important;
+
+    transform: translateY(-1px);
+}
+
+
+/* =====================================================
+   LOGO EMPRESA
+===================================================== */
+
+.logo-empresa {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin-left: 3px;
+
+    flex-shrink: 0;
+}
+
+.logo-empresa img {
+    width: 90px;
+
+    max-width: 100%;
+
+    height: auto;
+
+    object-fit: contain;
+
+    display: block;
+}
+
+
+/* =====================================================
+   MENÚ LATERAL
+===================================================== */
+
+.menu-lateral {
+    position: fixed;
+
+    left: -270px;
+
+    top: 70px;
+
+    width: 260px;
+
+    height: calc(100vh - 70px);
+
+    height: calc(100dvh - 70px);
+
+    background: #ffffff;
+
+    box-shadow:
+        4px 0 15px rgba(0, 0, 0, 0.12);
+
+    padding: 20px;
+
+    transition: left 0.3s ease;
+
+    z-index: 900;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+}
+
+.menu-lateral.activo {
+    left: 0;
+}
+
+
+/* =====================================================
+   TÍTULO MENÚ
+===================================================== */
+
+.titulo-menu {
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #1e90ff;
+
+    margin-bottom: 20px;
+
+    text-align: center;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   ITEMS DEL MENÚ
+   TODOS LOS BOTONES SON AZULES
+===================================================== */
+
+.menu-lateral button {
+    width: 100%;
+
+    border: 1px solid #0d6fd6;
+
+    background: #1e90ff;
+
+    color: white;
+
+    padding: 13px;
+
+    text-align: center;
+
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+.menu-lateral button:hover {
+    background: #0f7fee;
+
+    color: white;
+
+    transform: translateX(3px);
+
+    box-shadow:
+        0 3px 8px rgba(30, 144, 255, 0.30);
+}
+
+
+/* =====================================================
+   BOTÓN ACTIVO
+===================================================== */
+
+.menu-lateral button.activo {
+    background: #0f5fbf;
+
+    color: white;
+
+    border-color: #0a4f9f;
+
+    font-weight: bold;
+
+    box-shadow:
+        inset 0 0 0 2px rgba(255, 255, 255, 0.25),
+        0 3px 8px rgba(15, 95, 191, 0.25);
+}
+
+
+/* =====================================================
+   CLICK
+===================================================== */
+
+.menu-lateral button:active {
+    transform: scale(0.98);
+}
+
+
+/* =====================================================
+   ESTADO DEL FILTRO
+===================================================== */
+
+.zona-filtro {
+    width: 100%;
+
+    padding: 10px 25px;
+
+    background: white;
+
+    border-bottom: 1px solid #e1e5e9;
+
+    min-width: 0;
+}
+
+#estadoFiltro {
+    color: #666;
+
+    font-size: 13px;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   CONTENEDOR DE TABLAS
+===================================================== */
+
+.contenedor-tablas {
+    width: 100%;
+
+    padding: 25px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+
+    align-items: start;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   TARJETAS
+===================================================== */
+
+.tarjeta-tabla {
+    width: 100%;
+
+    min-width: 0;
+
+    background: white;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 3px 12px rgba(0, 0, 0, 0.08);
+
+    overflow: hidden;
+
+    transition:
+        transform 0.2s,
+        box-shadow 0.2s,
+        opacity 0.2s;
+}
+
+.tarjeta-tabla:hover {
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.12);
+}
+
+.tarjeta-tabla.grande {
+    grid-column: span 2;
+}
+
+
+/* =====================================================
+   ENCABEZADO TABLA
+===================================================== */
+
+.encabezado-tabla {
+    min-height: 50px;
+
+    background: #1e90ff;
+
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 10px 14px;
+
+    min-width: 0;
+}
+
+.encabezado-tabla h3 {
+    flex: 1;
+
+    min-width: 0;
+
+    font-size: 14px;
+
+    margin: 0;
+
+    line-height: 1.3;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   CONTROL DE ARRASTRE
+===================================================== */
+
+.control-arrastre {
+    font-size: 20px;
+
+    cursor: grab;
+
+    user-select: none;
+
+    letter-spacing: -3px;
+
+    padding: 5px;
+
+    border-radius: 5px;
+
+    flex-shrink: 0;
+}
+
+.control-arrastre:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.control-arrastre:active {
+    cursor: grabbing;
+}
+
+
+/* =====================================================
+   TABLA ARRASTRÁNDOSE
+===================================================== */
+
+.tarjeta-tabla.arrastrando {
+    opacity: 0.45;
+
+    transform: scale(0.98);
+}
+
+
+/* =====================================================
+   ZONA DONDE SE PUEDE SOLTAR
+===================================================== */
+
+.tarjeta-tabla.zona-soltar {
+    outline: 3px dashed #1e90ff;
+
+    outline-offset: 3px;
+
+    transform: scale(1.01);
+}
+
+
+/* =====================================================
+   BOTÓN MINIMIZAR
+===================================================== */
+
+.btn-minimizar {
+    width: 28px;
+
+    height: 28px;
+
+    min-width: 28px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, 0.2);
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    flex-shrink: 0;
+
+    transition: 0.2s;
+}
+
+.btn-minimizar:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+
+/* =====================================================
+   CONTENIDO TABLA
+===================================================== */
+
+.contenido-tabla {
+    width: 100%;
+
+    padding: 15px;
+
+    overflow-x: auto;
+
+    overflow-y: visible;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   TABLAS
+===================================================== */
+
+table {
+    width: 100%;
+
+    min-width: 500px;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+th {
+    background: #eaf4ff;
+
+    color: #145a91;
+
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 10px;
+
+    border: 1px solid #d7e3ef;
+
+    text-align: center;
+
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: 0.2s;
+}
+
+tbody tr:hover {
+    background: #f2f8ff;
+}
+
+.fila-total {
+    font-weight: bold;
+
+    background: #f5f7fa;
+}
+
+
+/* =====================================================
+   CELDAS EDITABLES
+===================================================== */
+
+.celda-editable {
+    background: #fff8d6 !important;
+
+    outline: 2px dashed #1e90ff;
+
+    cursor: text;
+
+    min-width: 50px;
+}
+
+.celda-editable:hover {
+    background: #fff3b5 !important;
+}
+
+.celda-editable:focus {
+    background: white !important;
+
+    outline: 2px solid #1e90ff;
+}
+
+
+/* =====================================================
+   NOTIFICACIÓN
+===================================================== */
+
+.notificacion {
+    position: fixed;
+
+    right: 25px;
+
+    bottom: 25px;
+
+    max-width: calc(100vw - 40px);
+
+    background: #1e90ff;
+
+    color: white;
+
+    padding: 13px 20px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.20);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(20px);
+
+    transition: 0.3s;
+
+    z-index: 9999;
+
+    word-wrap: break-word;
+}
+
+.notificacion.mostrar {
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+   1400PX EN ADELANTE
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .barra-superior {
+        min-height: 76px;
+
+        padding: 0 30px;
+
+        gap: 22px;
+    }
+
+    .boton-menu {
+        width: 46px;
+        height: 46px;
+
+        min-width: 46px;
+    }
+
+    .boton-accion,
+    .boton-editar {
+        padding: 11px 17px;
+
+        font-size: 15px;
+    }
+
+    .boton-usuario {
+        width: 48px;
+        height: 48px;
+
+        min-width: 48px;
+    }
+
+    .logo-empresa img {
+        width: 105px;
+    }
+
+    .buscador {
+        height: 44px;
+
+        max-width: 650px;
+    }
+
+    .contenedor-tablas {
+        padding: 30px;
+
+        gap: 25px;
+    }
+
+    .encabezado-tabla {
+        min-height: 55px;
+
+        padding: 11px 16px;
+    }
+
+    .encabezado-tabla h3 {
+        font-size: 15px;
+    }
+
+    table {
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   LAPTOP / PANTALLA MEDIANA
+   1101PX - 1399PX
+===================================================== */
+
+@media (max-width: 1399px) and (min-width: 1101px) {
+
+    .contenedor-tablas {
+        grid-template-columns:
+            repeat(3, minmax(250px, 1fr));
+    }
+}
+
+
+/* =====================================================
+   TABLET GRANDE
+   HASTA 1100PX
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .contenedor-tablas {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        padding: 20px;
+
+        gap: 18px;
+    }
+
+    .tarjeta-tabla.grande {
+        grid-column: span 2;
+    }
+
+    .buscador {
+        max-width: 400px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+   HASTA 800PX
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .barra-superior {
+        flex-wrap: wrap;
+
+        height: auto;
+
+        min-height: 70px;
+
+        padding: 10px;
+
+        gap: 8px;
+    }
+
+    .zona-izquierda {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    .boton-accion {
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    .boton-cope {
+        min-width: 90px;
+    }
+
+    .zona-derecha {
+        gap: 7px;
+    }
+
+    .boton-editar {
+        padding: 8px 10px;
+
+        font-size: 12px;
+    }
+
+    .boton-usuario {
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+    }
+
+    .logo-empresa img {
+        width: 70px;
+    }
+
+    .buscador {
+        order: 3;
+
+        flex-basis: 100%;
+
+        width: 100%;
+
+        max-width: none;
+
+        min-width: 0;
+    }
+
+    .menu-lateral {
+        top: 70px;
+
+        width: 240px;
+
+        left: -250px;
+    }
+
+    .contenedor-tablas {
+        grid-template-columns: 1fr;
+
+        padding: 15px;
+
+        gap: 15px;
+    }
+
+    .tarjeta-tabla.grande {
+        grid-column: span 1;
+    }
+
+    .zona-filtro {
+        padding: 10px 15px;
+    }
+}
+
+
+/* =====================================================
+   CELULAR
+   HASTA 600PX
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .barra-superior {
+        padding: 8px;
+
+        gap: 7px;
+    }
+
+    .zona-izquierda {
+        gap: 5px;
+    }
+
+    .boton-menu {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+
+        font-size: 20px;
+    }
+
+    .boton-accion {
+        padding: 7px 8px;
+
+        font-size: 11px;
+
+        border-radius: 6px;
+    }
+
+    .boton-cope {
+        min-width: 75px;
+    }
+
+    .zona-derecha {
+        gap: 5px;
+    }
+
+    .boton-editar {
+        padding: 7px 8px;
+
+        font-size: 11px;
+
+        border-radius: 6px;
+    }
+
+    .boton-usuario {
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+    }
+
+    .logo-empresa {
+        display: none;
+    }
+
+    .buscador {
+        height: 38px;
+
+        padding: 0 10px;
+    }
+
+    .buscador input {
+        font-size: 12px;
+    }
+
+    .icono-busqueda {
+        font-size: 15px;
+
+        margin-right: 6px;
+    }
+
+    .menu-usuario {
+        position: fixed;
+
+        top: 60px;
+
+        right: 8px;
+
+        width: 250px;
+
+        max-width: calc(100vw - 16px);
+    }
+
+    .menu-lateral {
+        top: 0;
+
+        width: 240px;
+
+        height: 100vh;
+
+        height: 100dvh;
+
+        left: -250px;
+
+        padding: 18px 15px;
+    }
+
+    .titulo-menu {
+        font-size: 17px;
+
+        margin-bottom: 15px;
+    }
+
+    .menu-lateral button {
+        padding: 11px;
+
+        font-size: 12px;
+    }
+
+    .contenedor-tablas {
+        padding: 10px;
+
+        gap: 12px;
+    }
+
+    .contenido-tabla {
+        padding: 10px;
+    }
+
+    .encabezado-tabla {
+        min-height: 45px;
+
+        padding: 8px 10px;
+
+        gap: 6px;
+    }
+
+    .encabezado-tabla h3 {
+        font-size: 11px;
+    }
+
+    .control-arrastre {
+        font-size: 17px;
+
+        padding: 3px;
+    }
+
+    .btn-minimizar {
+        width: 25px;
+        height: 25px;
+
+        min-width: 25px;
+
+        font-size: 16px;
+    }
+
+    table {
+        min-width: 450px;
+
+        font-size: 11px;
+    }
+
+    th,
+    td {
+        padding: 7px;
+    }
+
+    .notificacion {
+        right: 10px;
+
+        bottom: 10px;
+
+        max-width: calc(100vw - 20px);
+
+        padding: 10px 14px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+   HASTA 400PX
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .barra-superior {
+        padding: 6px;
+    }
+
+    .boton-menu {
+        width: 35px;
+        height: 35px;
+
+        min-width: 35px;
+
+        font-size: 18px;
+    }
+
+    .boton-accion {
+        padding: 6px 7px;
+
+        font-size: 10px;
+    }
+
+    .boton-cope {
+        min-width: 65px;
+    }
+
+    .boton-editar {
+        padding: 6px 7px;
+
+        font-size: 10px;
+    }
+
+    .boton-usuario {
+        width: 35px;
+        height: 35px;
+
+        min-width: 35px;
+    }
+
+    .buscador {
+        height: 35px;
+
+        padding: 0 8px;
+    }
+
+    .buscador input {
+        font-size: 11px;
+    }
+
+    .icono-busqueda {
+        font-size: 14px;
+    }
+
+    .menu-lateral {
+        width: 220px;
+
+        left: -230px;
+    }
+
+    .contenedor-tablas {
+        padding: 8px;
+
+        gap: 10px;
+    }
+
+    .zona-filtro {
+        padding: 8px 10px;
+    }
+
+    #estadoFiltro {
+        font-size: 11px;
+    }
+
+    .encabezado-tabla h3 {
+        font-size: 10px;
+    }
+
+    table {
+        min-width: 400px;
+
+        font-size: 10px;
+    }
+
+    th,
+    td {
+        padding: 6px;
+    }
+
+    .notificacion {
+        font-size: 11px;
+
+        padding: 9px 12px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLA BAJA
+   CELULAR HORIZONTAL / LAPTOP PEQUEÑA
+===================================================== */
+
+@media (max-height: 600px) {
+
+    .barra-superior {
+        min-height: 58px;
+
+        padding: 7px 12px;
+    }
+
+    .boton-menu {
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+    }
+
+    .boton-usuario {
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+    }
+
+    .buscador {
+        height: 36px;
+    }
+
+    .menu-lateral {
+        top: 58px;
+
+        height: calc(100vh - 58px);
+
+        height: calc(100dvh - 58px);
+    }
+
+    .menu-lateral button {
+        padding: 8px;
+
+        margin-bottom: 5px;
+
+        font-size: 11px;
+    }
+
+    .titulo-menu {
+        margin-bottom: 10px;
+
+        font-size: 15px;
+    }
+
+    .contenedor-tablas {
+        padding: 12px;
+
+        gap: 12px;
+    }
+
+    .encabezado-tabla {
+        min-height: 42px;
+
+        padding: 7px 10px;
+    }
+
+    .contenido-tabla {
+        padding: 8px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLA MUY BAJA
+===================================================== */
+
+@media (max-height: 450px) {
+
+    .barra-superior {
+        min-height: 50px;
+
+        padding: 5px 8px;
+    }
+
+    .boton-menu {
+        width: 32px;
+        height: 32px;
+
+        min-width: 32px;
+
+        font-size: 16px;
+    }
+
+    .boton-accion,
+    .boton-editar {
+        padding: 5px 7px;
+
+        font-size: 9px;
+    }
+
+    .boton-usuario {
+        width: 32px;
+        height: 32px;
+
+        min-width: 32px;
+    }
+
+    .buscador {
+        height: 32px;
+    }
+
+    .menu-lateral {
+        top: 50px;
+
+        height: calc(100vh - 50px);
+
+        height: calc(100dvh - 50px);
+
+        padding: 10px;
+    }
+
+    .titulo-menu {
+        font-size: 13px;
+
+        margin-bottom: 7px;
+    }
+
+    .menu-lateral button {
+        padding: 6px;
+
+        margin-bottom: 3px;
+
+        font-size: 9px;
+    }
+
+    .contenedor-tablas {
+        padding: 8px;
+
+        gap: 8px;
+    }
+}
+
+
+/* =====================================================
+   PREVENIR DESBORDAMIENTO
+===================================================== */
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   EVITAR SCROLL HORIZONTAL DE LA PÁGINA
+===================================================== */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   MEJORAR EXPERIENCIA TÁCTIL
+===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .boton-menu,
+    .boton-accion,
+    .boton-cope,
+    .opcion-cope,
+    .boton-editar,
+    .boton-usuario,
+    .menu-lateral button,
+    .btn-minimizar {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .boton-menu:active,
+    .boton-accion:active,
+    .boton-editar:active,
+    .menu-lateral button:active {
+        transform: scale(.98);
+    }
+}
+
+/* =====================================================
+   BOTÓN ⋮ JUNTO A MINIMIZAR
+===================================================== */
+
+.btn-opciones-tabla {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+
+    margin-left: auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 5px;
+
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
+
+    font-size: 23px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+.btn-opciones-tabla:hover {
+    background: #fff;
+    color: #1269b0;
+}
+
+.btn-opciones-tabla:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+
+.encabezado-tabla .btn-opciones-tabla + .btn-minimizar {
+    margin-left: 0;
+}
+/* MENÚ DE OPCIONES DE EDICIÓN */
+
+/* =====================================================
+   MENÚ DE OPCIONES DE EDICIÓN
+===================================================== */
+
+.menu-opciones-edicion {
+    position: relative;
+    z-index: 100;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 15px 0 20px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #d9e1e8;
+    border-top: 4px solid #1e90ff;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.menu-opciones-edicion[hidden] {
+    display: none !important;
+}
+
+.titulo-opciones-edicion h3 {
+    margin: 0 0 6px;
+    color: #0f5fbf;
+    font-size: 18px;
+}
+
+.titulo-opciones-edicion p {
+    margin: 0 0 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.acciones-edicion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acciones-edicion button {
+    min-height: 38px;
+    padding: 10px 16px;
+    border: 1px solid #1e90ff;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f5fbf;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.acciones-edicion button:hover {
+    background: #1e90ff;
+    color: #ffffff;
+}
+
+#btnGuardarEdicion {
+    background: #198754;
+    border-color: #198754;
+    color: #ffffff;
+}
+
+#btnGuardarEdicion:hover {
+    background: #146c43;
+}
+
+#btnCancelarEdicion {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+#btnCancelarEdicion:hover {
+    background: #b02a37;
+}
+
+.acciones-edicion button:focus-visible {
+    outline: 2px solid #0f5fbf;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    .menu-opciones-edicion {
+        padding: 12px;
+    }
+
+    .acciones-edicion {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acciones-edicion button {
+        width: 100%;
+        padding: 10px 8px;
+    }
+}
+
+.titulo-opciones-edicion h3 {
+    margin: 0 0 6px;
+    color: #0f5fbf;
+}
+
+.titulo-opciones-edicion p {
+    margin: 0 0 15px;
+    color: #666;
+    font-size: 14px;
+}
+
+.acciones-edicion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.acciones-edicion button {
+    padding: 10px 16px;
+    border: 1px solid #1e90ff;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #0f5fbf;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.acciones-edicion button:hover {
+    background: #1e90ff;
+    color: #ffffff;
+}
+
+#btnGuardarEdicion {
+    background: #198754;
+    border-color: #198754;
+    color: #ffffff;
+}
+
+#btnCancelarEdicion {
+    background: #dc3545;
+    border-color: #dc3545;
+    color: #ffffff;
+}
+
+#btnGuardarEdicion:hover,
+#btnCancelarEdicion:hover {
+    filter: brightness(0.9);
+}
+
+@media (max-width: 600px) {
+    .acciones-edicion {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .acciones-edicion button {
+        padding: 10px 8px;
+    }
+}

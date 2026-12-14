@@ -1,0 +1,986 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tablas QJ Cuautla</title>
+
+    <link
+        rel="stylesheet"
+        href="css/tablas qj cuautla.css"
+    >
+</head>
+
+<body>
+
+    <!-- =====================================================
+         BARRA SUPERIOR
+    ====================================================== -->
+
+    <header class="barra-superior">
+
+        <!-- ZONA IZQUIERDA -->
+
+        <div class="zona-izquierda">
+
+            <button
+                id="btnMenu"
+                class="boton-menu"
+                type="button"
+                title="Abrir menú">
+                ☰
+            </button>
+
+            <button
+                id="btnActualizar"
+                class="boton-accion"
+                type="button"
+                title="Actualizar información">
+                ↻ Actualizar
+            </button>
+
+            <!-- FILTRO COPE -->
+
+            <div class="contenedor-cope">
+
+                <button
+                    id="btnCope"
+                    class="boton-accion boton-cope"
+                    type="button"
+                    title="Seleccionar COPE">
+                    TODOS ▾
+                </button>
+
+                <div id="menuCope" class="menu-cope">
+
+                    <button
+                        type="button"
+                        class="opcion-cope"
+                        data-cope="TODOS">
+                        Todos
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcion-cope"
+                        data-cope="DIANA">
+                        Diana
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcion-cope"
+                        data-cope="ZEPEDA">
+                        Zepeda
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcion-cope"
+                        data-cope="JOJUTLA">
+                        Jojutla
+                    </button>
+
+                    <button
+                        type="button"
+                        class="opcion-cope"
+                        data-cope="CUAUTLA">
+                        Cuautla
+                    </button>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- BUSCADOR -->
+
+        <div class="buscador">
+
+            <span class="icono-busqueda">🔍</span>
+
+            <input
+                type="text"
+                id="buscar"
+                placeholder="Buscar información..."
+                autocomplete="off"
+            >
+
+        </div>
+
+        <!-- ZONA DERECHA -->
+
+        <div class="zona-derecha">
+
+            <!-- BOTÓN EDITAR -->
+
+            <button
+                id="btnEditar"
+                class="boton-editar"
+                type="button"
+                title="Editar tablas"
+                aria-controls="menuOpcionesEdicion"
+                aria-expanded="false">
+                Editar
+            </button>
+
+            <!-- USUARIO -->
+
+            <div class="zona-usuario">
+
+                <button
+                    id="btnUsuario"
+                    class="boton-usuario"
+                    type="button"
+                    title="Usuario"
+                    aria-controls="menuUsuario"
+                    aria-expanded="false">
+
+                    <img
+                        src="imagenes/usuario-logo.avif"
+                        alt="Usuario"
+                        class="imagen-usuario"
+                    >
+
+                </button>
+
+                <!-- MENÚ USUARIO -->
+
+                <div id="menuUsuario" class="menu-usuario">
+
+                    <div class="nombre-usuario">
+
+                        <strong id="nombreUsuario">
+                            Usuario
+                        </strong>
+
+                        <span id="rolUsuario">
+                            Usuario
+                        </span>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="btn-cerrar-sesion"
+                        id="btnCerrarSesion">
+                        Cerrar sesión
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- LOGO EMPRESA -->
+
+            <div class="logo-empresa">
+
+                <img
+                    src="imagenes/telmex-logo.png"
+                    alt="Logo TELMEX"
+                >
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         MENÚ DE OPCIONES DE EDICIÓN
+
+         Se encuentra fuera de las tarjetas y del menú lateral.
+    ====================================================== -->
+
+    <div
+        id="menuOpcionesEdicion"
+        class="menu-opciones-edicion"
+        role="region"
+        aria-label="Opciones de edición"
+        hidden>
+
+        <div class="titulo-opciones-edicion">
+
+            <h3>Opciones de edición</h3>
+
+            <p>Selecciona una opcion.</p>
+
+        </div>
+
+        <div class="acciones-edicion">
+
+            <button
+                type="button"
+                id="btnEditarTexto">
+                ✏️ Editar texto
+            </button>
+
+            <button
+                type="button"
+                id="btnEditarColores">
+                🎨 Cambiar colores
+            </button>
+
+            <button
+                type="button"
+                id="btnAgregarColumna">
+                ➕ Agregar columna
+            </button>
+
+            <button
+                type="button"
+                id="btnAdministrarTablas">
+                📋 Administrar tablas
+            </button>
+
+            <button
+                type="button"
+                id="btnGuardarEdicion">
+                💾 
+                
+            </button>
+
+            <button
+                type="button"
+                id="btnCancelarEdicion">
+                ✖ Cancelar
+            </button>
+
+        </div>
+
+    </div>
+    <aside
+        id="menuLateral"
+        class="menu-lateral">
+
+        <div class="titulo-menu">
+            MENU PRINCIPAL
+        </div>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="informacion del portal.html">
+            📋 INFORMACION DEL PORTAL
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="BUSQUEDAS.html">
+            🔎 BUSQUEDAS
+        </button>
+
+        <button
+            type="button"
+            class="item-menu activo"
+            data-pagina="TABLAS QJ CUAUTLA.html">
+            📊 TABLAS QJ CUAUTLA
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="REP QPENDIENTES.html">
+            📑 REP QPENDIENTES
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="DTTV VOL.html">
+            📺 DTTV VOL
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="QJ DASHBOARD.html">
+            📈 QJ DASHBOARD
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="RESUMEN B.html">
+            📊 RESUMEN B
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="ESCALADA B.html">
+            🚨 ESCALADA B
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="PISAPLEX.html">
+            🔧 PISAPLEX
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="DASH QUEJAS.html">
+            📉 DASH QUEJAS
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="REPORTES.html">
+            📄 REPORTES
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="FTTH.html">
+            🌐 FTTH
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="FILTROS.html">
+            ⚙️ FILTROS
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="FORMATOLAYOUT.html">
+            🗂️ FORMATOLAYOUT
+        </button>
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="RESUMEN.html">
+            📋 RESUMEN
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="HISTORIAL DE DESCARGAS.html">
+            📥 HISTORIAL DE DESCARGAS
+        </button>
+
+        <button
+            type="button"
+            class="item-menu"
+            data-pagina="mapa.html">
+            🗺️ MAPA
+        </button>
+
+    </aside>
+
+
+    <!-- =====================================================
+         CONTENEDOR PRINCIPAL DE TABLAS
+    ====================================================== -->
+
+    <main
+        id="contenedorTablas"
+        class="contenedor-tablas">
+
+        <!-- TABLA 1: PENDIENTES -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="pendientes">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Pendientes COPE CUAUTLA</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 2: DILACIÓN -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="dilacion">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Rango Dilación</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Rango Dilación</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 3: REPARADOR -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="reparador">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Reparador</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Reparador</th>
+                            <th>Recibidas</th>
+                            <th>Liquidadas</th>
+                            <th>PVE</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 4: ANÁLISIS -->
+
+        <article
+            class="tarjeta-tabla grande"
+            data-id="analisis">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Análisis de Quejas</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                            <th>Atendidas</th>
+                            <th>Pendientes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 5: ASIGNADAS -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="asignadas">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Asignadas</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 6: SIN ASIGNAR -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="sin-asignar">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Sin Asignar</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Pendientes</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 7: LIBERACIÓN -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="liberacion">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Liberación</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 8: COMERCIALES -->
+
+        <article
+            class="tarjeta-tabla grande"
+            data-id="comerciales">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Comerciales</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>0 - 1</th>
+                            <th>2 - 3</th>
+                            <th>4+</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 9: CASE -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="case">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas CASE</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 10: DESAGREGACIÓN -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="desagregacion">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Desagregación</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 11: ESCALACIÓN -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="escalacion">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas Escalación</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+
+        <!-- TABLA 12: COBRE -->
+
+        <article
+            class="tarjeta-tabla"
+            data-id="cobre">
+
+            <div class="encabezado-tabla">
+
+                <span
+                    class="control-arrastre"
+                    draggable="true"
+                    title="Arrastrar tabla">
+                    ⋮⋮
+                </span>
+
+                <h3>Quejas COBRE</h3>
+
+                <button
+                    type="button"
+                    class="btn-minimizar"
+                    aria-label="Minimizar tabla">
+                    −
+                </button>
+
+            </div>
+
+            <div class="contenido-tabla">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>COPE</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </article>
+
+    </main>
+
+
+    <!-- =====================================================
+         NOTIFICACIONES
+    ====================================================== -->
+
+    <div
+        id="notificacion"
+        class="notificacion"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="js/tablas qj cuautla.js"></script>
+
+</body>
+
+</html>

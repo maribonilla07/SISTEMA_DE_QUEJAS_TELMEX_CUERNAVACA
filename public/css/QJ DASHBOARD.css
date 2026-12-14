@@ -1,0 +1,944 @@
+:root {
+    --azul: #1e90ff;
+    --azul-hover: #0f7fee;
+    --azul-oscuro: #0f5fbf;
+    --gris-fondo: #f4f4f4;
+    --blanco: #ffffff;
+    --gris-borde: #d9e1e8;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gris-fondo);
+    overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+select,
+button {
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   CONTENEDOR Y VENTANA
+===================================================== */
+
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.titulo-ventana {
+    display: none;
+}
+
+.ventana {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: var(--blanco);
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MENU LATERAL
+===================================================== */
+
+.panel-menu {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background: #fafafa;
+    border-right: 1px solid #d9d9d9;
+    padding: 14px 10px 18px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 30;
+    transition: transform 0.25s ease;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Menú oculto (botón ✕): se desliza hacia afuera */
+.panel-menu.oculto {
+    transform: translateX(-100%);
+    box-shadow: none;
+}
+
+.menu-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.menu-titulo {
+    flex: 1;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    color: #555;
+    white-space: normal;
+}
+
+.btn-cerrar-menu {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #cbd5df;
+    border-radius: 4px;
+    background: #fff;
+    color: #555;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-cerrar-menu:hover {
+    background: #e02020;
+    border-color: #e02020;
+    color: #fff;
+}
+
+.item-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    margin: 0 0 6px 0;
+    padding: 8px 10px;
+    background: var(--azul);
+    border: 1px solid #0d6fd6;
+    border-radius: 3px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        padding-left 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.item-menu:hover {
+    transform: translateX(5px);
+    padding-left: 15px;
+    background: var(--azul-hover);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.item-menu:active {
+    transform: translateX(3px) scale(0.98);
+}
+
+.item-menu.activo {
+    background: var(--azul-oscuro);
+    box-shadow: inset 0 0 0 2px #ffffff55;
+}
+
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+   (columna: encabezado arriba, área de tabla ocupa el resto)
+===================================================== */
+
+.contenido {
+    position: absolute;
+    top: 0;
+    left: 220px;
+    width: calc(100% - 220px);
+    height: 100%;
+    min-width: 0;
+    padding: 25px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: left 0.25s ease, width 0.25s ease;
+}
+
+/* Cuando el menú se oculta, el contenido ocupa todo el ancho */
+.panel-menu.oculto ~ .contenido {
+    left: 0;
+    width: 100%;
+}
+
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.encabezado-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.titulo {
+    min-width: 0;
+    font-size: 21px;
+    font-weight: bold;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Botón ☰ para volver a mostrar el menú */
+.btn-mostrar-menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #0d6fd6;
+    border-radius: 4px;
+    background: var(--azul);
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.btn-mostrar-menu:hover {
+    background: var(--azul-hover);
+}
+
+.panel-menu.oculto ~ .contenido .btn-mostrar-menu {
+    display: flex;
+}
+
+.encabezado-derecha {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+.busqueda-fija {
+    display: flex;
+    align-items: center;
+    height: 38px;
+    border: 1px solid #cbd5df;
+    border-radius: 5px;
+    background: white;
+    overflow: hidden;
+    flex-shrink: 1;
+}
+
+.btn-lupa {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    background: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-lupa:hover {
+    background: var(--azul-hover);
+}
+
+.btn-lupa:active {
+    transform: scale(0.95);
+}
+
+.btn-lupa img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.buscar {
+    width: 190px;
+    max-width: 100%;
+    height: 36px;
+    border: none;
+    outline: none;
+    padding: 0 10px;
+    font-size: 11px;
+    color: #333;
+}
+
+.buscar::placeholder {
+    color: #999;
+}
+
+
+/* =====================================================
+   USUARIO
+===================================================== */
+
+.logo-usuario {
+    position: relative;
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: visible;
+    border: 1px solid #d5d5d5;
+    background: #fafafa;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.logo-usuario:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.logo-usuario > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.menu-usuario {
+    position: absolute;
+    top: 52px;
+    right: 0;
+    width: 300px;
+    max-width: calc(100vw - 20px);
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+    padding: 26px 24px 22px;
+    z-index: 100;
+    display: none;
+    cursor: default;
+    text-align: center;
+}
+
+.menu-usuario.visible {
+    display: block;
+    animation: aparecerMenuUsuario 0.18s ease;
+}
+
+@keyframes aparecerMenuUsuario {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nombre-usuario {
+    margin-bottom: 22px;
+}
+
+.nombre-usuario strong {
+    display: block;
+    font-size: 19px;
+    font-weight: bold;
+    color: #222;
+    margin-bottom: 5px;
+}
+
+.nombre-usuario span {
+    display: block;
+    font-size: 13px;
+    color: #8a8a8a;
+    text-transform: capitalize;
+}
+
+.btn-cerrar-sesion {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #e02020;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #c01818;
+}
+
+.btn-cerrar-sesion:active {
+    transform: scale(0.98);
+}
+
+.logo-telmex {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.logo-telmex img {
+    max-height: 48px;
+    max-width: 145px;
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   AREA CENTRAL (barra + resumen + tabla)
+===================================================== */
+
+.area-contenido {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 0;
+    background: white;
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   BARRA DE HERRAMIENTAS
+===================================================== */
+
+.barra-tabla {
+    flex-shrink: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    background: #f7f9fc;
+    border: 1px solid var(--gris-borde);
+    border-radius: 5px;
+}
+
+.grupo-columna,
+.grupo-actualizacion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.barra-tabla input,
+.barra-tabla select {
+    height: 36px;
+    min-width: 130px;
+    padding: 0 9px;
+    border: 1px solid #cbd5df;
+    border-radius: 4px;
+    background: white;
+    font-size: 12px;
+    outline: none;
+}
+
+.barra-tabla input:focus,
+.barra-tabla select:focus {
+    border-color: var(--azul);
+}
+
+.barra-tabla button {
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid #0d6fd6;
+    border-radius: 4px;
+    background: var(--azul);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.barra-tabla button:hover:not(:disabled) {
+    background: var(--azul-hover);
+}
+
+.barra-tabla button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#infoTabla {
+    font-size: 11px;
+    color: #555;
+}
+
+
+/* =====================================================
+   RESUMEN (texto con <strong>)
+===================================================== */
+
+.resumen-tabla {
+    flex-shrink: 0;
+    margin-bottom: 12px;
+    padding: 9px 15px;
+    background: white;
+    border: 1px solid var(--gris-borde);
+    border-left: 3px solid var(--azul);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #777;
+}
+
+.resumen-tabla strong {
+    margin: 0 8px 0 3px;
+    font-size: 16px;
+    color: #1e70c1;
+}
+
+
+/* =====================================================
+   CONTENEDOR DE TABLA (ocupa el espacio restante)
+===================================================== */
+
+.tabla-wrapper {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    max-width: 100%;
+    min-height: 250px;
+    overflow: auto;
+    border: 1px solid #cbd5df;
+    background: white;
+    border-radius: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =====================================================
+   TABLA
+===================================================== */
+
+.tabla-dashboard {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+}
+
+.tabla-dashboard thead {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.tabla-dashboard th {
+    min-width: 110px;
+    max-width: 190px;
+    height: 42px;
+    padding: 9px 12px;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 1px solid #ffffff40;
+    border-bottom: 2px solid #0f5fbf;
+    background: #1e90ff;
+}
+
+.tabla-dashboard th.columna-azul {
+    background: #1e90ff;
+}
+
+.tabla-dashboard th.columna-amarillo {
+    background: #d9a500;
+}
+
+.tabla-dashboard th.columna-rosa {
+    background: #d65b91;
+}
+
+.tabla-dashboard td {
+    min-width: 110px;
+    max-width: 220px;
+    height: 34px;
+    padding: 7px 10px;
+    color: #333;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-right: 1px solid #e1e6eb;
+    border-bottom: 1px solid #e1e6eb;
+}
+
+.tabla-dashboard tbody tr:nth-child(even) {
+    background: #f3f7fc;
+}
+
+.tabla-dashboard tbody tr:hover {
+    background: #e1efff;
+}
+
+.tabla-dashboard td.celda-manual {
+    background: #fffde9;
+}
+
+.tabla-dashboard td.sin-registros {
+    max-width: none;
+    height: 100px;
+    padding: 25px;
+    color: #777;
+    font-size: 13px;
+    text-align: center;
+    white-space: normal;
+}
+
+
+/* =====================================================
+   SCROLL PERSONALIZADO
+===================================================== */
+
+.tabla-wrapper::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.tabla-wrapper::-webkit-scrollbar-track {
+    background: #eeeeee;
+}
+
+.tabla-wrapper::-webkit-scrollbar-thumb {
+    background: #9bbfe2;
+    border-radius: 5px;
+}
+
+.tabla-wrapper::-webkit-scrollbar-thumb:hover {
+    background: #1e90ff;
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .panel-menu {
+        width: 240px;
+    }
+
+    .contenido {
+        left: 240px;
+        width: calc(100% - 240px);
+        padding: 30px;
+    }
+
+    .item-menu {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .titulo {
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .contenido {
+        padding: 20px;
+    }
+
+    .buscar {
+        width: 160px;
+    }
+
+    .encabezado-derecha {
+        gap: 10px;
+    }
+}
+
+
+/* =====================================================
+   TABLET PEQUEÑA
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .panel-menu {
+        width: 180px;
+    }
+
+    .contenido {
+        left: 180px;
+        width: calc(100% - 180px);
+        padding: 15px;
+    }
+
+    .encabezado {
+        gap: 8px;
+    }
+
+    .encabezado-derecha {
+        gap: 7px;
+    }
+
+    .buscar {
+        width: 120px;
+    }
+
+    .logo-telmex img {
+        max-width: 100px;
+    }
+
+    .titulo {
+        font-size: 19px;
+    }
+
+    .barra-tabla {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .grupo-columna,
+    .grupo-actualizacion {
+        width: 100%;
+    }
+
+    .grupo-columna input,
+    .grupo-columna select {
+        flex: 1;
+        min-width: 100px;
+    }
+}
+
+
+/* =====================================================
+   MOVIL
+   El menú se vuelve un panel que se desliza encima del
+   contenido (el JS lo deja oculto al cargar).
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .panel-menu {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: min(280px, 82vw);
+        height: 100dvh;
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .panel-menu.oculto {
+        box-shadow: none;
+    }
+
+    .contenido,
+    .panel-menu.oculto ~ .contenido {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 15px 12px;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .encabezado {
+        flex-wrap: wrap;
+        height: auto;
+        min-height: 60px;
+        padding-bottom: 10px;
+        gap: 10px;
+    }
+
+    .encabezado-izquierda {
+        width: 100%;
+    }
+
+    .titulo {
+        font-size: 18px;
+    }
+
+    .encabezado-derecha {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .busqueda-fija {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .buscar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .logo-telmex img {
+        max-width: 90px;
+    }
+
+    .area-contenido {
+        flex: none;
+        height: auto;
+        overflow: visible;
+    }
+
+    .tabla-wrapper {
+        flex: none;
+        height: 500px;
+    }
+
+    .menu-usuario {
+        position: fixed;
+        top: 60px;
+        right: 10px;
+        width: min(300px, calc(100vw - 20px));
+    }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .grupo-columna {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grupo-columna input,
+    .grupo-columna select,
+    .grupo-columna button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .contenido {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .titulo {
+        font-size: 17px;
+    }
+
+    .menu-usuario {
+        right: 5px;
+        width: calc(100vw - 10px);
+        padding: 20px 15px;
+    }
+
+    .nombre-usuario strong {
+        font-size: 17px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLAS BAJAS
+===================================================== */
+
+@media (max-height: 500px) {
+
+    .contenido {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .encabezado {
+        min-height: 50px;
+    }
+}

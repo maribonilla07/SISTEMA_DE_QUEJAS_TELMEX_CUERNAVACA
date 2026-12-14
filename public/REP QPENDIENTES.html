@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REP QPENDIENTES</title>
+    <link rel="stylesheet" href="css/REP QPENDIENTES.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        Portal Telmex
+    </div>
+
+    <div class="ventana">
+        <nav class="panel-menu">
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a class="item-menu" href="informacion del portal.html" onclick="seleccionarMenu(this)">
+                📋 información del portal
+            </a>
+
+            <a class="item-menu" href="BUSQUEDAS.html" onclick="seleccionarMenu(this)">
+                🔎 BUSQUEDADS
+            </a>
+
+            <a class="item-menu" href="tablas qj cuautla.html" onclick="seleccionarMenu(this)">
+                📊 tablas qj cuautla
+            </a>
+
+            <a class="item-menu" href="REP QPENDIENTES.html" onclick="seleccionarMenu(this)">
+                📑 REP Qpendientes
+            </a>
+
+            <a class="item-menu" href="DTTV VOL.html" onclick="seleccionarMenu(this)">
+                📺 Dttv vol
+            </a>
+
+            <a class="item-menu" href="QJ DASHBOARD.html" onclick="seleccionarMenu(this)">
+                📈 Qj dashboard
+            </a>
+
+            <a class="item-menu" href="RESUMEN B.html" onclick="seleccionarMenu(this)">
+                📊 Resumen b
+            </a>
+
+            <a class="item-menu" href="ESCALADA B.html" onclick="seleccionarMenu(this)">
+                🚨 escalada b
+            </a>
+
+            <a class="item-menu" href="PISABLEX.html" onclick="seleccionarMenu(this)">
+                🔧 pisaplex
+            </a>
+
+            <a class="item-menu" href="DASH QUEJAS.html" onclick="seleccionarMenu(this)">
+                📉 dash quejas
+            </a>
+
+            <a class="item-menu" href="REPORTES.HTML" onclick="seleccionarMenu(this)">
+                📄 reportes
+            </a>
+
+            <a class="item-menu" href="FTTH.html" onclick="seleccionarMenu(this)">
+                🌐 ftth
+            </a>
+
+            <a class="item-menu" href="FILTROS.html" onclick="seleccionarMenu(this)">
+                ⚙️ filtros
+            </a>
+
+            <a class="item-menu" href="FORMATOLAYOUT.html" onclick="seleccionarMenu(this)">
+                🗂️ formatolayout
+            </a>
+            <a class="item-menu" href="incidencias.html" onclick="seleccionarMenu(this)">
+                ⚠️ incidencias
+            </a>
+
+            <a class="item-menu" href="HISTORIAL DE DESCARGAS.html" onclick="seleccionarMenu(this)">
+                📥 Historial de descargas
+            </a>
+
+            <a class="item-menu" href="mapa.html" onclick="seleccionarMenu(this)">
+                🗺️ mapa
+            </a>
+
+        </nav>
+
+        <div class="contenido">
+
+            <div class="encabezado">
+
+                <div>
+                    <div class="titulo">
+                        REP QPENDIENTES
+                    </div>
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+                        <button class="btn-lupa" title="Buscar" onclick="buscar()">
+                            <img src="imagenes/busqueda.jpg" alt="Buscar">
+                        </button>
+                        <input type="text" id="buscar" class="buscar" placeholder="Buscar..." onkeyup="buscar()">
+                    </div>
+
+                    <div class="logo-usuario" id="logoUsuario" title="Usuario">
+                        <img src="imagenes/usuario-logo.avif" alt="Usuario">
+                        <div class="menu-usuario" id="menuUsuario">
+                            <div class="nombre-usuario">
+                                <strong id="nombreUsuarioPortal">Usuario</strong>
+                                <span id="rolUsuarioPortal">Usuario</span>
+                            </div>
+                            <button class="btn-cerrar-sesion" id="btnCerrarSesionPortal">
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="logo-telmex" title="Telmex">
+                        <img src="imagenes/telmex-logo.png" alt="Telmex">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <main class="area-contenido" id="areaContenido">
+
+                <div class="tq-scroll">
+                    <div class="tablero-quejas">
+
+                        <!-- COLUMNA IZQUIERDA -->
+                        <div class="tq-col tq-col-izq">
+
+                            <section class="tq-bloque" id="bloque-liquidadas">
+                                <div class="tq-titulo">Quejas LIQUIDADAS</div>
+                                <table class="tq-pv" id="tblLiquidadas" data-cols="0" data-total="1" data-clases='[]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th>Total</th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-resumen">
+                                <table class="tq-pv tq-resumen" id="tblResumen" data-cols="4" data-total="0" data-clases='["","","","tq-lvr"]'>
+                                    <thead>
+                                        <tr class="tq-fecha">
+                                            <th colspan="5" id="tqFecha"></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">Area / Cope</th>
+                                            <th>Recibidas</th>
+                                            <th>Liquidadas</th>
+                                            <th>Pendientes</th>
+                                            <th>Liq vs Rec</th>
+                                        </tr>
+                                        <tr class="tq-fl">
+                                            <th><span class="tq-dd">▾</span></th>
+                                            <th><span class="tq-dd">▾</span></th>
+                                            <th><span class="tq-dd">▾</span></th>
+                                            <th><span class="tq-dd">▾</span></th>
+                                            <th><span class="tq-dd">▾</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="tq-grupo" data-grupo="1">
+                                            <th class="tq-izq"><span class="tq-menos">−</span> MORELOS</th>
+                                            <td></td><td></td><td></td><td class="tq-lvr"></td>
+                                        </tr>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td></td><td></td><td></td><td class="tq-lvr"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td></td><td></td><td></td><td class="tq-lvr"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td></td><td></td><td></td><td class="tq-lvr"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td></td><td></td><td></td><td class="tq-lvr"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total general</th>
+                                            <td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-hibernacion">
+                                <div class="tq-titulo">Quejas Hibernacion</div>
+                                <table class="tq-pv" id="tblHibernacion" data-cols="0" data-total="1" data-clases='[]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th>Total</th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-desagregacion">
+                                <div class="tq-titulo">Quejas Desagregación</div>
+                                <table class="tq-pv" id="tblDesagregacion" data-cols="0" data-total="1" data-clases='[]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th>Total</th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                        </div>
+
+                        <!-- COLUMNA CENTRAL -->
+                        <div class="tq-col tq-col-cen">
+
+                            <section class="tq-bloque" id="bloque-totales">
+                                <div class="tq-selector">
+                                    <div class="tq-controles-refresco">
+                                        <button type="button" id="btnRefrescarTablas" class="btn-refrescar-tablas" title="Actualizar todas las tablas manualmente">
+                                            <span class="icono-refrescar" aria-hidden="true">🔄</span>
+                                            <span class="texto-refrescar">Actualizar tablas</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="tq-analisis">*ANALISIS DE QUEJAS*</div>
+                                <div class="tq-titulo">Quejas TOTALES</div>
+                                <table class="tq-pv" id="tblTotales" data-cols="10" data-total="1" data-clases='["tq-g", "tq-g", "tq-g", "tq-g", "tq-y", "tq-y", "tq-y", "tq-o", "tq-r", "tq-r"]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>Cuenta de TELEFONO</th>
+                                            <th colspan="11" class="tq-izq">Etiquetas de columna <span class="tq-dd">▾</span></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th class="tq-g">0</th>
+                                            <th class="tq-g">1</th>
+                                            <th class="tq-g">2</th>
+                                            <th class="tq-g">3</th>
+                                            <th class="tq-y">4</th>
+                                            <th class="tq-y">5</th>
+                                            <th class="tq-y">6</th>
+                                            <th class="tq-o">7</th>
+                                            <th class="tq-r">8</th>
+                                            <th class="tq-r">9</th>
+                                            <th class="tq-tot">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-r"></td>
+                                            <td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-r"></td>
+                                            <td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-r"></td>
+                                            <td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-r"></td>
+                                            <td class="tq-tot"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td><td></td><td></td><td></td><td></td>
+                                            <td></td><td></td><td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-comerciales">
+                                <div class="tq-titulo">Quejas Comerciales (20 y 2L)</div>
+                                <table class="tq-pv" id="tblComerciales" data-cols="7" data-total="1" data-clases='["tq-p", "tq-g", "tq-g", "tq-y", "tq-y", "tq-o", "tq-r"]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th colspan="8"></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th class="tq-p">0 A 3</th>
+                                            <th class="tq-g">4</th>
+                                            <th class="tq-g">5</th>
+                                            <th class="tq-y">6</th>
+                                            <th class="tq-y">7</th>
+                                            <th class="tq-o">8</th>
+                                            <th class="tq-r">9</th>
+                                            <th class="tq-tot">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="tq-grupo" data-grupo="1">
+                                            <th class="tq-izq"><span class="tq-menos">−</span> MORELOS</th>
+                                            <td class="tq-p"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-o"></td>
+                                            <td class="tq-r"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td class="tq-p"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-o"></td>
+                                            <td class="tq-r"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td class="tq-p"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-o"></td>
+                                            <td class="tq-r"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td class="tq-p"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-o"></td>
+                                            <td class="tq-r"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td class="tq-p"></td><td class="tq-g"></td><td class="tq-g"></td>
+                                            <td class="tq-y"></td><td class="tq-y"></td><td class="tq-o"></td>
+                                            <td class="tq-r"></td><td class="tq-tot"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-residenciales">
+                                <div class="tq-titulo">Quejas Residenciales (GARANTIAS)</div>
+                                <table class="tq-pv" id="tblResidenciales" data-cols="7" data-total="1" data-clases='["tq-g", "tq-g", "tq-y", "tq-y", "tq-o", "tq-r", "tq-p"]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>Cuenta de TELEFONO</th>
+                                            <th colspan="8" class="tq-izq">Etiquetas de columna <span class="tq-dd">▾</span></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th class="tq-g">4</th>
+                                            <th class="tq-g">5</th>
+                                            <th class="tq-y">6</th>
+                                            <th class="tq-y">7</th>
+                                            <th class="tq-o">8</th>
+                                            <th class="tq-r">9</th>
+                                            <th class="tq-p">0 A 3</th>
+                                            <th class="tq-tot">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-p"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-p"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-p"></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td class="tq-g"></td><td class="tq-g"></td><td class="tq-y"></td><td class="tq-y"></td>
+                                            <td class="tq-o"></td><td class="tq-r"></td><td class="tq-p"></td><td class="tq-tot"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+                        </div>
+
+                        <!-- COLUMNA DERECHA -->
+                        <div class="tq-col tq-col-der">
+
+                            <section class="tq-bloque" id="bloque-case">
+                                <div class="tq-titulo">Quejas CASE (EB y D)</div>
+                                <table class="tq-pv" id="tblCase" data-cols="3" data-total="1" data-clases='["", "", ""]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th colspan="4"></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th class="">1</th>
+                                            <th class="">2</th>
+                                            <th class="">3</th>
+                                            <th class="tq-tot">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="tq-grupo" data-grupo="1">
+                                            <th class="tq-izq"><span class="tq-menos">−</span> MORELOS</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+
+                            <section class="tq-bloque" id="bloque-escalacion">
+                                <div class="tq-titulo">Quejas Escalación</div>
+                                <table class="tq-pv" id="tblEscalacion" data-cols="4" data-total="1" data-clases='["", "", "", ""]'>
+                                    <thead>
+                                        <tr class="tq-h1">
+                                            <th>AREA COPE</th>
+                                            <th colspan="5"></th>
+                                        </tr>
+                                        <tr class="tq-h2">
+                                            <th class="tq-izq">AREA COPE <span class="tq-dd">▾</span></th>
+                                            <th class="">E</th>
+                                            <th class="">S</th>
+                                            <th class="">B</th>
+                                            <th class="">C</th>
+                                            <th class="tq-tot">Total</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="tq-grupo" data-grupo="1">
+                                            <th class="tq-izq"><span class="tq-menos">−</span> MORELOS</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT ABRAHAM ZEPEDA">
+                                            <th class="tq-ct">CT ABRAHAM ZEPEDA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT CUAUTLA">
+                                            <th class="tq-ct">CT CUAUTLA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT DIANA">
+                                            <th class="tq-ct">CT DIANA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                        <tr data-fila="CT JOJUTLA">
+                                            <th class="tq-ct">CT JOJUTLA</th>
+                                            <td class=""></td><td class=""></td><td class=""></td><td class=""></td><td class="tq-tot"></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr class="tq-total">
+                                            <th class="tq-izq">Total</th>
+                                            <td></td><td></td><td></td><td></td><td></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+<script src="js/REP QPENDIENTES.js"></script>
+</body>
+</html>

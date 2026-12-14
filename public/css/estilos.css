@@ -1,0 +1,894 @@
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    background: #ffffff;
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+   OCUPA TODA LA PANTALLA
+===================================================== */
+
+.contenedor {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 40px 30px;
+
+    overflow: auto;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo-seccion {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 30px;
+
+    flex-shrink: 0;
+}
+
+.logo-seccion img {
+    width: 180px;
+
+    max-width: 80vw;
+
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   SECCION FORMULARIO
+===================================================== */
+
+.formulario-seccion {
+    width: 100%;
+    max-width: 100%;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   FORMULARIO
+===================================================== */
+
+.formulario {
+    width: 400px;
+
+    max-width: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    padding: 30px 35px;
+
+    border-radius: 15px;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================================
+   IMAGEN DEL FORMULARIO
+===================================================== */
+
+.formulario > img {
+    width: 75px;
+    height: 75px;
+
+    max-width: 100%;
+
+    object-fit: contain;
+
+    margin-bottom: 15px;
+}
+
+
+/* =====================================================
+   ICONO CIRCULAR
+   USADO EN recuperar.html
+===================================================== */
+
+.icono-usuario {
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+
+    background: #0066cc;
+
+    color: white;
+
+    font-size: 32px;
+
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   TITULO
+===================================================== */
+
+.titulo {
+    width: 100%;
+
+    text-align: center;
+
+    color: #1d4f91;
+
+    font-size: 28px;
+
+    line-height: 1.2;
+
+    margin-bottom: 25px;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   MENSAJE
+   USADO EN recuperar.html
+===================================================== */
+
+p.mensaje {
+    width: 100%;
+
+    text-align: center;
+
+    color: #666666;
+
+    font-size: 13px;
+
+    line-height: 1.4;
+
+    margin-bottom: 20px;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   CAMPOS
+===================================================== */
+
+.campo {
+    width: 100%;
+
+    margin-bottom: 15px;
+
+    min-width: 0;
+}
+
+.campo input {
+    width: 100%;
+
+    height: 45px;
+
+    padding: 0 15px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition:
+        border-color .3s ease,
+        box-shadow .3s ease;
+
+    background: #ffffff;
+
+    color: #333333;
+}
+
+.campo input:focus {
+    border-color: #0066cc;
+
+    box-shadow:
+        0 0 5px rgba(0, 102, 204, 0.25);
+}
+
+.campo input::placeholder {
+    color: #888888;
+}
+
+
+/* =====================================================
+   BOTON PRINCIPAL
+===================================================== */
+
+.btn {
+    width: 100%;
+
+    height: 45px;
+
+    min-height: 45px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0066cc;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn:hover {
+    background: #004c99;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   BOTONES INFERIORES
+===================================================== */
+
+.botones-inferiores {
+    width: 100%;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   BOTONES PEQUEÑOS
+===================================================== */
+
+.btn-pequeno {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 42px;
+
+    min-height: 42px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #0066cc;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.btn-pequeno:hover {
+    background: #004c99;
+
+    transform: translateY(-1px);
+
+    box-shadow:
+        0 4px 8px rgba(0, 0, 0, 0.18);
+}
+
+.btn-pequeno:active {
+    transform: translateY(0);
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+   1400PX EN ADELANTE
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .contenedor {
+        padding: 50px 40px;
+    }
+
+    .logo-seccion {
+        margin-bottom: 35px;
+    }
+
+    .logo-seccion img {
+        width: 210px;
+    }
+
+    .formulario {
+        width: 450px;
+
+        padding: 35px 40px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 85px;
+        height: 85px;
+    }
+
+    .titulo {
+        font-size: 30px;
+    }
+
+    .campo input {
+        height: 48px;
+
+        font-size: 16px;
+    }
+
+    .btn {
+        height: 48px;
+
+        font-size: 17px;
+    }
+
+    .btn-pequeno {
+        height: 45px;
+
+        font-size: 16px;
+    }
+}
+
+
+/* =====================================================
+   LAPTOP
+   801PX - 1399PX
+===================================================== */
+
+@media (max-width: 1399px) and (min-width: 801px) {
+
+    .contenedor {
+        padding: 35px 25px;
+    }
+
+    .logo-seccion img {
+        width: 180px;
+    }
+
+    .formulario {
+        width: 400px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+   HASTA 800PX
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .contenedor {
+        padding: 30px 20px;
+    }
+
+    .logo-seccion {
+        margin-bottom: 25px;
+    }
+
+    .logo-seccion img {
+        width: 165px;
+
+        max-width: 70vw;
+    }
+
+    .formulario {
+        width: 430px;
+
+        max-width: 100%;
+
+        padding: 28px 25px;
+    }
+
+    .titulo {
+        font-size: 26px;
+
+        margin-bottom: 22px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 70px;
+        height: 70px;
+    }
+
+    .campo input {
+        height: 44px;
+
+        font-size: 14px;
+    }
+
+    .btn {
+        height: 44px;
+
+        font-size: 15px;
+    }
+
+    .btn-pequeno {
+        height: 42px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   CELULAR
+   HASTA 600PX
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .contenedor {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        padding: 25px 15px;
+    }
+
+    .logo-seccion {
+        margin-bottom: 20px;
+    }
+
+    .logo-seccion img {
+        width: 150px;
+
+        max-width: 65vw;
+    }
+
+    .formulario-seccion {
+        width: 100%;
+    }
+
+    .formulario {
+        width: 100%;
+
+        max-width: 420px;
+
+        padding: 25px 20px;
+
+        border-radius: 12px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 65px;
+        height: 65px;
+    }
+
+    .icono-usuario {
+        font-size: 28px;
+
+        margin-bottom: 13px;
+    }
+
+    .titulo {
+        font-size: 24px;
+
+        margin-bottom: 20px;
+    }
+
+    p.mensaje {
+        font-size: 12px;
+
+        margin-bottom: 18px;
+    }
+
+    .campo {
+        margin-bottom: 13px;
+    }
+
+    .campo input {
+        height: 44px;
+
+        padding: 0 12px;
+
+        font-size: 14px;
+    }
+
+    .btn {
+        height: 44px;
+
+        font-size: 15px;
+    }
+
+    .botones-inferiores {
+        gap: 10px;
+
+        margin-top: 13px;
+    }
+
+    .btn-pequeno {
+        height: 40px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+   HASTA 400PX
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .contenedor {
+        padding: 20px 12px;
+    }
+
+    .logo-seccion {
+        margin-bottom: 15px;
+    }
+
+    .logo-seccion img {
+        width: 130px;
+
+        max-width: 60vw;
+    }
+
+    .formulario {
+        padding: 20px 15px;
+
+        border-radius: 10px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 58px;
+        height: 58px;
+    }
+
+    .icono-usuario {
+        font-size: 25px;
+    }
+
+    .titulo {
+        font-size: 21px;
+
+        margin-bottom: 17px;
+    }
+
+    p.mensaje {
+        font-size: 11px;
+
+        line-height: 1.35;
+
+        margin-bottom: 15px;
+    }
+
+    .campo {
+        margin-bottom: 11px;
+    }
+
+    .campo input {
+        height: 42px;
+
+        padding: 0 10px;
+
+        font-size: 13px;
+
+        border-radius: 7px;
+    }
+
+    .btn {
+        height: 42px;
+
+        font-size: 14px;
+
+        border-radius: 7px;
+    }
+
+    .botones-inferiores {
+        gap: 8px;
+
+        margin-top: 11px;
+    }
+
+    .btn-pequeno {
+        height: 39px;
+
+        font-size: 13px;
+
+        border-radius: 7px;
+    }
+}
+
+
+/* =====================================================
+   CELULAR HORIZONTAL
+   PANTALLA BAJA
+===================================================== */
+
+@media (max-height: 600px) {
+
+    .contenedor {
+        justify-content: flex-start;
+
+        padding-top: 20px;
+        padding-bottom: 20px;
+
+        overflow-y: auto;
+    }
+
+    .logo-seccion {
+        margin-bottom: 15px;
+    }
+
+    .logo-seccion img {
+        width: 120px;
+    }
+
+    .formulario {
+        padding: 18px 22px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 55px;
+        height: 55px;
+
+        margin-bottom: 10px;
+    }
+
+    .icono-usuario {
+        font-size: 23px;
+    }
+
+    .titulo {
+        font-size: 21px;
+
+        margin-bottom: 15px;
+    }
+
+    p.mensaje {
+        margin-bottom: 12px;
+    }
+
+    .campo {
+        margin-bottom: 10px;
+    }
+
+    .campo input {
+        height: 40px;
+    }
+
+    .btn {
+        height: 40px;
+    }
+
+    .btn-pequeno {
+        height: 38px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLA MUY BAJA
+===================================================== */
+
+@media (max-height: 450px) {
+
+    .contenedor {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .logo-seccion {
+        margin-bottom: 8px;
+    }
+
+    .logo-seccion img {
+        width: 95px;
+    }
+
+    .formulario {
+        padding: 15px 18px;
+    }
+
+    .formulario > img,
+    .icono-usuario {
+        width: 45px;
+        height: 45px;
+
+        margin-bottom: 7px;
+    }
+
+    .icono-usuario {
+        font-size: 20px;
+    }
+
+    .titulo {
+        font-size: 18px;
+
+        margin-bottom: 10px;
+    }
+
+    p.mensaje {
+        font-size: 10px;
+
+        margin-bottom: 9px;
+    }
+
+    .campo {
+        margin-bottom: 7px;
+    }
+
+    .campo input {
+        height: 36px;
+
+        font-size: 12px;
+    }
+
+    .btn {
+        height: 36px;
+
+        font-size: 12px;
+
+        margin-top: 2px;
+    }
+
+    .botones-inferiores {
+        gap: 6px;
+
+        margin-top: 7px;
+    }
+
+    .btn-pequeno {
+        height: 34px;
+
+        font-size: 12px;
+    }
+}
+
+
+/* =====================================================
+   PREVENIR DESBORDAMIENTO
+===================================================== */
+
+img,
+svg,
+video,
+canvas {
+    max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   EVITAR SCROLL HORIZONTAL
+===================================================== */
+
+html,
+body {
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   MEJORAR EXPERIENCIA TACTIL
+===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .btn,
+    .btn-pequeno {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active,
+    .btn-pequeno:active {
+        transform: scale(.98);
+    }
+}

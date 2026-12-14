@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTTH </title>
+<link rel="stylesheet" href="public/css/FTTH.css">
+
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+    <div class="ventana">
+        <aside class="panel-menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a href="INFORMACION_DEL_PORTAL.html" class="item-menu">
+                📋 INFORMACIÓN DEL PORTAL
+            </a>
+
+            <a href="BUSQUEDAS.html" class="item-menu">
+                🔎 BUSQUEDADS
+            </a>
+
+            <a href="TABLAS_QJ_CUAUTLA.html" class="item-menu">
+                📊 TABLAS QJ CUAUTLA
+            </a>
+
+            <a href="REP_QPENDIENTES.html" class="item-menu">
+                📄 REP QPENDIENTES
+            </a>
+
+            <a href="DTTV_VOL.html" class="item-menu">
+                ▣ DTTV VOL
+            </a>
+
+            <a href="QJ_DASHBOARD.html" class="item-menu">
+                📈 QJ DASHBOARD
+            </a>
+
+            <a href="RESUMEN_B.html" class="item-menu">
+                📊 RESUMEN B
+            </a>
+
+            <a href="ESCALADA_B.html" class="item-menu">
+                🚨 ESCALADA B
+            </a>
+
+            <a href="PISAPLEX.html" class="item-menu">
+                🔧 PISAPLEX
+            </a>
+
+            <a href="DASH_QUEJAS.html" class="item-menu">
+                📉 DASH QUEJAS
+            </a>
+
+            <a href="REPORTES.html" class="item-menu">
+                📄 REPORTES
+            </a>
+
+            <a href="FTTH.html" class="item-menu activo">
+                🌐 FTTH
+            </a>
+
+            <a href="FILTROS.html" class="item-menu">
+                ⚙️ FILTROS
+            </a>
+
+            <a href="FORMATOLAYOUT.html" class="item-menu">
+                📁 FORMATOLAYOUT
+            </a>
+
+            <a href="INCIDENCIAS.html" class="item-menu">
+                ⚠️ INCIDENCIAS
+            </a>
+
+            <a href="HISTORIAL_DESCARGAS.html" class="item-menu">
+                📥 HISTORIAL DE DESCARGAS
+            </a>
+
+            <a href="MAPA.html" class="item-menu">
+                🗺️ MAPA
+            </a>
+
+        </aside>
+
+
+        <!-- =========================================
+             CONTENIDO PRINCIPAL
+        ========================================== -->
+
+        <main class="contenido">
+
+            <!-- =====================================
+                 ENCABEZADO
+            ====================================== -->
+
+            <header class="encabezado">
+
+                <h1 class="titulo">
+                    FTTH
+                </h1>
+
+                <div class="encabezado-derecha">
+
+                    <!-- BUSCADOR -->
+
+                    <div class="busqueda-fija">
+
+                        <button
+                            type="button"
+                            class="btn-lupa"
+                            id="btnBuscarFTTH"
+                            title="Buscar">
+
+                            <img
+                                src="public/img/lupa.png"
+                                alt="Buscar">
+
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar...">
+
+                    </div>
+
+
+                    <!-- USUARIO -->
+
+                    <div class="logo-usuario" id="logoUsuario">
+
+                        <img
+                            src="public/img/usuario.png"
+                            alt="Usuario">
+
+                        <div class="menu-usuario" id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuario">
+                                    Usuario
+                                </strong>
+
+                                <span id="rolUsuario">
+                                    Usuario del sistema
+                                </span>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGO TELMEX -->
+
+                    <div class="logo-telmex">
+
+                        <img
+                            src="public/img/logo-telmex.png"
+                            alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =====================================
+                 AREA CENTRAL
+            ====================================== -->
+
+            <section class="area-contenido">
+
+                <div class="contenedor-tabla-ftth">
+
+                    <!-- =================================
+                         BARRA DE TABLA Y ACTUALIZACION
+                    ================================== -->
+
+                    <div class="barra-tabla-ftth">
+
+                        <div class="informacion-tabla-ftth">
+
+                            <span id="totalRegistrosFTTH"></span>
+
+                        </div>
+
+                        <div class="acciones-tabla-ftth">
+
+                            <button
+                                type="button"
+                                id="btnActualizarFTTH"
+                                class="btn-actualizar-ftth"
+                                onclick="actualizarTablaFTTH()"
+                                title="Actualizar información del portal">
+
+                                🔄 Actualizar tabla
+
+                            </button>
+
+                            <span
+                                id="estadoActualizacionFTTH"
+                                class="estado-actualizacion-ftth">
+
+                                Actualización automática cada 30 segundos
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- =================================
+                         TABLA FTTH
+                    ================================== -->
+
+                    <div class="tabla-scroll-ftth">
+
+                        <table id="tablaFTTH">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Puertos Disponibles</th>
+                                    <th>Ptos Inst</th>
+                                    <th>Ptos Serv</th>
+                                    <th>Terminales En Cero</th>
+                                    <th>Terminales Con 1 2 Ptos</th>
+                                    <th>Terminales Totales</th>
+                                    <th>Meses Inventario 12M</th>
+                                    <th>Clientes Cobre Por Migrar</th>
+                                    <th>Clientes 1P</th>
+                                    <th>Infinitum 349</th>
+                                    <th>Infinitum 389</th>
+                                    <th>Infinitum 479</th>
+                                    <th>Infinitum 499</th>
+                                    <th>Infinitum 599</th>
+                                    <th>Infinitum 649</th>
+                                    <th>Bolsa 5</th>
+                                    <th>Bolsa 6</th>
+                                    <th>Bolsa 7</th>
+                                    <th>Casas Pasadas</th>
+                                    <th>Casas Pasadas Telmex</th>
+                                    <th>Donados</th>
+                                    <th>Cts Infi</th>
+                                    <th>Cts Infi Ftth</th>
+                                    <th>Cts Infi Cobre</th>
+                                    <th>Altas Mes Anterior</th>
+                                    <th>Altas Mes Actual</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="cuerpoTablaFTTH">
+                                <!-- Registros generados por FTTH.js -->
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+</div>
+  <script src="public/js/FTTH.js" defer></script>
+</body>
+</html>

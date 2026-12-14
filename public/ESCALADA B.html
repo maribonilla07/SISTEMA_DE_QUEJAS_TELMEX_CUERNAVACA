@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESCALADAS B</title>
+    <link rel="stylesheet" href="css/ESCALADAS B.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">ESCALADAS B</div>
+
+    <div class="ventana">
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+            <a class="item-menu" href="informacion del portal.html">📋 información del portal</a>
+            <a class="item-menu" href="BUSQUEDAS.html">🔎 BUSQUEDADS</a>
+            <a class="item-menu" href="tablas qj cuautla.html">📊 tablas qj cuautla</a>
+            <a class="item-menu" href="REP QPENDIENTES.html">📑 REP Qpendientes</a>
+            <a class="item-menu" href="DTTV VOL.html">📺 Dttv vol</a>
+            <a class="item-menu" href="QJ DASHBOARD.html">📈 Qj dashboard</a>
+            <a class="item-menu" href="RESUMEN B.html">📊 Resumen b</a>
+            <a class="item-menu" href="ESCALADA B.html">🚨 escalada b</a>
+            <a class="item-menu" href="PISABLEX.html">🔧 pisaplex</a>
+            <a class="item-menu" href="DASH QUEJAS.html">📉 dash quejas</a>
+            <a class="item-menu" href="REPORTES.HTML">📄 reportes</a>
+            <a class="item-menu" href="FTTH.html">🌐 ftth</a>
+            <a class="item-menu" href="FILTROS.html">⚙️ filtros</a>
+            <a class="item-menu" href="FORMATOLAYOUT.html">🗂️ formatolayout</a>
+            <a class="item-menu" href="incidencias.html">⚠️ incidencias</a>
+            <a class="item-menu" href="HISTORIAL DE DESCARGAS.html">📥 Historial de descargas</a>
+            <a class="item-menu" href="mapa.html">🗺️ mapa</a>
+
+        </nav>
+
+        <div class="contenido">
+
+            <div class="encabezado">
+
+                <div class="titulo">ESCALADAS B</div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+
+                        <button type="button" class="btn-lupa" id="btnLupa" title="Buscar">
+                            <img src="imagenes/busqueda.jpg" alt="Buscar">
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar en la tabla..."
+                            autocomplete="off"
+                        >
+
+                    </div>
+
+                    <div class="logo-usuario" id="logoUsuario" title="Usuario">
+
+                        <img src="imagenes/usuario-logo.avif" alt="Usuario">
+
+                        <div class="menu-usuario" id="menuUsuario">
+
+                            <div class="nombre-usuario">
+                                <strong id="nombreUsuarioPortal">Usuario</strong>
+                                <span id="rolUsuarioPortal">Usuario</span>
+                            </div>
+
+                            <button type="button" class="btn-cerrar-sesion"
+                                    id="btnCerrarSesionPortal">
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="logo-telmex" title="Telmex">
+                        <img src="imagenes/telmex-logo.png" alt="Telmex">
+                    </div>
+
+                </div>
+
+            </div>
+
+            <main class="area-contenido" id="areaContenido">
+
+                <section class="seccion-escaladas">
+
+                    <div class="barra-tabla">
+                        <div class="acciones-tabla">
+                            <button type="button" class="btn-actualizar" id="btnActualizar">
+                                ↻ Actualizar tabla
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="resumen-registros">
+                        <div id="estadoCarga" class="estado-carga">
+                            Esperando información
+                        </div>
+                    </div>
+
+                    <div class="contenedor-tabla">
+
+                        <table class="tabla-escaladas" id="tablaEscaladas">
+
+                            <thead>
+                                <tr>
+                                    <th>FECHA</th>
+                                    <th>NivelEscala</th>
+                                    <th>TOPICO</th>
+                                    <th>estat plex</th>
+                                    <th>COPES</th>
+                                    <th>TAREA</th>
+                                    <th>FOLIO</th>
+                                    <th>ESTATUS</th>
+                                    <th>etapa tmx</th>
+                                    <th>etapa rnum</th>
+                                    <th>Reincidencia</th>
+                                    <th>Tipo de Tarea</th>
+                                    <th>TELEFONO</th>
+                                    <th>terminal</th>
+                                    <th>dill</th>
+                                    <th>TECNICO</th>
+                                    <th>TERCERO</th>
+                                    <th>POSICION</th>
+                                    <th>ZONA</th>
+                                    <th>ESTATUS 2</th>
+                                    <th>MEMO</th>
+                                    <th>ESTATUS COPE</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="cuerpoEscaladas">
+                                <tr>
+                                    <td colspan="22" class="mensaje-tabla">
+                                        <div class="mensaje-fijo">No hay información disponible.</div>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="pie-tabla">
+                        <span>Desliza horizontalmente para consultar todas las columnas.</span>
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="js/ESCALADAS B.js"></script>
+
+</body>
+</html>

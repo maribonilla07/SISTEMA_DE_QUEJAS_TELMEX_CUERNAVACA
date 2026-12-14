@@ -1,0 +1,1421 @@
+:root {
+    --azul: #1e90ff;
+    --azul-hover: #0f7fee;
+    --azul-oscuro: #0f5fbf;
+    --gris-fondo: #f4f4f4;
+    --blanco: #ffffff;
+    --gris-borde: #d9e1e8;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        var(--gris-fondo);
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.contenedor-principal {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+
+/* =====================================================
+   TITULO DE VENTANA
+===================================================== */
+
+.titulo-ventana {
+    display: none;
+}
+
+
+/* =====================================================
+   VENTANA PRINCIPAL
+===================================================== */
+
+.ventana {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 0;
+
+    margin: 0;
+    padding: 0;
+
+    background:
+        var(--blanco);
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MENU LATERAL
+===================================================== */
+
+.panel-menu {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100%;
+
+    background: #fafafa;
+
+    border-right:
+        1px solid #d9d9d9;
+
+    padding:
+        18px 10px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    z-index: 20;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =====================================================
+   TITULO MENU
+===================================================== */
+
+.menu-titulo {
+    text-align: center;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #555;
+
+    margin:
+        0 0 15px 0;
+
+    white-space: normal;
+}
+
+
+/* =====================================================
+   BOTONES MENU
+===================================================== */
+
+.item-menu {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin:
+        0 0 6px 0;
+
+    padding:
+        8px 10px;
+
+    background:
+        var(--azul);
+
+    border:
+        1px solid #0d6fd6;
+
+    border-radius: 3px;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        padding-left 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =====================================================
+   ANIMACION MENU
+===================================================== */
+
+.item-menu:hover {
+
+    transform:
+        translateX(5px);
+
+    padding-left:
+        15px;
+
+    background:
+        var(--azul-hover);
+
+    box-shadow:
+        0 2px 6px
+        rgba(0, 0, 0, 0.12);
+}
+
+
+/* =====================================================
+   CLICK
+===================================================== */
+
+.item-menu:active {
+
+    transform:
+        translateX(3px)
+        scale(0.98);
+}
+
+
+/* =====================================================
+   PAGINA ACTUAL
+===================================================== */
+
+.item-menu.activo {
+
+    background:
+        var(--azul-oscuro);
+
+    box-shadow:
+        inset 0 0 0 2px
+        #ffffff55;
+}
+
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+===================================================== */
+
+.contenido {
+    position: absolute;
+
+    top: 0;
+    left: 220px;
+
+    width:
+        calc(100% - 220px);
+
+    height: 100%;
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background:
+        #ffffff;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 60px;
+
+    border-bottom:
+        1px solid #ddd;
+
+    margin-bottom: 15px;
+
+    gap: 15px;
+}
+
+
+/* =====================================================
+   TITULO
+===================================================== */
+
+.titulo {
+
+    min-width: 0;
+
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #333;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+}
+
+
+/* =====================================================
+   ZONA DERECHA
+===================================================== */
+
+.encabezado-derecha {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+.busqueda-fija {
+
+    display: flex;
+
+    align-items: center;
+
+    height: 38px;
+
+    border:
+        1px solid #cbd5df;
+
+    border-radius: 5px;
+
+    background:
+        white;
+
+    overflow: hidden;
+
+    flex-shrink: 1;
+}
+
+
+.btn-lupa {
+
+    width: 38px;
+    min-width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    background:
+        var(--azul);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.btn-lupa:hover {
+
+    background:
+        var(--azul-hover);
+}
+
+
+.btn-lupa:active {
+
+    transform:
+        scale(0.95);
+}
+
+
+.btn-lupa img {
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+.buscar {
+
+    width: 190px;
+    max-width: 100%;
+
+    height: 36px;
+
+    border: none;
+
+    outline: none;
+
+    padding:
+        0 10px;
+
+    font-size: 11px;
+
+    color: #333;
+}
+
+
+.buscar::placeholder {
+
+    color: #999;
+}
+
+
+/* =====================================================
+   USUARIO
+===================================================== */
+
+.logo-usuario {
+
+    width: 40px;
+    min-width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    overflow: visible;
+
+    border:
+        1px solid #d5d5d5;
+
+    background:
+        #fafafa;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+
+.logo-usuario:hover {
+
+    transform:
+        scale(1.05);
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, 0.18);
+}
+
+
+.logo-usuario > img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   MENU USUARIO
+===================================================== */
+
+.menu-usuario {
+
+    position: absolute;
+
+    top: 52px;
+    right: 0;
+
+    width: 300px;
+
+    max-width:
+        calc(100vw - 20px);
+
+    background:
+        #fff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, 0.18);
+
+    padding:
+        26px 24px 22px;
+
+    z-index: 100;
+
+    display: none;
+
+    cursor: default;
+
+    text-align: center;
+}
+
+
+.menu-usuario.visible {
+
+    display: block;
+
+    animation:
+        aparecerMenuUsuario
+        0.18s ease;
+}
+
+
+@keyframes aparecerMenuUsuario {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(-6px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =====================================================
+   NOMBRE USUARIO
+===================================================== */
+
+.nombre-usuario {
+
+    margin-bottom: 22px;
+}
+
+
+.nombre-usuario strong {
+
+    display: block;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #222;
+
+    margin-bottom: 5px;
+}
+
+
+.nombre-usuario span {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #8a8a8a;
+}
+
+
+/* =====================================================
+   CERRAR SESION
+===================================================== */
+
+.btn-cerrar-sesion {
+
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background:
+        #e02020;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+
+.btn-cerrar-sesion:hover {
+
+    background:
+        #c01818;
+}
+
+
+.btn-cerrar-sesion:active {
+
+    transform:
+        scale(0.98);
+}
+
+
+/* =====================================================
+   LOGO TELMEX
+===================================================== */
+
+.logo-telmex {
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+
+.logo-telmex img {
+
+    max-height: 48px;
+
+    max-width: 145px;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   AREA CENTRAL
+===================================================== */
+
+.area-contenido {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 100%;
+
+    height:
+        calc(100% - 75px);
+
+    min-width: 0;
+
+    background:
+        white;
+
+    overflow-x: auto;
+
+    overflow-y: auto;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .contenido {
+
+        padding: 20px;
+    }
+
+    .buscar {
+
+        width: 160px;
+    }
+
+    .encabezado-derecha {
+
+        gap: 10px;
+    }
+}
+
+
+/* =====================================================
+   TABLET PEQUEÑA
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .panel-menu {
+
+        width: 180px;
+    }
+
+    .contenido {
+
+        left: 180px;
+
+        width:
+            calc(100% - 180px);
+
+        padding: 15px;
+    }
+
+    .encabezado {
+
+        gap: 8px;
+    }
+
+    .encabezado-derecha {
+
+        gap: 7px;
+    }
+
+    .buscar {
+
+        width: 120px;
+    }
+
+    .logo-telmex img {
+
+        max-width: 100px;
+    }
+
+    .titulo {
+
+        font-size: 19px;
+    }
+}
+
+
+/* =====================================================
+   MOVIL
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .panel-menu {
+
+        position: fixed;
+
+        top: 0;
+        left: -100%;
+
+        width:
+            min(280px, 82vw);
+
+        height: 100dvh;
+
+        transition:
+            left 0.25s ease;
+
+        box-shadow:
+            4px 0 15px
+            rgba(0, 0, 0, 0.15);
+    }
+
+
+    .panel-menu.abierto {
+
+        left: 0;
+    }
+
+
+    .contenido {
+
+        position: relative;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        padding:
+            15px 12px;
+
+        overflow-x: hidden;
+
+        overflow-y: auto;
+    }
+
+
+    .encabezado {
+
+        flex-wrap: wrap;
+
+        height: auto;
+
+        min-height: 60px;
+
+        padding-bottom: 10px;
+
+        gap: 10px;
+    }
+
+
+    .titulo {
+
+        width: 100%;
+
+        font-size: 18px;
+    }
+
+
+    .encabezado-derecha {
+
+        width: 100%;
+
+        justify-content:
+            space-between;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+    }
+
+
+    .busqueda-fija {
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+
+    .buscar {
+
+        width: 100%;
+
+        min-width: 0;
+    }
+
+
+    .logo-usuario {
+
+        width: 40px;
+
+        min-width: 40px;
+    }
+
+
+    .logo-telmex img {
+
+        max-width: 90px;
+    }
+
+
+    .area-contenido {
+
+        height: auto;
+
+        min-height:
+            calc(100% - 75px);
+
+        overflow-x: hidden;
+
+        overflow-y: auto;
+    }
+
+
+    .menu-usuario {
+
+        position: fixed;
+
+        top: 60px;
+
+        right: 10px;
+
+        width:
+            min(300px,
+            calc(100vw - 20px));
+    }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .contenido {
+
+        padding-left: 8px;
+
+        padding-right: 8px;
+    }
+
+
+    .titulo {
+
+        font-size: 17px;
+    }
+
+
+    .menu-usuario {
+
+        right: 5px;
+
+        width:
+            calc(100vw - 10px);
+
+        padding:
+            20px 15px;
+    }
+
+
+    .nombre-usuario strong {
+
+        font-size: 17px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLAS BAJAS
+===================================================== */
+
+@media (max-height: 500px) {
+
+    .contenido {
+
+        padding-top: 10px;
+
+        padding-bottom: 10px;
+    }
+
+
+    .panel-menu {
+
+        overflow-y: auto;
+    }
+
+
+    .encabezado {
+
+        min-height: 50px;
+    }
+
+
+    .area-contenido {
+
+        min-height: 0;
+    }
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .panel-menu {
+
+        width: 240px;
+    }
+
+
+    .contenido {
+
+        left: 240px;
+
+        width:
+            calc(100% - 240px);
+
+        padding: 30px;
+    }
+
+
+    .item-menu {
+
+        font-size: 12px;
+
+        padding: 10px;
+    }
+
+
+    .titulo {
+
+        font-size: 23px;
+    }
+}
+
+
+/* =====================================================
+   EVITAR DESBORDAMIENTO
+===================================================== */
+
+img,
+svg,
+video,
+canvas {
+
+    max-width: 100%;
+}
+
+
+input,
+select,
+button {
+
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   TABLERO DE QUEJAS PENDIENTES (ESTILO UNIFORME SIN EXCEL)
+===================================================== */
+
+.tq-scroll {
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tablero-quejas {
+    --tq-primario: #1e90ff;
+    --tq-primario-oscuro: #0f5fbf;
+    --tq-cabecera-suave: #edf4fc;
+    --tq-fila-grupo: #e6f0fa;
+    --tq-fila-total: #f4f8fd;
+    --tq-borde-suave: #e2e8f0;
+    --tq-borde-fuerte: #cbd5e1;
+    --tq-texto: #1e293b;
+    --tq-texto-suave: #64748b;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    min-width: 1040px;
+    padding: 6px 6px 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    color: var(--tq-texto);
+}
+
+.tq-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.tq-col-izq { width: 300px; }
+.tq-col-cen { width: 430px; }
+.tq-col-der { width: 290px; }
+
+.tq-bloque {
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid var(--tq-borde-suave);
+    border-radius: 8px;
+    padding: 12px;
+    box-shadow: 0 2px 8px rgba(15, 95, 191, 0.05);
+}
+
+/* ---------- ocultar flechas tipo filtro de excel ---------- */
+.tq-dd {
+    display: none;
+}
+
+/* ---------- filtros ---------- */
+.tq-filtros {
+    border-collapse: collapse;
+    width: max-content;
+    min-width: 150px;
+    max-width: 100%;
+    margin-bottom: 6px;
+}
+
+.tq-filtros td {
+    padding: 2px 4px;
+    border: none;
+}
+
+.tq-et {
+    min-width: 62px;
+    color: var(--tq-texto-suave);
+}
+
+.tq-et-azul {
+    background: var(--tq-primario-oscuro);
+    color: #ffffff;
+    border-radius: 4px;
+}
+
+.tq-val {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--tq-texto);
+    white-space: nowrap;
+}
+
+/* ---------- titulos y selector ---------- */
+.tq-titulo {
+    color: var(--tq-primario-oscuro);
+    font-weight: bold;
+    font-size: 12px;
+    text-decoration: none;
+    letter-spacing: 0.2px;
+    margin: 0 0 8px 0;
+}
+
+.tq-selector {
+    margin-bottom: 8px;
+}
+
+.tq-selector select {
+    min-width: 64px;
+    height: 24px;
+    font-size: 11px;
+    color: var(--tq-texto);
+    border: 1px solid var(--tq-borde-fuerte);
+    border-radius: 5px;
+    background: #f8fafc;
+    padding: 0 8px;
+    cursor: pointer;
+    outline: none;
+}
+
+.tq-selector select:focus {
+    border-color: var(--tq-primario);
+}
+
+.tq-analisis {
+    font-weight: bold;
+    font-size: 10px;
+    color: var(--tq-texto-suave);
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+}
+
+/* ---------- tablas uniformes sin estilo de excel ---------- */
+.tq-pv {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    table-layout: auto;
+    background: #ffffff;
+    font-size: 10.5px;
+    border: 1px solid var(--tq-borde-suave);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.tq-pv th,
+.tq-pv td {
+    padding: 5px 6px;
+    height: 24px;
+    text-align: center;
+    border: none;
+    border-bottom: 1px solid var(--tq-borde-suave);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.tq-pv .tq-izq {
+    text-align: left;
+}
+
+/* cabeceras unificadas */
+.tq-pv .tq-h1 th {
+    background: var(--tq-primario-oscuro);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.tq-pv .tq-h1 th.tq-izq {
+    padding-left: 8px;
+}
+
+.tq-pv .tq-h2 th {
+    background: var(--tq-cabecera-suave);
+    color: var(--tq-texto);
+    font-weight: bold;
+    font-size: 10px;
+    border-bottom: 1px solid var(--tq-borde-fuerte);
+}
+
+/* se anulan los colores saturados tipo semaforo de excel en encabezados */
+.tq-pv .tq-h2 th.tq-g,
+.tq-pv .tq-h2 th.tq-y,
+.tq-pv .tq-h2 th.tq-o,
+.tq-pv .tq-h2 th.tq-r,
+.tq-pv .tq-h2 th.tq-p,
+.tq-pv .tq-h2 th.tq-tot {
+    background: var(--tq-cabecera-suave);
+    color: var(--tq-texto);
+}
+
+/* filas del cuerpo */
+.tq-pv tbody tr:hover th,
+.tq-pv tbody tr:hover td {
+    background: #f8fbff;
+}
+
+.tq-pv tbody th.tq-ct {
+    text-align: left;
+    font-weight: normal;
+    padding-left: 20px;
+    background: #ffffff;
+    color: var(--tq-texto);
+}
+
+.tq-pv tbody td {
+    background: #ffffff;
+    color: var(--tq-texto);
+}
+
+.tq-pv .tq-grupo th,
+.tq-pv .tq-grupo td {
+    font-weight: bold;
+    background: var(--tq-fila-grupo);
+    color: var(--tq-primario-oscuro);
+}
+
+.tq-pv .tq-grupo:hover th,
+.tq-pv .tq-grupo:hover td {
+    background: var(--tq-fila-grupo);
+}
+
+.tq-menos {
+    display: inline-block;
+    width: 12px;
+    font-size: 10px;
+    color: var(--tq-texto-suave);
+}
+
+/* se suavizan las celdas de datos para mantener uniformidad */
+.tq-pv td.tq-g,
+.tq-pv td.tq-y,
+.tq-pv td.tq-o,
+.tq-pv td.tq-r,
+.tq-pv td.tq-p {
+    background: #ffffff;
+}
+
+.tq-pv .tq-grupo td.tq-g,
+.tq-pv .tq-grupo td.tq-y,
+.tq-pv .tq-grupo td.tq-o,
+.tq-pv .tq-grupo td.tq-r,
+.tq-pv .tq-grupo td.tq-p {
+    background: var(--tq-fila-grupo);
+    filter: none;
+}
+
+/* columna y fila de totales */
+.tq-pv td.tq-tot {
+    background: var(--tq-fila-total);
+    font-weight: bold;
+    color: var(--tq-texto);
+}
+
+.tq-pv tfoot th,
+.tq-pv tfoot td {
+    background: var(--tq-fila-total);
+    color: var(--tq-primario-oscuro);
+    font-weight: bold;
+    border-top: 1.5px solid var(--tq-borde-fuerte);
+    border-bottom: none;
+}
+
+.tq-pv tfoot th {
+    text-align: left;
+    padding-left: 8px;
+}
+
+/* ---------- tabla resumen con fecha ---------- */
+.tq-resumen {
+    table-layout: fixed;
+}
+
+.tq-resumen th,
+.tq-resumen td {
+    padding: 5px 4px;
+    overflow: hidden;
+}
+
+.tq-resumen th:first-child {
+    width: 126px;
+}
+
+.tq-resumen tbody th.tq-ct {
+    padding-left: 14px;
+}
+
+.tq-resumen .tq-fecha th {
+    background: var(--tq-primario);
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 10.5px;
+    height: 24px;
+}
+
+.tq-resumen .tq-h2 th {
+    background: var(--tq-cabecera-suave);
+    color: var(--tq-texto);
+}
+
+.tq-resumen .tq-fl {
+    display: none;
+}
+
+.tq-resumen td.tq-lvr {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+.tq-resumen td.tq-lvr.tq-pos {
+    color: #15803d;
+}
+
+.tq-pv td.tq-neg {
+    color: #b91c1c;
+    font-weight: bold;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1100px) {
+    .tablero-quejas {
+        gap: 18px;
+    }
+}
+.tq-controles-refresco {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-refrescar-tablas {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid #0b69c7;
+    border-radius: 6px;
+    background-color: #0d74dc;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-refrescar-tablas:hover:not(:disabled) {
+    background-color: #095bb0;
+}
+
+.btn-refrescar-tablas:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.btn-refrescar-tablas.cargando .icono-refrescar {
+    display: inline-block;
+    animation: girarRefresco 0.9s linear infinite;
+}
+
+.estado-actualizacion-qp {
+    font-size: 12px;
+    color: #555555;
+}
+
+.estado-actualizacion-qp[data-estado="ok"] {
+    color: #156b2d;
+}
+
+.estado-actualizacion-qp[data-estado="error"] {
+    color: #b42318;
+}
+
+@keyframes girarRefresco {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

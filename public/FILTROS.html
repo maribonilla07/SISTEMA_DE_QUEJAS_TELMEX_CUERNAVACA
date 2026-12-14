@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FILTROS</title>
+
+    <link rel="stylesheet" href="css/FILTROS.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        FILTROS
+    </div>
+
+    <div class="ventana">
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+            <a class="item-menu" 
+            href="informacion del portal.html">📋 información del portal</a>
+            <a class="item-menu" 
+            href="BUSQUEDAS.html">🔎 BUSQUEDAS</a>
+            <a class="item-menu" 
+            href="tablas qj cuautla.html">📊 tablas qj cuautla</a>
+            <a class="item-menu" 
+            href="REP QPENDIENTES.html">📑 REP Qpendientes</a>
+            <a class="item-menu" 
+            href="DTTV VOL.html">📺 Dttv vol</a>
+            <a class="item-menu" 
+            href="QJ DASHBOARD.html">📈 Qj dashboard</a>
+            <a class="item-menu" 
+            href="RESUMEN B.html">📊 Resumen b</a>
+            <a class="item-menu" 
+            href="ESCALADA B.html">🚨 escalada b</a>
+            <a class="item-menu" 
+            href="PISABLEX.html">🔧 pisaplex</a>
+            <a class="item-menu" 
+            href="DASH QUEJAS.html">📉 dash quejas</a>
+            <a class="item-menu" 
+            href="REPORTES.HTML">📄 reportes</a>
+            <a class="item-menu" 
+            href="FTTH.html">🌐 ftth</a>
+            <a class="item-menu" 
+            href="FILTROS.html">⚙️ filtros</a>
+            <a class="item-menu" 
+            href="FORMATOLAYOUT.html">🗂️ formatolayout</a>
+            <a class="item-menu" 
+            href="incidencias.html">⚠️ incidencias</a>
+            <a class="item-menu" 
+            href="HISTORIAL DE DESCARGAS.html">📥 Historial de descargas</a>
+            <a class="item-menu" 
+            href="mapa.html">🗺️ mapa</a>
+
+        </nav>
+
+        <div class="contenido">
+
+            <div class="encabezado">
+
+                <div class="titulo">
+                    FILTROS
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+
+                        <button class="btn-lupa"
+                                title="Buscar"
+                                onclick="buscar()">
+
+                            <img src="imagenes/busqueda.jpg" alt="Buscar">
+
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            onkeyup="buscar()"
+                        >
+
+                    </div>
+
+                    <div class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario">
+
+                        <img src="imagenes/usuario-logo.avif" alt="Usuario">
+
+                        <div class="menu-usuario" id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">Usuario</strong>
+
+                                <span id="rolUsuarioPortal">Usuario</span>
+
+                            </div>
+
+                            <button class="btn-cerrar-sesion"
+                                    id="btnCerrarSesionPortal">
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="logo-telmex" title="Telmex">
+
+                        <img src="imagenes/telmex-logo.png" alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main class="area-contenido" id="areaContenido">
+
+                <div class="contenedor-tabla-filtros">
+                    <div class="encabezado-tabla">
+                        <button
+                            type="button"
+                            class="btn-agregar"
+                            id="btnAgregarFila">
+                            + AGREGAR REGISTRO
+                        </button>
+
+                    </div>
+
+                    <div class="contenedor-scroll-tabla">
+
+                        <table id="tablaFiltros">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ESTATUS</th>
+                                    <th>COPES</th>
+                                    <th>TAREA</th>
+                                    <th>FOLIO</th>
+                                    <th>ESTATUS</th>
+                                    <th>ETAPA TMX</th>
+                                    <th>ETAPA RNUM</th>
+                                    <th>EMPRESA</th>
+                                    <th>TELÉFONO</th>
+                                    <th>TELEFONOSF</th>
+                                    <th>TERMINAL</th>
+                                    <th>FOLIO TELMEX</th>
+                                    <th>DILL</th>
+                                    <th>REINCIDENCIA</th>
+                                    <th>MIGRADO</th>
+                                    <th>ESTADO</th>
+                                    <th>COMENTARIOS</th>
+                                    <th>GEOREFERENCIAS</th>
+                                    <th>FECHA</th>
+                                    <th>TERMINA</th>
+                                    <th>DISTRITO</th>
+                                    <th>ZONA</th>
+                                    <th>DESCRIPCIÓN</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="cuerpoTablaFiltros">
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="pie-tabla">
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/FILTROS.js"></script>
+
+</body>
+</html>

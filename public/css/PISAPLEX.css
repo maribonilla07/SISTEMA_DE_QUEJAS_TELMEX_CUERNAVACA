@@ -1,0 +1,1206 @@
+
+/* =====================================================
+   SISTEMA TELMEX - FILTROS
+   DISEÑO Y TIPOGRAFÍA UNIFICADOS
+===================================================== */
+
+:root {
+    --azul: #1e90ff;
+    --azul-hover: #0f7fee;
+    --azul-oscuro: #0f5fbf;
+    --gris-fondo: #f4f4f4;
+    --blanco: #ffffff;
+    --gris-borde: #d9e1e8;
+    --texto: #333333;
+}
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--gris-fondo);
+
+    overflow: hidden;
+    color: var(--texto);
+}
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+}
+
+/* =====================================================
+   VENTANA PRINCIPAL
+===================================================== */
+
+.ventana {
+    position: relative;
+
+    display: flex;
+
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+
+    min-height: 0;
+
+    background: var(--blanco);
+
+    border: 2px solid #333;
+    border-radius: 7px;
+
+    overflow: hidden;
+}
+
+/* =====================================================
+   MENÚ LATERAL
+===================================================== */
+
+.panel-menu {
+    position: relative;
+
+    width: 220px;
+    min-width: 220px;
+    height: 100%;
+
+    padding: 18px 10px;
+
+    background: #fafafa;
+
+    border-right: 1px solid #d9d9d9;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    z-index: 20;
+
+    -webkit-overflow-scrolling: touch;
+
+    scrollbar-width: thin;
+    scrollbar-color: #999 #eee;
+}
+
+/* =====================================================
+   CABECERA DEL MENÚ
+===================================================== */
+
+.menu-cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+
+    margin-bottom: 15px;
+}
+
+.menu-titulo {
+    flex: 1;
+
+    text-align: center;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    color: #555;
+
+    white-space: normal;
+}
+
+/* =====================================================
+   BOTÓN CERRAR MENÚ
+===================================================== */
+
+.btn-cerrar-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 27px;
+    min-width: 27px;
+    height: 27px;
+
+    border: none;
+    border-radius: 4px;
+
+    background: #e8eef4;
+    color: #444;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.btn-cerrar-menu:hover {
+    background: #d5e5f5;
+}
+
+/* =====================================================
+   BOTONES DEL MENÚ
+===================================================== */
+
+.item-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    margin: 0 0 6px 0;
+
+    padding: 8px 10px;
+
+    background: var(--azul);
+
+    border: 1px solid #0d6fd6;
+    border-radius: 3px;
+
+    color: white;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    text-align: center;
+    text-transform: uppercase;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        padding-left 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.item-menu span {
+    margin-right: 5px;
+    flex-shrink: 0;
+}
+
+/* ANIMACIÓN */
+
+.item-menu:hover {
+    transform: translateX(5px);
+
+    padding-left: 15px;
+
+    background: var(--azul-hover);
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.item-menu:active {
+    transform: translateX(3px) scale(0.98);
+}
+
+/* PÁGINA ACTUAL */
+
+.item-menu.activo {
+    background: var(--azul-oscuro);
+
+    box-shadow: inset 0 0 0 2px #ffffff55;
+}
+
+/* SCROLL MENÚ */
+
+.panel-menu::-webkit-scrollbar {
+    width: 10px;
+}
+
+.panel-menu::-webkit-scrollbar-track {
+    background: #eeeeee;
+}
+
+.panel-menu::-webkit-scrollbar-thumb {
+    background: #999999;
+    border-radius: 10px;
+}
+
+/* =====================================================
+   BOTÓN MOSTRAR MENÚ
+===================================================== */
+
+.btn-mostrar-menu {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+
+    border: 1px solid #cbd5df;
+    border-radius: 5px;
+
+    background: #ffffff;
+    color: var(--azul);
+
+    font-size: 21px;
+
+    cursor: pointer;
+}
+
+.btn-mostrar-menu.visible {
+    display: flex;
+}
+
+/* =====================================================
+   CONTENIDO PRINCIPAL
+===================================================== */
+
+.contenido {
+    position: relative;
+
+    flex: 1;
+
+    width: calc(100% - 220px);
+    height: 100%;
+
+    min-width: 0;
+
+    padding: 25px;
+
+    background: #ffffff;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: 60px;
+
+    border-bottom: 1px solid #ddd;
+
+    margin-bottom: 15px;
+
+    gap: 15px;
+
+    flex-shrink: 0;
+}
+
+.encabezado-izquierda {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 0;
+}
+
+/* =====================================================
+   TÍTULO FILTROS
+===================================================== */
+
+.titulo {
+    min-width: 0;
+
+    font-size: 21px;
+    font-weight: bold;
+
+    color: #333;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+}
+
+/* =====================================================
+   ZONA DERECHA
+===================================================== */
+
+.encabezado-derecha {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+.busqueda-fija {
+    display: flex;
+
+    align-items: center;
+
+    width: 230px;
+    height: 38px;
+
+    border: 1px solid #cbd5df;
+    border-radius: 5px;
+
+    background: white;
+
+    overflow: hidden;
+
+    flex-shrink: 1;
+}
+
+/* BOTÓN LUPA */
+
+.btn-lupa {
+    width: 38px;
+    min-width: 38px;
+
+    height: 38px;
+
+    border: none;
+
+    background: var(--azul);
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+.btn-lupa:hover {
+    background: var(--azul-hover);
+}
+
+.btn-lupa:active {
+    transform: scale(0.95);
+}
+
+.btn-lupa img {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+/* CAMPO DE BÚSQUEDA */
+
+.buscar {
+    width: 190px;
+    max-width: 100%;
+
+    height: 36px;
+
+    border: none;
+    outline: none;
+
+    padding: 0 10px;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+
+    color: #333;
+}
+
+.buscar::placeholder {
+    color: #999;
+}
+
+/* =====================================================
+   USUARIO
+===================================================== */
+
+.logo-usuario {
+    width: 40px;
+    min-width: 40px;
+
+    height: 40px;
+
+    border-radius: 50%;
+
+    overflow: visible;
+
+    border: 1px solid #d5d5d5;
+
+    background: #fafafa;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+.logo-usuario:hover {
+    transform: scale(1.05);
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.logo-usuario > img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+/* =====================================================
+   MENÚ USUARIO
+===================================================== */
+
+.menu-usuario {
+    position: absolute;
+
+    top: 52px;
+    right: 0;
+
+    width: 300px;
+    max-width: calc(100vw - 20px);
+
+    background: #fff;
+
+    border-radius: 14px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+    padding: 26px 24px 22px;
+
+    z-index: 100;
+
+    display: none;
+
+    cursor: default;
+
+    text-align: center;
+}
+
+.menu-usuario.visible {
+    display: block;
+
+    animation: aparecerMenuUsuario 0.18s ease;
+}
+
+@keyframes aparecerMenuUsuario {
+    from {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   NOMBRE USUARIO
+===================================================== */
+
+.nombre-usuario {
+    margin-bottom: 22px;
+}
+
+.nombre-usuario strong {
+    display: block;
+
+    font-size: 19px;
+    font-weight: bold;
+
+    color: #222;
+
+    margin-bottom: 5px;
+}
+
+.nombre-usuario span {
+    display: block;
+
+    font-size: 13px;
+
+    color: #8a8a8a;
+}
+
+/* =====================================================
+   CERRAR SESIÓN
+===================================================== */
+
+.btn-cerrar-sesion {
+    width: 100%;
+
+    padding: 13px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #e02020;
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.15s ease,
+        transform 0.1s ease;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #c01818;
+}
+
+.btn-cerrar-sesion:active {
+    transform: scale(0.98);
+}
+
+/* =====================================================
+   LOGO TELMEX
+===================================================== */
+
+.logo-telmex {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.logo-telmex img {
+    max-height: 48px;
+    max-width: 145px;
+
+    object-fit: contain;
+}
+
+/* =====================================================
+   ÁREA CENTRAL
+===================================================== */
+
+.area-contenido {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+
+    background: white;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* =====================================================
+   CONTENEDOR TABLA
+===================================================== */
+
+.contenedor-tabla-filtros {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+
+    min-height: 0;
+    min-width: 0;
+
+    overflow: hidden;
+}
+
+/* =====================================================
+   ENCABEZADO DE TABLA
+===================================================== */
+
+.encabezado-tabla {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 65px;
+
+    padding: 10px 15px;
+
+    margin-bottom: 15px;
+
+    gap: 12px;
+
+    background: #f7f8fb;
+
+    border: 1px solid #d8dce1;
+    border-radius: 6px;
+
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   BOTÓN AGREGAR REGISTRO
+===================================================== */
+
+.btn-agregar {
+    min-height: 42px;
+
+    padding: 10px 18px;
+
+    border: 1px solid #0d6fd6;
+    border-radius: 5px;
+
+    background: var(--azul);
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn-agregar:hover {
+    background: var(--azul-hover);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.btn-agregar:active {
+    transform: scale(0.98);
+}
+
+.btn-agregar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* CONTADOR DE REGISTROS */
+
+.contador-registros {
+    font-size: 11px;
+    color: #666;
+}
+
+/* =====================================================
+   CONTENEDOR SCROLL TABLA
+===================================================== */
+
+.contenedor-scroll-tabla {
+    position: relative;
+
+    width: 100%;
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    overflow: auto;
+
+    background: #ffffff;
+
+    border: 1px solid #d0d5d9;
+    border-radius: 5px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #999 #eee;
+
+    -webkit-overflow-scrolling: touch;
+}
+
+.contenedor-scroll-tabla::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+
+.contenedor-scroll-tabla::-webkit-scrollbar-track {
+    background: #eee;
+}
+
+.contenedor-scroll-tabla::-webkit-scrollbar-thumb {
+    background: #999;
+    border-radius: 10px;
+    border: 2px solid #eee;
+}
+
+.contenedor-scroll-tabla::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* =====================================================
+   TABLA FILTROS - 25 COLUMNAS
+===================================================== */
+
+.tabla-filtros {
+    width: max-content;
+    min-width: 100%;
+
+    border-collapse: separate;
+    border-spacing: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+
+    color: #26374a;
+}
+
+/* =====================================================
+   ENCABEZADOS DE LAS 25 COLUMNAS
+===================================================== */
+
+.tabla-filtros thead th {
+    position: sticky;
+
+    top: 0;
+    z-index: 5;
+
+    min-width: 130px;
+    max-width: 250px;
+
+    height: 55px;
+
+    padding: 10px 12px;
+
+    background: var(--azul);
+
+    color: #ffffff;
+
+    text-align: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+
+    border-bottom: 3px solid #086ac0;
+}
+
+/* PRIMER ENCABEZADO */
+
+.tabla-filtros thead th:first-child {
+    border-top-left-radius: 4px;
+}
+
+/* ÚLTIMO ENCABEZADO */
+
+.tabla-filtros thead th:last-child {
+    border-top-right-radius: 4px;
+}
+
+/* =====================================================
+   CELDAS DE INFORMACIÓN
+===================================================== */
+
+.tabla-filtros tbody td {
+    min-width: 130px;
+    max-width: 250px;
+
+    height: 45px;
+
+    padding: 10px 12px;
+
+    text-align: center;
+    vertical-align: middle;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 12px;
+    font-weight: normal;
+
+    color: #26374a;
+
+    border-right: 1px solid #e1e4e7;
+
+    border-bottom: 1px solid #e1e4e7;
+}
+
+/* =====================================================
+   FILAS ALTERNADAS
+===================================================== */
+
+.tabla-filtros tbody tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+.tabla-filtros tbody tr:nth-child(even) {
+    background: #fafafa;
+}
+
+/* EFECTO HOVER */
+
+.tabla-filtros tbody tr:hover {
+    background: #eaf4fd;
+}
+
+/* =====================================================
+   FILA VACÍA
+===================================================== */
+
+.tabla-filtros .fila-vacia td {
+    height: 90px;
+
+    min-width: 300px;
+
+    color: #777777;
+
+    text-align: center;
+
+    font-size: 12px;
+}
+
+/* =====================================================
+   PIE DE TABLA
+===================================================== */
+
+.pie-tabla {
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    min-height: 30px;
+
+    padding: 7px 5px;
+
+    color: #777;
+
+    font-size: 12px;
+
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .panel-menu {
+        width: 200px;
+        min-width: 200px;
+    }
+
+    .contenido {
+        width: calc(100% - 200px);
+        padding: 20px;
+    }
+
+    .buscar {
+        width: 160px;
+    }
+
+    .encabezado-derecha {
+        gap: 10px;
+    }
+
+    .titulo {
+        font-size: 20px;
+    }
+}
+
+/* =====================================================
+   TABLET PEQUEÑA
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .panel-menu {
+        width: 180px;
+        min-width: 180px;
+    }
+
+    .contenido {
+        width: calc(100% - 180px);
+        padding: 15px;
+    }
+
+    .encabezado {
+        gap: 8px;
+    }
+
+    .encabezado-derecha {
+        gap: 7px;
+    }
+
+    .busqueda-fija {
+        width: 175px;
+    }
+
+    .buscar {
+        width: 120px;
+    }
+
+    .logo-telmex img {
+        max-width: 100px;
+    }
+
+    .titulo {
+        font-size: 19px;
+    }
+
+    .tabla-filtros thead th {
+        font-size: 10px;
+    }
+
+    .tabla-filtros tbody td {
+        font-size: 11px;
+    }
+}
+
+/* =====================================================
+   MÓVIL
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .panel-menu {
+        position: fixed;
+
+        top: 0;
+        left: -100%;
+
+        width: min(280px, 82vw);
+        min-width: 0;
+
+        height: 100dvh;
+
+        transition: left 0.25s ease;
+
+        box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .panel-menu.abierto {
+        left: 0;
+    }
+
+    .contenido {
+        position: relative;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+        height: 100%;
+
+        padding: 15px 12px;
+
+        overflow: hidden;
+    }
+
+    .encabezado {
+        flex-wrap: wrap;
+
+        height: auto;
+        min-height: 60px;
+
+        padding-bottom: 10px;
+
+        gap: 10px;
+    }
+
+    .encabezado-izquierda {
+        width: 100%;
+    }
+
+    .titulo {
+        width: 100%;
+        font-size: 18px;
+    }
+
+    .btn-mostrar-menu {
+        display: flex;
+    }
+
+    .encabezado-derecha {
+        width: 100%;
+
+        justify-content: space-between;
+
+        flex-wrap: wrap;
+
+        gap: 8px;
+    }
+
+    .busqueda-fija {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .buscar {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .logo-usuario {
+        width: 40px;
+        min-width: 40px;
+    }
+
+    .logo-telmex img {
+        max-width: 90px;
+    }
+
+    .area-contenido {
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .encabezado-tabla {
+        min-height: 55px;
+        padding: 8px;
+    }
+
+    .btn-agregar {
+        font-size: 11px;
+    }
+
+    .menu-usuario {
+        position: fixed;
+
+        top: 60px;
+        right: 10px;
+
+        width: min(300px, calc(100vw - 20px));
+    }
+}
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .contenido {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .titulo {
+        font-size: 17px;
+    }
+
+    .menu-usuario {
+        right: 5px;
+
+        width: calc(100vw - 10px);
+
+        padding: 20px 15px;
+    }
+
+    .nombre-usuario strong {
+        font-size: 17px;
+    }
+
+    .btn-agregar {
+        width: 100%;
+    }
+}
+
+/* =====================================================
+   PANTALLAS BAJAS
+===================================================== */
+
+@media (max-height: 500px) {
+
+    .contenido {
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .panel-menu {
+        overflow-y: auto;
+    }
+
+    .encabezado {
+        min-height: 50px;
+    }
+
+    .area-contenido {
+        min-height: 0;
+    }
+}
+
+/* =====================================================
+   PANTALLAS GRANDES
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .panel-menu {
+        width: 240px;
+        min-width: 240px;
+    }
+
+    .contenido {
+        width: calc(100% - 240px);
+    }
+}

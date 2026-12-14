@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Incidencias</title>
+
+    <link rel="stylesheet" href="css/incidencias.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">INCIDENCIAS</div>
+
+    <div class="ventana">
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">MENÚ PRINCIPAL</div>
+
+            <a class="item-menu" href="informacion del portal.html">📋 información del portal</a>
+            <a class="item-menu" href="BUSQUEDAS.html">🔎 BUSQUEDAS</a>
+            <a class="item-menu" href="tablas qj cuautla.html">📊 tablas qj cuautla</a>
+            <a class="item-menu" href="REP QPENDIENTES.html">📑 REP Qpendientes</a>
+            <a class="item-menu" href="DTTV VOL.html">📺 Dttv vol</a>
+            <a class="item-menu" href="QJ DASHBOARD.html">📈 QJ dashboard</a>
+            <a class="item-menu" href="RESUMEN B.html">📊 Resumen B</a>
+            <a class="item-menu" href="ESCALADA B.html">🚨 escalada B</a>
+            <a class="item-menu" href="PISABLEX.html">🔧 pisaplex</a>
+            <a class="item-menu" href="DASH QUEJAS.html">📉 dash quejas</a>
+            <a class="item-menu" href="REPORTES.HTML">📄 reportes</a>
+            <a class="item-menu" href="FTTH.html">🌐 FTTH</a>
+            <a class="item-menu" href="FILTROS.html">⚙️ filtros</a>
+            <a class="item-menu" href="FORMATOLAYOUT.html">🗂️ formatolayout</a>
+            <a class="item-menu" href="incidencias.html">⚠️ incidencias</a>
+            <a class="item-menu" href="HISTORIAL DE DESCARGAS.html">📥 Historial de descargas</a>
+            <a class="item-menu" href="mapa.html">🗺️ mapa</a>
+
+        </nav>
+
+
+        <div class="contenido">
+
+            <!-- ENCABEZADO -->
+
+            <div class="encabezado">
+
+                <div class="titulo">
+                    INCIDENCIAS
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+
+                        <button class="btn-lupa" onclick="buscar()" title="Buscar">
+                            <img src="imagenes/busqueda.jpg" alt="Buscar">
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar incidencia..."
+                        >
+
+                    </div>
+
+
+                    <!-- CAMPANA DE NOTIFICACIONES -->
+
+                    <div class="contenedor-notificaciones">
+
+                        <button
+                            type="button"
+                            class="btn-campana"
+                            id="btnCampana"
+                            title="Notificaciones de incidencias"
+                            aria-label="Abrir notificaciones"
+                            aria-expanded="false"
+                        >
+
+                            <span class="icono-campana">🔔</span>
+
+                            <span
+                                class="contador-notificaciones"
+                                id="contadorNotificaciones"
+                            >0</span>
+
+                        </button>
+
+
+                        <!-- PANEL DESPLEGABLE -->
+
+                        <div
+                            class="panel-notificaciones"
+                            id="panelNotificaciones"
+                        >
+
+                            <div class="notificaciones-cabecera">
+
+                                <strong>NOTIFICACIONES</strong>
+
+                                <span id="totalNotificaciones">
+                                    0 incidencias pendientes
+                                </span>
+
+                            </div>
+
+                            <div
+                                class="lista-notificaciones"
+                                id="listaNotificaciones"
+                            >
+
+                                <div class="notificaciones-vacias">
+                                    No hay incidencias pendientes.
+                                </div>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-ver-incidencias"
+                                id="btnVerIncidencias"
+                            >
+                                Ver todas las incidencias
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- USUARIO -->
+
+                    <div class="logo-usuario" id="logoUsuario" title="Usuario">
+
+                        <img src="imagenes/usuario-logo.avif" alt="Usuario">
+
+                        <div class="menu-usuario" id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">Usuario</strong>
+
+                                <span id="rolUsuarioPortal">Usuario</span>
+
+                            </div>
+
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal"
+                            >
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGO TELMEX -->
+
+                    <div class="logo-telmex" title="Telmex">
+
+                        <img src="imagenes/telmex-logo.png" alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTENIDO PRINCIPAL -->
+
+            <main class="area-contenido" id="areaContenido">
+
+                <section class="panel-incidencias">
+
+                    <div class="titulo-panel">
+
+                        <div>
+                            <p>
+                                Seguimiento de quejas obtenidas del portal Telmex.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn-actualizar"
+                            id="btnActualizar"
+                        >
+                            ↻ Actualizar información
+                        </button>
+
+                    </div>
+
+
+                    <!-- INDICADORES -->
+
+                    <div class="resumen-incidencias">
+
+                        <div class="tarjeta-resumen">
+
+                            <div class="resumen-icono azul">📋</div>
+
+                            <div>
+                                <span>Incidencias activas</span>
+                                <strong id="totalActivas">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="tarjeta-resumen">
+
+                            <div class="resumen-icono rojo">🚨</div>
+
+                            <div>
+                                <span>Incidencias alarmantes</span>
+                                <strong id="totalAlarmantes">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="tarjeta-resumen">
+
+                            <div class="resumen-icono verde">✓</div>
+
+                            <div>
+                                <span>Incidencias resueltas</span>
+                                <strong id="totalResueltas">0</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="tarjeta-resumen">
+
+                            <div class="resumen-icono naranja">⏳</div>
+
+                            <div>
+                                <span>En seguimiento</span>
+                                <strong id="totalSeguimiento">0</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- AVISO -->
+
+                    <div class="aviso-incidencias">
+
+                        <span>⚠️</span>
+
+                        <div>
+                            <strong>Criterio de alerta</strong>
+
+                            <p>
+                                Las quejas con nueve días o más sin resolución
+                                serán clasificadas como alarmantes y permanecerán
+                                notificadas hasta que sean resueltas.
+                            </p>
+                        </div>
+
+                    </div>
+                    <!-- FILTROS CORREGIDOS -->
+<div class="filtros-incidencias">
+
+    <div class="filtro-grupo">
+        <label for="filtroEstado">Estado</label>
+        <select id="filtroEstado">
+            <option value="todas">Todas</option>
+            <option value="activas">Activas</option>
+            <option value="alarmantes">Alarmantes</option>
+            <option value="seguimiento">En seguimiento</option>
+            <option value="resueltas">Resueltas</option>
+        </select>
+    </div>
+
+    <!-- SE AÑADE EL SELECT DE COPE QUE FALTABA -->
+    <div class="filtro-grupo">
+        <label for="filtroCope">COPE</label>
+        <select id="filtroCope">
+            <option value="todos">Todos</option>
+            <option value="CUAUTLA">Cuautla</option>
+            <option value="DIANA">Diana</option>
+            <option value="ZEPEDA">Zepeda</option>
+            <option value="JOJUTLA">Jojutla</option>
+            <option value="SIN COPE">Sin COPE</option>
+        </select>
+    </div>
+
+    <div class="filtro-grupo">
+        <label for="filtroAntiguedad">Antigüedad</label>
+        <select id="filtroAntiguedad">
+            <option value="todas">Todas</option>
+            <option value="menor9">Menos de 9 días</option>
+            <option value="mayor9">9 días o más</option>
+        </select>
+    </div>
+
+</div>
+                    <!-- TABLA -->
+
+                    <div class="tabla-contenedor">
+
+                        <table class="tabla-incidencias">
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID QUEJA</th>
+                                    <th>COPE</th>
+                                    <th>FECHA DE RECEPCIÓN</th>
+                                    <th>DÍAS TRANSCURRIDOS</th>
+                                    <th>ESTADO</th>
+                                    <th>CLASIFICACIÓN</th>
+                                    <th>DETALLES</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="tablaIncidencias">
+
+                                <tr>
+                                    <td colspan="7" class="tabla-cargando">
+                                        Cargando información del portal...
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- PIE -->
+
+                    <div class="pie-incidencias">
+
+                        <span id="textoResultados">
+                            Esperando información...
+                        </span>
+
+                        <span id="ultimaActualizacion">
+                            Última actualización: --:--
+                        </span>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- VENTANA DE DETALLES -->
+
+<div class="modal-incidencia" id="modalIncidencia">
+
+    <div class="modal-contenido">
+
+        <div class="modal-encabezado">
+
+            <h3>DETALLES DE LA INCIDENCIA</h3>
+
+            <button
+                type="button"
+                id="btnCerrarModal"
+                class="btn-cerrar-modal"
+            >×</button>
+
+        </div>
+
+        <div class="modal-cuerpo" id="detalleIncidencia">
+
+        </div>
+
+        <div class="modal-pie">
+
+            <button
+                type="button"
+                id="btnCerrarDetalle"
+                class="btn-cerrar-detalle"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/incidencias.js"></script>
+
+</body>
+</html>

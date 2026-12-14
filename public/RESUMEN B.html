@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>RESUMEN B</title>
+
+    <link rel="stylesheet" href="css/RESUMEN B.css">
+
+    <style>
+
+        /* =====================================================
+           CONTENEDOR DE LAS TABLAS
+        ===================================================== */
+
+        .tablas-resumen {
+            width: 100%;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-x: auto;
+        }
+
+
+        /* =====================================================
+           CADA BLOQUE DE TABLA
+        ===================================================== */
+
+        .bloque-tabla {
+            width: 100%;
+            margin-bottom: 35px;
+            background: #ffffff;
+        }
+
+
+        .titulo-tabla {
+            background: #d9eaf7;
+            color: #000000;
+            font-weight: bold;
+            padding: 8px 12px;
+            border: 1px solid #6fa8dc;
+            border-bottom: none;
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           TABLAS
+        ===================================================== */
+
+        .tabla-resumen {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: white;
+        }
+
+
+        .tabla-resumen th,
+        .tabla-resumen td {
+            border: 1px solid #6fa8dc;
+            padding: 7px 9px;
+            text-align: center;
+            white-space: nowrap;
+        }
+
+
+        .tabla-resumen th {
+            background: #d9eaf7;
+            color: #000000;
+            font-weight: bold;
+        }
+
+
+        .tabla-resumen td:first-child,
+        .tabla-resumen th:first-child {
+            text-align: left;
+        }
+
+
+        /* =====================================================
+           FILA TOTAL
+        ===================================================== */
+
+        .fila-total {
+            background: #d9eaf7 !important;
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           FILAS HOY
+        ===================================================== */
+
+        .fila-hoy {
+            background: #00ff00 !important;
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+           COLUMNAS ROJAS
+        ===================================================== */
+
+        .columna-roja {
+            background: #f4cccc !important;
+            color: #000000;
+            font-weight: bold;
+            width: 35px;
+        }
+
+
+        /* =====================================================
+           RESULTADOS VERDES DEL LADO DERECHO
+        ===================================================== */
+
+        .resultado-verde {
+            background: #00ff00 !important;
+            color: #000000;
+            font-weight: bold;
+            font-size: 14px;
+            width: 50px;
+        }
+
+
+        /* =====================================================
+           FILTROS
+        ===================================================== */
+
+        .filtro-tabla {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 8px 10px;
+            border: 1px solid #6fa8dc;
+            border-bottom: none;
+            font-size: 13px;
+        }
+
+
+        .filtro-tabla strong {
+            color: #000000;
+        }
+
+
+        .filtro-select {
+            border: 1px solid #999999;
+            padding: 3px 7px;
+            background: #ffffff;
+        }
+
+
+        /* =====================================================
+           TABLA 1
+        ===================================================== */
+
+        .tabla-vacia th,
+        .tabla-vacia td {
+            height: 28px;
+        }
+
+
+        .tabla-vacia .encabezado-principal {
+            text-align: left;
+        }
+
+
+        /* =====================================================
+           TABLA DE TELEFONOS
+        ===================================================== */
+
+        .tabla-telefonos {
+            min-width: 700px;
+        }
+
+
+        .tabla-telefonos .categoria {
+            text-align: left;
+            padding-left: 25px;
+        }
+
+
+        .tabla-telefonos .grupo {
+            font-weight: bold;
+            background: #ffffff;
+            text-align: left;
+        }
+
+
+        .tabla-telefonos .flecha {
+            display: inline-block;
+            margin-right: 5px;
+            font-size: 11px;
+        }
+
+
+        /* =====================================================
+           TABLA COPE / NIVEL
+        ===================================================== */
+
+        .tabla-cope {
+            min-width: 600px;
+        }
+
+
+        .tabla-cope td:not(:first-child),
+        .tabla-cope th:not(:first-child) {
+            text-align: center;
+        }
+
+
+        .nivel-descripcion {
+            text-align: left !important;
+            padding-left: 25px !important;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .tablas-resumen {
+                padding: 10px;
+            }
+
+            .bloque-tabla {
+                margin-bottom: 25px;
+            }
+
+            .tabla-resumen {
+                font-size: 12px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .tablas-resumen {
+                padding: 5px;
+            }
+
+            .titulo-tabla {
+                font-size: 12px;
+            }
+
+            .tabla-resumen th,
+            .tabla-resumen td {
+                padding: 6px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        RESUMEN B
+    </div>
+
+    <div class="ventana">
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+<a 
+    class="item-menu" 
+    href="informacion del portal.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📋 información del portal
+</a>
+
+<a 
+    class="item-menu" 
+    href="BUSQUEDAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🔎 BUSQUEDADS
+</a>
+
+<a 
+    class="item-menu" 
+    href="tablas qj cuautla.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📊 tablas qj cuautla
+</a>
+
+<a 
+    class="item-menu" 
+    href="REP QPENDIENTES.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📑 REP Qpendientes
+</a>
+
+<a 
+    class="item-menu" 
+    href="DTTV VOL.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📺 Dttv vol
+</a>
+
+<a 
+    class="item-menu" 
+    href="QJ DASHBOARD.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📈 Qj dashboard
+</a>
+
+<a 
+    class="item-menu" 
+    href="RESUMEN B.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📊 Resumen b
+</a>
+<a 
+    class="item-menu" 
+    href="ESCALADA B.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🚨 escalada b
+</a>
+
+<a 
+    class="item-menu" 
+    href="PISABLEX.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🔧 pisaplex
+</a>
+
+<a 
+    class="item-menu" 
+    href="DASH QUEJAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📉 dash quejas
+</a>
+
+<a 
+    class="item-menu" 
+    href="REPORTES.HTML" 
+    onclick="seleccionarMenu(this)"
+>
+    📄 reportes
+</a>
+
+<a 
+    class="item-menu" 
+    href="FTTH.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🌐 ftth
+</a>
+
+<a 
+    class="item-menu" 
+    href="FILTROS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    ⚙️ filtros
+</a>
+
+<a 
+    class="item-menu" 
+    href="FORMATOLAYOUT.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🗂️ formatolayout
+</a>
+<a 
+    class="item-menu" 
+    href="incidencias.html" 
+    onclick="seleccionarMenu(this)"
+>
+    ⚠️ incidencias
+</a>
+
+<a 
+    class="item-menu" 
+    href="HISTORIAL DE DESCARGAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📥 Historial de descargas
+</a>
+
+<a 
+    class="item-menu" 
+    href="mapa.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🗺️ mapa
+</a>
+        </nav>
+
+
+        <div class="contenido">
+
+            <div class="encabezado">
+
+                <div>
+
+                    <div class="titulo">
+                        RESUMEN B
+                    </div>
+
+                </div>
+
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+
+                        <button
+                            class="btn-lupa"
+                            title="Buscar"
+                            onclick="buscar()">
+
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar">
+
+                        </button>
+
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            onkeyup="buscar()">
+
+                    </div>
+
+
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario">
+
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario">
+
+
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">
+                                    Usuario
+                                </strong>
+
+                                <span id="rolUsuarioPortal">
+                                    Usuario
+                                </span>
+
+                            </div>
+
+
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal">
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        class="logo-telmex"
+                        title="Telmex">
+
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =====================================================
+                 CONTENIDO DE RESUMEN B
+            ===================================================== -->
+
+            <main
+                class="area-contenido"
+                id="areaContenido">
+
+
+                <div class="tablas-resumen">
+
+
+                    <!-- =================================================
+                         TABLA 1
+                    ================================================= -->
+
+                    <div class="bloque-tabla">
+
+                        <table class="tabla-resumen tabla-vacia">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th class="encabezado-principal">
+                                        Cuenta de TELEFONO
+                                    </th>
+
+                                    <th>
+                                        Etiquetas de columna
+                                    </th>
+
+                                    <th>
+                                        Total general
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+
+                                    <td>
+                                        Etiquetas de fila
+                                    </td>
+
+                                    <td>
+                                        (en blanco)
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <td>
+                                        (en blanco)
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                </tr>
+
+                                <tr class="fila-total">
+
+                                    <td>
+                                        Total general
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                    <div class="bloque-tabla">
+
+                        <div class="filtro-tabla">
+
+                            <strong>TELEFONO</strong>
+                            <span style="margin-left:auto;">
+                                <strong>Estado</strong>
+                            </span>
+
+                        </div>
+
+
+                        <table class="tabla-resumen tabla-telefonos">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        TELEFONO
+                                    </th>
+
+                                    <th>
+                                        Estado
+                                    </th>
+
+                                    <th>
+                                        PENDIENTE
+                                    </th>
+
+                                    <th>
+                                        Total
+                                    </th>
+
+                                    <th>
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                <!-- CTCL -->
+
+                                <tr class="grupo">
+
+                                    <td colspan="2">
+                                        <span class="flecha">⊟</span>
+                                        CTCL
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="resultado-verde">
+                                        
+                                    </td>
+
+                                </tr>
+
+
+                                <tr class="fila-hoy">
+
+                                    <td class="categoria">
+                                        Hoy
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Vencidas
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Futuras
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- CTJOJ -->
+
+                                <tr class="grupo">
+
+                                    <td colspan="2">
+                                        <span class="flecha">⊟</span>
+                                        CTJOJ
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="resultado-verde">
+                                        
+                                    </td>
+
+                                </tr>
+
+
+                                <tr class="fila-hoy">
+
+                                    <td class="categoria">
+                                        Hoy
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Vencidas
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- CTDIN -->
+
+                                <tr class="grupo">
+
+                                    <td colspan="2">
+                                        <span class="flecha">⊟</span>
+                                        CTDIN
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="resultado-verde">
+                                        
+                                    </td>
+
+                                </tr>
+
+
+                                <tr class="fila-hoy">
+
+                                    <td class="categoria">
+                                        Hoy
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Vencidas
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Futuras
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- CTZEP -->
+
+                                <tr class="grupo">
+
+                                    <td colspan="2">
+                                        <span class="flecha">⊟</span>
+                                        CTZEP
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="resultado-verde">
+                                        
+                                    </td>
+
+                                </tr>
+
+
+                                <tr class="fila-hoy">
+
+                                    <td class="categoria">
+                                        Hoy
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td class="categoria">
+                                        Vencidas
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                    <td class="columna-roja">
+                                        #
+                                    </td>
+
+                                </tr>
+
+
+                                <!-- TOTAL -->
+
+                                <tr class="fila-total">
+
+                                    <td colspan="2">
+                                        Total
+                                    </td>
+
+                                    <td>
+
+                                    </td>
+
+                                    <td>
+                                    </td>
+
+                                    <td>
+                                        
+                                    </td>
+
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <!-- =================================================
+                         TABLA 3 - COPE / NIVEL / DILL
+                    ================================================= -->
+
+                    <div class="bloque-tabla">
+
+
+                        <div class="filtro-tabla">
+
+                            <strong>ESTATUS</strong>
+
+                            <span>
+                                (Todas)
+                            </span>
+
+                        </div>
+
+
+                        <table class="tabla-resumen tabla-cope">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>
+                                        COPE
+                                    </th>
+
+                                    <th>
+                                        NIVEL
+                                    </th>
+
+                                    <th>
+                                        1
+                                    </th>
+
+                                    <th>
+                                        2
+                                    </th>
+
+                                    <th>
+                                        3
+                                    </th>
+
+                                    <th>
+                                        Total
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+
+                                <!-- CTCL -->
+
+                                <tr>
+
+                                    <td>
+                                        <span class="flecha">⊟</span>
+                                        CTCL
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                    </td>
+
+                                    <td class="nivel-descripcion">
+                                        2. Queja de clientes con adeudo para ganancia.
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+
+
+                                <!-- CTJOJ -->
+
+                                <tr>
+
+                                    <td>
+                                        <span class="flecha">⊟</span>
+                                        CTJOJ
+                                    </td>
+
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                    </td>
+
+                                    <td class="nivel-descripcion">
+                                        2. Queja de clientes con adeudo para ganancia.
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+
+
+                                <!-- CTDIN -->
+
+                                <tr>
+
+                                    <td>
+                                        <span class="flecha">⊟</span>
+                                        CTDIN
+                                    </td>
+
+                                    <td>
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+
+
+                                <tr>
+
+                                    <td>
+                                    </td>
+
+                                    <td class="nivel-descripcion">
+                                        2. Queja de clientes con adeudo para ganancia.
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+
+                                </tr>
+                                <tr class="fila-total">
+
+                                    <td colspan="2">
+                                        Total
+                                    </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                    <td> </td>
+                                </tr>
+
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="js/RESUMEN B.js"></script>
+
+</body>
+
+</html>

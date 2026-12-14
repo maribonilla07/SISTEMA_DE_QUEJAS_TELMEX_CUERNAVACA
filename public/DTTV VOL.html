@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>DTT VOL</title>
+    <link
+        rel="stylesheet"
+        href="css/DTT VOL.css"
+    >
+</head>
+<body>
+<div class="contenedor-principal">
+    <div class="ventana">
+        <nav class="panel-menu">
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+            <a
+                class="item-menu"
+                href="informacion del portal.html"
+            >
+                📋 Información del portal
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="BUSQUEDAS.html"
+            >
+                🔎 Búsquedas
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="tablas qj cuautla.html"
+            >
+                📊 Tablas QJ Cuautla
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="REP QPENDIENTES.html"
+            >
+                📑 REP Qpendientes
+            </a>
+            <a
+                class="item-menu"
+                href="DTT VOL.html"
+            >
+                📺 DTT VOL
+            </a>
+            <a
+                class="item-menu"
+                href="QJ DASHBOARD.html"
+            >
+                📈 QJ Dashboard
+            </a>
+            <a
+                class="item-menu"
+                href="RESUMEN B.html"
+            >
+                📊 Resumen B
+            </a>
+            <a
+                class="item-menu"
+                href="ESCALADA B.html"
+            >
+                🚨 Escalada B
+            </a>
+            <a
+                class="item-menu"
+                href="PISABLEX.html"
+            >
+                🔧 Pisaplex
+            </a>
+            <a
+                class="item-menu"
+                href="DASH QUEJAS.html"
+            >
+                📉 Dash Quejas
+            </a>
+            <a
+                class="item-menu"
+                href="REPORTES.HTML"
+            >
+                📄 Reportes
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="FTTH.html"
+            >
+                🌐 FTTH
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="FILTROS.html"
+            >
+                ⚙️ Filtros
+            </a>
+            <a
+                class="item-menu"
+                href="FORMATOLAYOUT.html"
+            >
+                🗂️ Formato Layout
+            </a>
+            <a
+                class="item-menu"
+                href="incidencias.html"
+            >
+                ⚠️ Incidencias
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="HISTORIAL DE DESCARGAS.html"
+            >
+                📥 Historial de descargas
+            </a>
+
+
+            <a
+                class="item-menu"
+                href="mapa.html"
+            >
+                🗺️ Mapa
+            </a>
+
+
+        </nav>
+        <div class="contenido">
+            <div class="encabezado">
+                <div>
+
+                    <div class="titulo">
+                        DTTV VOL
+                    </div>
+                </div>
+                <div class="encabezado-derecha">
+                    <div class="busqueda-fija">
+                        <button
+                            class="btn-lupa"
+                            id="btnBuscar"
+                            title="Buscar"
+                            type="button"
+                        >
+
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar"
+                            >
+
+                        </button>
+
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            autocomplete="off"
+                        >
+
+
+                    </div>
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario"
+                    >
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario"
+                        >
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario"
+                        >
+                            <div class="nombre-usuario">
+                                <strong
+                                    id="nombreUsuarioPortal"
+                                >
+                                    Usuario
+                                </strong>
+                                <span
+                                    id="rolUsuarioPortal"
+                                >
+                                    Usuario
+                                </span>
+                            </div>
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal"
+                                type="button"
+                            >
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="logo-telmex"
+                        title="Telmex"
+                    >
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex"
+                        >
+                    </div>
+                </div>
+            </div>
+            <main
+                class="area-contenido"
+                id="areaContenido"
+            >
+                <div class="contenedor-tablas-dtt">
+                    <section class="bloque-sede">
+                        <div class="titulo-sede">
+                            CUAUTLA
+                        </div>
+                        <div class="tabla-scroll">
+                            <table class="tabla-dtt">
+                                <thead>
+                                    <tr class="fila-superior">
+                                        <th
+                                            rowspan="2"
+                                            class="col-cope"
+                                        >
+                                            AREA COPE
+                                        </th>
+                                        <th
+                                            colspan="3"
+                                            class="grupo-ingreso"
+                                        >
+                                            INGRESO
+                                        </th>
+                                        <th
+                                            colspan="2"
+                                            class="grupo-quejas"
+                                        >
+                                            VOLUMEN DE QUEJAS
+                                        </th>
+                                    </tr>
+                                    <tr class="fila-columnas">
+                                        <th>
+                                            AREA COPE
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            1
+                                        </th>
+                                        <th>
+                                            TOTAL
+                                        </th>
+                                        <th>
+                                            DISTRITO
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="celda-cope">
+                                            CUAUTLA
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="bloque-sede">
+                        <div class="titulo-sede">
+                            ABRAHAM ZEPEDA
+                        </div>
+                        <div class="tabla-scroll">
+                            <table class="tabla-dtt">
+                                <thead>
+                                    <tr class="fila-superior">
+                                        <th
+                                            rowspan="2"
+                                            class="col-cope"
+                                        >
+                                            AREA COPE
+                                        </th>
+                                        <th
+                                            colspan="3"
+                                            class="grupo-ingreso"
+                                        >
+                                            INGRESO
+                                        </th>
+                                        <th
+                                            colspan="2"
+                                            class="grupo-quejas"
+                                        >
+                                            VOLUMEN DE QUEJAS
+                                        </th>
+                                    </tr>
+                                    <tr class="fila-columnas">
+                                        <th>
+                                            AREA COPE
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            1
+                                        </th>
+                                        <th>
+                                            TOTAL
+                                        </th>
+                                        <th>
+                                            DISTRITO
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="celda-cope">
+                                            ZEPEDA
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="bloque-sede">
+                        <div class="titulo-sede">
+                            JOJUTLA
+                        </div>
+                        <div class="tabla-scroll">
+                            <table class="tabla-dtt">
+                                <thead>
+                                    <tr class="fila-superior">
+                                        <th
+                                            rowspan="2"
+                                            class="col-cope"
+                                        >
+                                            AREA COPE
+                                        </th>
+                                        <th
+                                            colspan="3"
+                                            class="grupo-ingreso"
+                                        >
+                                            INGRESO
+                                        </th>
+                                        <th
+                                            colspan="2"
+                                            class="grupo-quejas"
+                                        >
+                                            VOLUMEN DE QUEJAS
+                                        </th>
+                                    </tr>
+                                    <tr class="fila-columnas">
+                                        <th>
+                                            AREA COPE
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            TOTAL
+                                        </th>
+                                        <th>
+                                            DISTRITO
+                                            <span class="filtro">
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="celda-cope">
+                                            JOJUTLA
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            1
+                                        </td>
+                                        <td>
+                                            1
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                    <section class="bloque-sede">
+                        <div class="titulo-sede">
+                            DIANA
+                        </div>
+                        <div class="tabla-scroll">
+                            <table class="tabla-dtt">
+                                <thead>
+                                    <tr class="fila-superior">
+                                        <th
+                                            rowspan="2"
+                                            class="col-cope"
+                                        >
+                                            AREA COPE
+                                        </th>
+                                        <th
+                                            colspan="3"
+                                            class="grupo-ingreso"
+                                        >
+                                            INGRESO
+                                        </th>
+                                        <th
+                                            colspan="2"
+                                            class="grupo-quejas"
+                                        >
+                                            VOLUMEN DE QUEJAS
+                                        </th>
+                                    </tr>
+                                    <tr class="fila-columnas">
+                                        <th>
+                                            AREA COPE
+                                            <span class="filtro">
+                                                ▼
+                                            </span>
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            0
+                                        </th>
+                                        <th>
+                                            TOTAL
+                                        </th>
+                                        <th>
+                                            DISTRITO
+                                            <span class="filtro">
+                                                ▼
+                                            </span>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="celda-cope">
+                                            DIANA
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                            0
+                                        </td>
+                                        <td>
+                                        </td>
+                                        <td>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </main>
+        </div>
+    </div>
+</div>
+<script
+    src="js/DTT VOL.js"
+></script>
+</body>
+</html>

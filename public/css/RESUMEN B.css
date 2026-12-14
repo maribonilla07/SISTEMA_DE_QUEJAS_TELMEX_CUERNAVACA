@@ -1,0 +1,1619 @@
+:root {
+    --azul: #1e90ff;
+    --azul-hover: #0f7fee;
+    --azul-oscuro: #0f5fbf;
+    --gris-fondo: #f4f4f4;
+    --blanco: #ffffff;
+    --gris-borde: #d9e1e8;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    width: 100%;
+    min-width: 0;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--gris-fondo);
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.contenedor-principal {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =====================================================
+   TITULO DE LA VENTANA
+===================================================== */
+
+.titulo-ventana {
+    display: none;
+}
+
+
+/* =====================================================
+   VENTANA PRINCIPAL
+   OCUPA TODA LA PANTALLA
+===================================================== */
+
+.ventana {
+    position: relative;
+
+    width: 100%;
+    max-width: 100%;
+
+    height: 100vh;
+    height: 100dvh;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
+
+    background: var(--blanco);
+
+    border-radius: 0;
+
+    box-shadow: none;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   MENU LATERAL
+===================================================== */
+
+.panel-menu {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 220px;
+    height: 100%;
+
+    background: #fafafa;
+
+    border-right: 1px solid #d9d9d9;
+
+    padding: 18px 10px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    z-index: 20;
+
+    transition: left .25s ease;
+}
+
+
+/* =====================================================
+   TITULO MENU
+===================================================== */
+
+.menu-titulo {
+    width: 100%;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    color: #555;
+
+    margin-bottom: 15px;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   BOTONES MENU
+   ANIMACION
+===================================================== */
+/* =====================================================
+   BOTONES MENU - ANIMACION
+===================================================== */
+
+.item-menu {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 100%;
+
+    margin-bottom: 6px;
+
+    padding: 8px 10px;
+
+    background: var(--azul);
+
+    border: 1px solid #0d6fd6;
+
+    border-radius: 3px;
+
+    color: white;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    text-transform: uppercase;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition:
+        background .20s ease,
+        transform .20s ease,
+        box-shadow .20s ease,
+        padding-left .20s ease,
+        border-color .20s ease;
+
+    will-change:
+        transform,
+        background,
+        box-shadow;
+
+    isolation: isolate;
+}
+
+
+/* =====================================================
+   BRILLO
+===================================================== */
+
+.item-menu::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 80%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.25),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left .45s ease;
+
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.item-menu:hover,
+.item-menu.menu-hover {
+
+    background:
+        var(--azul-hover);
+
+    transform:
+        translateX(5px);
+
+    border-color:
+        #075fae;
+
+    box-shadow:
+        0 4px 10px
+        rgba(30,144,255,.30);
+
+    padding-left:
+        15px;
+}
+
+
+/* =====================================================
+   BRILLO EN HOVER
+===================================================== */
+
+.item-menu:hover::before,
+.item-menu.menu-hover::before {
+
+    left:
+        130%;
+}
+
+
+/* =====================================================
+   CLICK
+===================================================== */
+
+.item-menu:active {
+
+    transform:
+        translateX(5px)
+        scale(.96);
+
+    box-shadow:
+        0 1px 3px
+        rgba(0,0,0,.25);
+
+    transition:
+        transform .08s ease;
+}
+
+
+/* =====================================================
+   ACTIVO
+===================================================== */
+
+.item-menu.activo {
+
+    background:
+        var(--azul-oscuro);
+
+    border-color:
+        #084d99;
+
+    box-shadow:
+
+        inset 0 0 0 2px
+        rgba(255,255,255,.35),
+
+        0 3px 8px
+        rgba(15,95,191,.30);
+
+    transform:
+        translateX(3px);
+}
+
+
+/* =====================================================
+   ACTIVO + HOVER
+===================================================== */
+
+.item-menu.activo:hover,
+.item-menu.activo.menu-hover {
+
+    background:
+        #0b55aa;
+
+    transform:
+        translateX(7px);
+
+    border-color:
+        #084d99;
+
+    box-shadow:
+
+        inset 0 0 0 2px
+        rgba(255,255,255,.45),
+
+        0 5px 12px
+        rgba(15,95,191,.35);
+
+    padding-left:
+        15px;
+}
+
+
+/* =====================================================
+   ACTIVO + CLICK
+===================================================== */
+
+.item-menu.activo:active {
+
+    transform:
+        translateX(5px)
+        scale(.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .item-menu {
+
+        transition:
+            none !important;
+    }
+
+    .item-menu::before {
+
+        transition:
+            none !important;
+    }
+
+}
+.item-menu::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: -120%;
+
+    width: 80%;
+
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, .25),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left .45s ease;
+
+    pointer-events: none;
+
+    z-index: 0;
+}
+
+
+/* =====================================================
+   ASEGURAR QUE TEXTO Y EMOJIS
+   QUEDEN SOBRE EL BRILLO
+===================================================== */
+
+.item-menu {
+    isolation: isolate;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.item-menu:hover,
+.item-menu.menu-hover {
+
+    background:
+        var(--azul-hover);
+
+    transform:
+        translateX(5px);
+
+    border-color:
+        #075fae;
+
+    box-shadow:
+        0 4px 10px
+        rgba(30, 144, 255, .30);
+
+    padding-left:
+        15px;
+}
+
+
+/* =====================================================
+   ANIMACION DEL BRILLO
+===================================================== */
+
+.item-menu:hover::before,
+.item-menu.menu-hover::before {
+
+    left:
+        130%;
+}
+
+
+/* =====================================================
+   CLICK
+===================================================== */
+
+.item-menu:active {
+
+    transform:
+        translateX(5px)
+        scale(.96);
+
+    box-shadow:
+        0 1px 3px
+        rgba(0, 0, 0, .25);
+
+    transition:
+        transform .08s ease;
+}
+
+
+/* =====================================================
+   MENU ACTIVO
+===================================================== */
+
+.item-menu.activo {
+
+    background:
+        var(--azul-oscuro);
+
+    border-color:
+        #084d99;
+
+    box-shadow:
+
+        inset 0 0 0 2px
+        rgba(255, 255, 255, .35),
+
+        0 3px 8px
+        rgba(15, 95, 191, .30);
+
+    transform:
+        translateX(3px);
+}
+
+
+/* =====================================================
+   ACTIVO + HOVER
+===================================================== */
+
+.item-menu.activo:hover,
+.item-menu.activo.menu-hover {
+
+    background:
+        #0b55aa;
+
+    transform:
+        translateX(7px);
+
+    border-color:
+        #084d99;
+
+    box-shadow:
+
+        inset 0 0 0 2px
+        rgba(255, 255, 255, .45),
+
+        0 5px 12px
+        rgba(15, 95, 191, .35);
+
+    padding-left:
+        15px;
+}
+
+
+/* =====================================================
+   ACTIVO + CLICK
+===================================================== */
+
+.item-menu.activo:active {
+
+    transform:
+        translateX(5px)
+        scale(.96);
+}
+
+
+/* =====================================================
+   CONTENIDO
+===================================================== */
+
+.contenido {
+    position: absolute;
+
+    top: 0;
+    left: 220px;
+
+    width: calc(100% - 220px);
+    height: 100%;
+
+    padding: 25px;
+
+    background: white;
+
+    overflow: hidden;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+
+/* =====================================================
+   ENCABEZADO
+===================================================== */
+
+.encabezado {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    height: 60px;
+
+    border-bottom: 1px solid #ddd;
+
+    margin-bottom: 15px;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   TITULO
+===================================================== */
+
+.titulo {
+    font-size: 21px;
+
+    font-weight: bold;
+
+    color: #333;
+
+    min-width: 0;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   ZONA DERECHA
+===================================================== */
+
+.encabezado-derecha {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+
+/* =====================================================
+   BUSCADOR
+===================================================== */
+
+.busqueda-fija {
+    display: flex;
+
+    align-items: center;
+
+    height: 38px;
+
+    max-width: 100%;
+
+    border: 1px solid #cbd5df;
+
+    border-radius: 5px;
+
+    background: white;
+
+    overflow: hidden;
+
+    flex-shrink: 1;
+}
+
+
+/* =====================================================
+   BOTON LUPA
+===================================================== */
+
+.btn-lupa {
+    width: 38px;
+    height: 38px;
+
+    min-width: 38px;
+
+    border: none;
+
+    background: var(--azul);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease;
+}
+
+.btn-lupa:hover {
+    background:
+        var(--azul-hover);
+}
+
+.btn-lupa img {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   BUSCADOR INPUT
+===================================================== */
+
+.buscar {
+    width: 190px;
+    max-width: 100%;
+
+    height: 36px;
+
+    border: none;
+
+    outline: none;
+
+    padding: 0 10px;
+
+    font-size: 11px;
+
+    color: #333;
+}
+
+.buscar::placeholder {
+    color: #999;
+}
+
+
+/* =====================================================
+   USUARIO
+===================================================== */
+
+.logo-usuario {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    border-radius: 50%;
+
+    overflow: visible;
+
+    border: 1px solid #d5d5d5;
+
+    background: #fafafa;
+
+    flex-shrink: 0;
+
+    position: relative;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+}
+
+.logo-usuario:hover {
+
+    transform:
+        scale(1.05);
+
+    box-shadow:
+        0 2px 8px
+        rgba(0, 0, 0, .18);
+}
+
+.logo-usuario > img {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+}
+
+
+/* =====================================================
+   MENU DEL USUARIO
+===================================================== */
+
+.menu-usuario {
+
+    position: absolute;
+
+    top: 52px;
+    right: 0;
+
+    width: 300px;
+
+    max-width:
+        calc(100vw - 30px);
+
+    background: #fff;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(0, 0, 0, .18);
+
+    padding:
+        26px 24px 22px;
+
+    z-index: 100;
+
+    display: none;
+
+    cursor: default;
+
+    text-align: center;
+}
+
+.menu-usuario.visible {
+
+    display: block;
+
+    animation:
+        aparecerMenuUsuario
+        .18s ease;
+}
+
+
+/* =====================================================
+   ANIMACION MENU USUARIO
+===================================================== */
+
+@keyframes aparecerMenuUsuario {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(-6px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* =====================================================
+   NOMBRE USUARIO
+===================================================== */
+
+.nombre-usuario {
+
+    margin-bottom: 22px;
+}
+
+.nombre-usuario strong {
+
+    display: block;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    color: #222;
+
+    margin-bottom: 5px;
+
+    word-wrap: break-word;
+}
+
+.nombre-usuario span {
+
+    display: block;
+
+    font-size: 13px;
+
+    color: #8a8a8a;
+
+    word-wrap: break-word;
+}
+
+
+/* =====================================================
+   CERRAR SESION
+===================================================== */
+
+.btn-cerrar-sesion {
+
+    width: 100%;
+
+    min-height: 44px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #e02020;
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition:
+        background .15s ease,
+        transform .12s ease,
+        box-shadow .12s ease;
+}
+
+.btn-cerrar-sesion:hover {
+
+    background:
+        #c01818;
+
+    transform:
+        translateY(-1px);
+
+    box-shadow:
+        0 3px 8px
+        rgba(224, 32, 32, .25);
+}
+
+.btn-cerrar-sesion:active {
+
+    transform:
+        scale(.97);
+}
+
+
+/* =====================================================
+   LOGO TELMEX
+===================================================== */
+
+.logo-telmex {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    max-width: 100%;
+}
+
+.logo-telmex img {
+
+    max-height: 48px;
+
+    max-width: 145px;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   AREA CENTRAL
+===================================================== */
+
+.area-contenido {
+
+    width: 100%;
+
+    height:
+        calc(100% - 75px);
+
+    min-width: 0;
+    min-height: 0;
+
+    background: white;
+
+    position: relative;
+
+    overflow: auto;
+}
+
+
+/* =====================================================
+   PANTALLAS GRANDES
+   1400PX EN ADELANTE
+===================================================== */
+
+@media (min-width: 1400px) {
+
+    .panel-menu {
+
+        width: 240px;
+
+        padding:
+            22px 12px;
+    }
+
+    .contenido {
+
+        left: 240px;
+
+        width:
+            calc(100% - 240px);
+
+        padding: 30px;
+    }
+
+    .menu-titulo {
+
+        font-size: 14px;
+
+        margin-bottom: 18px;
+    }
+
+    .item-menu {
+
+        padding:
+            10px 12px;
+
+        font-size: 12px;
+
+        margin-bottom: 7px;
+    }
+
+    .encabezado {
+
+        height: 65px;
+    }
+
+    .titulo {
+
+        font-size: 24px;
+    }
+
+    .buscar {
+
+        width: 240px;
+    }
+
+    .logo-usuario {
+
+        width: 44px;
+        height: 44px;
+
+        min-width: 44px;
+    }
+
+    .logo-telmex img {
+
+        max-width: 170px;
+
+        max-height: 55px;
+    }
+}
+
+
+/* =====================================================
+   LAPTOP / TABLET GRANDE
+   801PX - 1399PX
+===================================================== */
+
+@media (max-width: 1399px)
+and (min-width: 801px) {
+
+    .panel-menu {
+
+        width: 220px;
+    }
+
+    .contenido {
+
+        left: 220px;
+
+        width:
+            calc(100% - 220px);
+
+        padding: 25px;
+    }
+
+    .buscar {
+
+        width: 170px;
+    }
+}
+
+
+/* =====================================================
+   TABLET
+   HASTA 800PX
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .panel-menu {
+
+        width: 180px;
+    }
+
+    .contenido {
+
+        left: 180px;
+
+        width:
+            calc(100% - 180px);
+
+        padding: 15px;
+    }
+
+    .encabezado {
+
+        height: 55px;
+
+        margin-bottom: 10px;
+    }
+
+    .titulo {
+
+        font-size: 18px;
+    }
+
+    .encabezado-derecha {
+
+        gap: 7px;
+    }
+
+    .buscar {
+
+        width: 120px;
+
+        font-size: 10px;
+    }
+
+    .logo-usuario {
+
+        width: 38px;
+        height: 38px;
+
+        min-width: 38px;
+    }
+
+    .logo-telmex img {
+
+        max-width: 100px;
+
+        max-height: 40px;
+    }
+}
+
+
+/* =====================================================
+   CELULAR
+   HASTA 600PX
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .panel-menu {
+
+        position: fixed;
+
+        top: 0;
+
+        left: -220px;
+
+        width: 220px;
+
+        height: 100vh;
+        height: 100dvh;
+
+        padding:
+            18px 10px;
+
+        background: #fafafa;
+
+        box-shadow:
+            4px 0 15px
+            rgba(0, 0, 0, .15);
+
+        transition:
+            left .25s ease;
+
+        z-index: 1000;
+    }
+
+
+    .panel-menu.abierto {
+
+        left: 0;
+    }
+
+
+    .contenido {
+
+        position: absolute;
+
+        top: 0;
+        left: 0;
+
+        width: 100%;
+
+        height: 100%;
+
+        padding: 12px;
+
+        overflow: hidden;
+    }
+
+
+    .encabezado {
+
+        height: auto;
+
+        min-height: 55px;
+
+        padding-bottom: 10px;
+
+        flex-wrap: wrap;
+
+        gap: 10px;
+    }
+
+    .titulo {
+
+        width: 100%;
+
+        flex: 1 1 100%;
+
+        font-size: 18px;
+    }
+
+
+    .encabezado-derecha {
+
+        width: 100%;
+
+        justify-content:
+            space-between;
+
+        gap: 8px;
+    }
+
+
+    .busqueda-fija {
+
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    .buscar {
+
+        width: 100%;
+
+        min-width: 0;
+
+        height: 36px;
+    }
+
+
+    .btn-lupa {
+
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+    }
+
+    .btn-lupa img {
+
+        width: 18px;
+        height: 18px;
+    }
+
+
+    .logo-usuario {
+
+        width: 40px;
+        height: 40px;
+
+        min-width: 40px;
+    }
+
+
+    .menu-usuario {
+
+        position: fixed;
+
+        top: 60px;
+
+        right: 10px;
+
+        width: 300px;
+
+        max-width:
+            calc(100vw - 20px);
+    }
+
+
+    .logo-telmex img {
+
+        max-width: 95px;
+
+        max-height: 40px;
+    }
+
+
+    .area-contenido {
+
+        height:
+            calc(100% - 70px);
+
+        overflow: auto;
+    }
+}
+
+
+/* =====================================================
+   CELULARES PEQUEÑOS
+   HASTA 400PX
+===================================================== */
+
+@media (max-width: 400px) {
+
+    .contenido {
+
+        padding: 8px;
+    }
+
+    .encabezado {
+
+        min-height: 50px;
+
+        gap: 7px;
+    }
+
+    .titulo {
+
+        font-size: 16px;
+    }
+
+    .encabezado-derecha {
+
+        gap: 5px;
+    }
+
+    .btn-lupa {
+
+        width: 34px;
+        height: 34px;
+
+        min-width: 34px;
+    }
+
+    .btn-lupa img {
+
+        width: 17px;
+        height: 17px;
+    }
+
+    .buscar {
+
+        height: 32px;
+
+        font-size: 10px;
+
+        padding: 0 8px;
+    }
+
+    .logo-usuario {
+
+        width: 36px;
+        height: 36px;
+
+        min-width: 36px;
+    }
+
+    .logo-telmex img {
+
+        max-width: 80px;
+
+        max-height: 35px;
+    }
+
+    .menu-usuario {
+
+        top: 55px;
+
+        right: 8px;
+
+        padding:
+            20px 15px 18px;
+
+        border-radius: 10px;
+    }
+
+    .nombre-usuario strong {
+
+        font-size: 17px;
+    }
+
+    .nombre-usuario span {
+
+        font-size: 12px;
+    }
+
+    .btn-cerrar-sesion {
+
+        font-size: 14px;
+
+        padding: 11px;
+    }
+}
+
+
+/* =====================================================
+   PANTALLA BAJA
+   CELULAR HORIZONTAL / LAPTOP PEQUEÑA
+===================================================== */
+
+@media (max-height: 600px) {
+
+    .panel-menu {
+
+        padding-top: 10px;
+        padding-bottom: 10px;
+    }
+
+    .menu-titulo {
+
+        margin-bottom: 10px;
+    }
+
+    .item-menu {
+
+        padding:
+            6px 8px;
+
+        margin-bottom: 4px;
+
+        font-size: 10px;
+    }
+
+    .contenido {
+
+        padding: 12px;
+    }
+
+    .encabezado {
+
+        height: 50px;
+
+        margin-bottom: 8px;
+    }
+
+    .titulo {
+
+        font-size: 18px;
+    }
+
+    .area-contenido {
+
+        height:
+            calc(100% - 60px);
+    }
+}
+
+
+/* =====================================================
+   PANTALLA MUY BAJA
+===================================================== */
+
+@media (max-height: 450px) {
+
+    .panel-menu {
+
+        padding-top: 7px;
+        padding-bottom: 7px;
+    }
+
+    .menu-titulo {
+
+        font-size: 11px;
+
+        margin-bottom: 7px;
+    }
+
+    .item-menu {
+
+        padding:
+            5px 6px;
+
+        font-size: 9px;
+
+        margin-bottom: 3px;
+    }
+
+    .contenido {
+
+        padding: 8px;
+    }
+
+    .encabezado {
+
+        min-height: 42px;
+
+        height: 42px;
+
+        padding-bottom: 5px;
+
+        margin-bottom: 5px;
+    }
+
+    .titulo {
+
+        font-size: 15px;
+    }
+
+    .logo-usuario {
+
+        width: 34px;
+        height: 34px;
+
+        min-width: 34px;
+    }
+
+    .area-contenido {
+
+        height:
+            calc(100% - 50px);
+    }
+}
+
+
+/* =====================================================
+   PREVENIR DESBORDAMIENTO
+===================================================== */
+
+img,
+svg,
+video,
+canvas {
+
+    max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea {
+
+    max-width: 100%;
+}
+
+
+/* =====================================================
+   EVITAR SCROLL HORIZONTAL
+===================================================== */
+
+html,
+body {
+
+    overflow-x: hidden;
+}
+
+
+/* =====================================================
+   MEJORAR EXPERIENCIA TACTIL
+===================================================== */
+
+@media (hover: none) and (pointer: coarse) {
+
+    .item-menu,
+    .btn-lupa,
+    .logo-usuario,
+    .btn-cerrar-sesion {
+
+        -webkit-tap-highlight-color:
+            transparent;
+    }
+
+    .item-menu:active {
+
+        transform:
+            translateX(3px)
+            scale(.97);
+    }
+}
+
+
+/* =====================================================
+   REDUCIR ANIMACIONES
+   PARA USUARIOS QUE LO SOLICITEN
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .item-menu {
+
+        transition:
+            none !important;
+    }
+
+    .item-menu::before {
+
+        transition:
+            none !important;
+    }
+
+    .menu-usuario.visible {
+
+        animation:
+            none !important;
+    }
+
+}

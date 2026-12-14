@@ -1,0 +1,175 @@
+(() => {
+    "use strict";
+
+    const TIEMPO_INACTIVIDAD = 15 * 60 * 1000;
+    const TIEMPO_ADVERTENCIA = 60 * 1000;
+    const INTERVALO_VERIFICACION = 1000;
+    const INTERVALO_SERVIDOR = 15000;
+    const PAGINA_LOGIN = "login.html";
+
+    let intervaloCuentaRegresiva = null;
+    let ultimaActividad = Date.now();
+    let ultimoEnvioServidor = 0;
+    let sesionCerrada = false;
+    let advertenciaVisible = false;
+
+    function crearModalInactividad() {
+        if (document.getElementById("modalInactividad")) return;
+
+        const modal = document.createElement("div");
+        modal.id = "modalInactividad";
+        modal.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999999;
+            font-family: Arial, sans-serif;
+        `;
+
+        modal.innerHTML = `
+            <div style="background:white;width:90%;max-width:430px;padding:30px;border-radius:12px;text-align:center;box-shadow:0 5px 25px rgba(0,0,0,.3);">
+                <div style="font-size:45px;margin-bottom:15px;">&#9200;</div>
+                <h2 style="color:#003b70;margin-bottom:12px;">Sesión por expirar</h2>
+                <p style="color:#555;font-size:15px;line-height:1.5;">
+                    Tu sesión está a punto de cerrarse debido a la falta de actividad.
+                </p>
+                <p style="color:#555;margin-top:15px;">Tiempo restante:</p>
+                <div id="contadorInactividad" style="font-size:35px;font-weight:bold;color:#d93025;margin:15px 0;">01:00</div>
+                <p style="color:#777;font-size:13px;">¿Deseas continuar trabajando?</p>
+                <div style="display:flex;justify-content:center;gap:12px;margin-top:25px;flex-wrap:wrap;">
+                    <button type="button" id="btnContinuarSesion" style="background:#0066cc;color:white;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;font-weight:bold;">Continuar sesión</button>
+                    <button type="button" id="btnCerrarSesionInactividad" style="background:#e5e5e5;color:#333;border:none;padding:12px 20px;border-radius:6px;cursor:pointer;">Cerrar sesión</button>
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(modal);
+
+        document.getElementById("btnContinuarSesion").addEventListener("click", continuarSesion);
+        document.getElementById("btnCerrarSesionInactividad").addEventListener("click", () => {
+            cerrarSesion("manual");
+        });
+    }
+
+    function mostrarAdvertencia() {
+        if (sesionCerrada || advertenciaVisible) return;
+
+        advertenciaVisible = true;
+        const modal = document.getElementById("modalInactividad");
+        if (!modal) return;
+
+        modal.style.display = "flex";
+
+        let segundosRestantes = Math.ceil(TIEMPO_ADVERTENCIA / 1000);
+        actualizarContador(segundosRestantes);
+
+        clearInterval(intervaloCuentaRegresiva);
+        intervaloCuentaRegresiva = setInterval(() => {
+            segundosRestantes--;
+            actualizarContador(segundosRestantes);
+
+            if (segundosRestantes <= 0) {
+                clearInterval(intervaloCuentaRegresiva);
+                cerrarSesion("inactividad");
+            }
+        }, 1000);
+    }
+
+    function actualizarContador(segundos) {
+        const contador = document.getElementById("contadorInactividad");
+        if (!contador) return;
+
+        const min = Math.floor(segundos / 60);
+        const seg = segundos % 60;
+        contador.textContent = `${String(min).padStart(2, "0")}:${String(seg).padStart(2, "0")}`;
+    }
+
+    function ocultarAdvertencia() {
+        advertenciaVisible = false;
+        clearInterval(intervaloCuentaRegresiva);
+        const modal = document.getElementById("modalInactividad");
+        if (modal) modal.style.display = "none";
+    }
+
+    async function continuarSesion() {
+        ocultarAdvertencia();
+        ultimaActividad = Date.now();
+
+        try {
+            await fetch("/api/sesion/actividad", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Error al reportar actividad:", error);
+        }
+    }
+
+    async function cerrarSesion(motivo) {
+        if (sesionCerrada) return;
+        sesionCerrada = true;
+
+        ocultarAdvertencia();
+
+        try {
+            await fetch("/api/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            });
+        } catch (error) {
+            console.error("Error al cerrar sesión en el servidor:", error);
+        }
+
+        localStorage.removeItem("usuarioActivo");
+
+        if (motivo === "inactividad") {
+            alert("Tu sesión se ha cerrado automáticamente por inactividad.");
+        }
+
+        window.location.href = PAGINA_LOGIN;
+    }
+
+    function registrarActividad() {
+        if (sesionCerrada || advertenciaVisible) return;
+
+        const ahora = Date.now();
+        ultimaActividad = ahora;
+
+        // Limitar las peticiones al servidor
+        if (ahora - ultimoEnvioServidor > INTERVALO_SERVIDOR) {
+            ultimoEnvioServidor = ahora;
+            fetch("/api/sesion/actividad", {
+                method: "POST",
+                credentials: "same-origin"
+            }).catch(() => {});
+        }
+    }
+
+    function iniciarVerificador() {
+        setInterval(() => {
+            if (sesionCerrada) return;
+
+            const transcurrido = Date.now() - ultimaActividad;
+            const limiteAdvertencia = TIEMPO_INACTIVIDAD - TIEMPO_ADVERTENCIA;
+
+            if (transcurrido >= TIEMPO_INACTIVIDAD) {
+                cerrarSesion("inactividad");
+            } else if (transcurrido >= limiteAdvertencia) {
+                mostrarAdvertencia();
+            }
+        }, INTERVALO_VERIFICACION);
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+        crearModalInactividad();
+        iniciarVerificador();
+
+        ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"]
+            .forEach(evento => {
+                document.addEventListener(evento, registrarActividad, { passive: true });
+            });
+    });
+})();

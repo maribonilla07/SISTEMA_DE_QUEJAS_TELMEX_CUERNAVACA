@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0875b9">
+
+    <title>MAPA DE QUEJAS</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
+    <link rel="stylesheet" href="css/mapa.css">
+</head>
+<body>
+<div class="contenedor-principal">
+    <div class="ventana">
+        <nav class="panel-menu" id="panelMenu">
+            <div class="menu-cabecera">
+                <div class="menu-titulo">
+                    MENÚ PRINCIPAL
+                </div>
+                <button
+                    type="button"
+                    class="btn-cerrar-menu"
+                    id="btnOcultarMenu"
+                    title="Ocultar menú">
+                    ✕
+                </button>
+            </div>
+            <a class="item-menu"
+            href="informacion del portal.html">
+                <span>📋</span>
+                INFORMACIÓN DEL PORTAL
+            </a>
+            <a class="item-menu"
+            href="BUSQUEDAS.html">
+                <span>🔎</span>
+                BUSQUEDAS
+            </a>
+            <a class="item-menu"
+            href="tablas qj cuautla.html">
+                <span>📊</span>
+                TABLAS QJ CUAUTLA
+            </a>
+            <a class="item-menu"
+            href="REP QPENDIENTES.html">
+                <span>📑</span>
+                REP QPENDIENTES
+            </a>
+            <a class="item-menu"
+            href="DTTV VOL.html">
+                <span>📺</span>
+                DTTV VOL
+            </a>
+            <a class="item-menu"
+            href="QJ DASHBOARD.html">
+                <span>📈</span>
+                QJ DASHBOARD
+            </a>
+            <a class="item-menu"
+            href="RESUMEN B.html">
+                <span>📊</span>
+                RESUMEN B
+            </a>
+            <a class="item-menu"
+            href="ESCALADA B.html">
+                <span>🚨</span>
+                ESCALADA B
+            </a>
+            <a class="item-menu"
+            href="PISAPLEX.html">
+                <span>🔧</span>
+                PISAPLEX
+            </a>
+            <a class="item-menu"
+            href="DASH QUEJAS.html">
+                <span>📉</span>
+                DASH QUEJAS
+            </a>
+            <a class="item-menu"
+            href="REPORTES.HTML">
+                <span>📄</span>
+                REPORTES
+            </a>
+            <a class="item-menu"
+            href="FTTH.html">
+                <span>🌐</span>
+                FTTH
+            </a>
+            <a class="item-menu"
+            href="FILTROS.html">
+                <span>⚙️</span>
+                FILTROS
+            </a>
+            <a class="item-menu"
+            href="FORMATOLAYOUT.html">
+                <span>🗂️</span>
+                FORMATOLAYOUT
+            </a>
+            <a class="item-menu"
+            href="incidencias.html">
+                <span>⚠️</span>
+                INCIDENCIAS
+            </a>
+            <a class="item-menu"
+            href="HISTORIAL DE DESCARGAS.html">
+                <span>📥</span>
+                HISTORIAL DE DESCARGAS
+            </a>
+            <a class="item-menu activo"
+            href="mapa.html"
+            aria-current="page">
+                <span>🗺️</span>
+                MAPA
+            </a>
+        </nav>
+        <div class="contenido" id="contenidoPrincipal">
+            <header class="encabezado">
+                <div class="encabezado-izquierda">
+                    <button
+                        type="button"
+                        class="btn-mostrar-menu"
+                        id="btnMostrarMenu"
+                        title="Mostrar menú">
+                        ☰
+                    </button>
+                    <div class="titulo">
+                        MAPA DE QUEJAS
+                    </div>
+                </div>
+                <div class="encabezado-derecha">
+                    <div class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario">
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario">
+                        <div class="menu-usuario" id="menuUsuario">
+                            <div class="nombre-usuario">
+                                <strong id="nombreUsuarioPortal">
+                                    Usuario
+                                </strong>
+                                <span id="rolUsuarioPortal">
+                                    Usuario
+                                </span>
+                            </div>
+                            <button
+                                type="button"
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal">
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+                    <!-- LOGO TELMEX -->
+                    <div class="logo-telmex"
+                        title="Telmex">
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex">
+                    </div>
+                </div>
+            </header>
+            <main class="contenido-principal">
+                <header class="encabezado-mapa">
+                    <div class="buscador-mapa">
+                        <button
+                            id="btnBuscar"
+                            type="button"
+                            aria-label="Buscar">
+                            <span class="icono-buscar">
+                                ⌕
+                            </span>
+                        </button>
+                        <input
+                            id="buscar"
+                            type="search"
+                            autocomplete="off"
+                            placeholder="Buscar folio, COPE, central, colonia, terminal..."
+                            aria-label="Buscar quejas">
+                        <button
+                            id="limpiarBusqueda"
+                            class="limpiar-busqueda oculto"
+                            type="button"
+                            aria-label="Limpiar búsqueda">
+                            ×
+                        </button>
+                        <section
+                            id="resultadosBusqueda"
+                            class="panel-resultados oculto"
+                            aria-live="polite">
+                            <div class="resultados-cabecera">
+                                <strong>
+                                    Resultados de búsqueda
+                                </strong>
+                                <span id="cantidadResultados">
+                                    0 resultados
+                                </span>
+                            </div>
+                            <div id="listaResultadosBusqueda"></div>
+                        </section>
+                    </div>
+                    <div class="acciones-encabezado">
+                    </div>
+                </header>
+                <section
+                    class="contenedor-mapa"
+                    aria-label="Mapa de quejas">
+                    <!-- BARRA DE HERRAMIENTAS -->
+                    <div class="barra-herramientas">
+                        <div class="grupo-botones">
+                            <button
+                                id="btnCopes"
+                                type="button">
+                                Ver COPES
+                            </button>
+                            <button
+                                id="btnAgregarKMZ"
+                                type="button">
+                                Agregar KMZ / KML
+                            </button>
+                            <button
+                                id="btnListaKMZ"
+                                type="button">
+                                Archivos KMZ
+                            </button>
+                            <div class="resumen-mapa">
+                            <strong id="tituloResumenMapa">
+                                Vista general por COPE
+                            </strong>
+                            <span id="totalQuejasMapa">
+                                0 quejas
+                            </span>
+                        </div>
+                        </div>
+                        <button
+                            id="btnActualizarMapa"
+                            type="button">
+                            ↻ Actualizar mapa
+                        </button>
+                        <input
+                            id="archivoKMZ"
+                            type="file"
+                            accept=".kmz,.kml"
+                            hidden
+                            aria-label="Seleccionar archivo KMZ o KML">
+                    </div>
+                    <div class="zona-mapa">
+                        <!-- MAPA LEAFLET -->
+                        <div
+                            id="mapa"
+                            role="application"
+                            aria-label="Mapa interactivo de quejas">
+                        </div>
+                        <div
+                            id="estadoMapa"
+                            class="estado-mapa"
+                            role="status">
+                            Preparando mapa...
+                        </div>
+                        <aside
+                            id="panelCopes"
+                            class="panel-flotante oculto">
+                            <div class="encabezado-panel">
+                                <h3>
+                                    COPES y cantidad de quejas
+                                </h3>
+                                <button
+                                    id="cerrarCopes"
+                                    type="button"
+                                    aria-label="Cerrar">
+                                    ×
+                                </button>
+                            </div>
+                            <div id="listaCopes"></div>
+                        </aside>
+                        <aside
+                            id="panelKMZ"
+                            class="panel-flotante oculto">
+                            <div class="encabezado-panel">
+                                <h3>
+                                    Archivos geográficos
+                                </h3>
+                                <button
+                                    id="cerrarKMZ"
+                                    type="button"
+                                    aria-label="Cerrar">
+                                    ×
+                                </button>
+                            </div>
+                            <div id="listaKMZ"></div>
+                        </aside>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+<link rel="stylesheet" href="/public/css/mapa.css">
+<script src="/public/js/mapa.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://unpkg.com/@tmcw/togeojson@5.8.1/dist/togeojson.umd.js"></script>
+<script src="/public/js/mapa.js"></script>
+</body>
+</html>

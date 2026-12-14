@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        .oculto {
+            display: none !important;
+        }
+        .politicas-seccion {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 12px;
+        }
+        .politicas-seccion a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .politicas-seccion a:hover {
+            text-decoration: underline;
+        }
+        .mensaje-feedback {
+            margin-top: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .link-reenviar {
+            background: none;
+            border: none;
+            color: #0066cc;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 0;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .link-reenviar:hover {
+            color: #004499;
+        }
+        #contadorBloqueo {
+            font-size: 16px;
+            font-weight: bold;
+            color: #d9534f;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="contenedor">
+        <div class="logo-seccion">
+            <img src="imagenes/telmex-logo.png" alt="Telmex">
+        </div>
+
+        <div class="formulario-seccion">
+            <div class="formulario">
+
+                <div class="icono-usuario" id="iconoHeader">
+                    ✉
+                </div>
+
+                <h1 class="titulo" id="tituloFormulario">
+                    Recuperación de contraseña
+                </h1>
+
+                <!-- PASO 1: SOLICITAR TOKEN -->
+                <div id="paso1">
+                    <p class="mensaje">
+                        Ingresa el correo electrónico asociado a tu cuenta para enviarte un token de verificación de 6 dígitos.
+                    </p>
+
+                    <div class="campo">
+                        <input
+                            type="email"
+                            id="correo"
+                            placeholder="Ingresa tu correo"
+                            required>
+                    </div>
+
+                    <button
+                        class="btn"
+                        id="btnEnviar"
+                        onclick="solicitarToken()">
+                        Enviar token
+                    </button>
+
+                    <div class="botones-inferiores">
+                        <button
+                            class="btn-pequeno"
+                            onclick="window.location.href='login.html'">
+                            Atrás
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 2: VALIDAR TOKEN -->
+                <div id="paso2" class="oculto">
+                    <p class="mensaje">
+                        Hemos enviado un token de 6 dígitos a tu correo. Ingrésalo para verificar tu identidad.
+                    </p>
+
+                    <div class="campo">
+                        <input
+                            type="text"
+                            id="tokenVerificacion"
+                            maxlength="6"
+                            placeholder="Token de 6 dígitos"
+                            required>
+                    </div>
+
+                    <button
+                        class="btn"
+                        id="btnVerificar"
+                        onclick="validarToken()">
+                        Verificar token
+                    </button>
+
+                    <div id="contadorBloqueo"></div>
+
+                    <div style="text-align: center; margin-top: 10px;">
+                        <button class="link-reenviar" id="btnReenviar" onclick="solicitarToken()">¿No llegó? Reenviar código</button>
+                    </div>
+
+                    <div class="botones-inferiores" style="margin-top: 15px;">
+                        <button
+                            class="btn-pequeno"
+                            onclick="regresarPaso1()">
+                            Regresar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASO 3: NUEVA CONTRASEÑA -->
+                <div id="paso3" class="oculto">
+                    <p class="mensaje">
+                        ¡Token verificado correctamente! Ahora ingresa tu nueva contraseña.
+                    </p>
+
+                    <div class="campo">
+                        <input
+                            type="password"
+                            id="nuevaPassword"
+                            placeholder="Nueva contraseña"
+                            required>
+                    </div>
+
+                    <button
+                        class="btn"
+                        id="btnCambiar"
+                        onclick="cambiarPassword()">
+                        Cambiar contraseña
+                    </button>
+                </div>
+
+                <!-- MENSAJE DE ESTADO -->
+                <div id="mensajeFeedback" class="mensaje-feedback"></div>
+
+                <div class="politicas-seccion">
+                    <a href="politicas_privacidad.html" target="_blank">Aviso de Privacidad y Políticas</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let correoUsuario = "";
+        let intentosToken = 3;
+        let temporizadorIntervalo = null;
+
+        const btnEnviar = document.getElementById("btnEnviar");
+        const btnVerificar = document.getElementById("btnVerificar");
+        const btnCambiar = document.getElementById("btnCambiar");
+        const btnReenviar = document.getElementById("btnReenviar");
+        const mensajeFeedback = document.getElementById("mensajeFeedback");
+        const contadorBloqueo = document.getElementById("contadorBloqueo");
+
+        async function solicitarToken() {
+            const correoInput = document.getElementById("correo");
+            if (correoInput && correoInput.value.trim() !== "") {
+                correoUsuario = correoInput.value.trim();
+            }
+
+            if (!correoUsuario) {
+                mostrarMensaje("Ingresa tu correo electrónico.", "red");
+                if (correoInput) correoInput.focus();
+                return;
+            }
+
+            if (btnEnviar) {
+                btnEnviar.disabled = true;
+                btnEnviar.textContent = "Enviando token...";
+            }
+            limpiarMensaje();
+
+            try {
+                const respuesta = await fetch("/api/solicitar-token", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ correo: correoUsuario })
+                });
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok || !datos.ok) {
+                    mostrarMensaje(datos.mensaje || "No se pudo generar el token.", "red");
+                    return;
+                }
+
+                intentosToken = 3;
+                detenerTemporizador();
+
+                document.getElementById("paso1").classList.add("oculto");
+                document.getElementById("paso2").classList.remove("oculto");
+                document.getElementById("paso3").classList.add("oculto");
+                document.getElementById("tituloFormulario").textContent = "Validar Token";
+                document.getElementById("iconoHeader").textContent = "🔑";
+
+                habilitarFormularioToken(true);
+                mostrarMensaje("¡Token enviado con éxito a tu correo!", "green");
+
+            } catch (error) {
+                console.error("ERROR DE CONEXIÓN:", error);
+                mostrarMensaje("No se pudo conectar con el servidor Flask.", "red");
+            } finally {
+                if (btnEnviar) {
+                    btnEnviar.disabled = false;
+                    btnEnviar.textContent = "Enviar token";
+                }
+            }
+        }
+
+        async function validarToken() {
+            const tokenInput = document.getElementById("tokenVerificacion");
+            const token = tokenInput ? tokenInput.value.trim() : "";
+
+            if (!token || token.length !== 6) {
+                mostrarMensaje("El token debe tener exactamente 6 dígitos.", "red");
+                if (tokenInput) tokenInput.focus();
+                return;
+            }
+
+            if (btnVerificar) {
+                btnVerificar.disabled = true;
+                btnVerificar.textContent = "Verificando...";
+            }
+            limpiarMensaje();
+
+            try {
+                const respuesta = await fetch("/api/validar-token", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        correo: correoUsuario,
+                        token: token
+                    })
+                });
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok || !datos.ok) {
+                    if (datos.bloqueado) {
+                        habilitarFormularioToken(false);
+                        iniciarCuentaRegresiva(datos.tiempo_restante || 300);
+                        mostrarMensaje(datos.mensaje, "red");
+                        return;
+                    }
+
+                    intentosToken--;
+                    mostrarMensaje(datos.mensaje || `Token incorrecto.`, "red");
+                    if (btnVerificar) {
+                        btnVerificar.disabled = false;
+                        btnVerificar.textContent = "Verificar token";
+                    }
+                    return;
+                }
+
+                detenerTemporizador();
+                document.getElementById("paso2").classList.add("oculto");
+                document.getElementById("paso3").classList.remove("oculto");
+                document.getElementById("tituloFormulario").textContent = "Nueva Contraseña";
+                document.getElementById("iconoHeader").textContent = "🔒";
+
+                mostrarMensaje("¡Token correcto! Ingresa tu nueva contraseña.", "green");
+
+            } catch (error) {
+                console.error("ERROR DE CONEXIÓN:", error);
+                mostrarMensaje("No se pudo conectar con el servidor Flask.", "red");
+                if (btnVerificar) {
+                    btnVerificar.disabled = false;
+                    btnVerificar.textContent = "Verificar token";
+                }
+            }
+        }
+
+        async function cambiarPassword() {
+            const passwordInput = document.getElementById("nuevaPassword");
+            const nuevaPassword = passwordInput ? passwordInput.value : "";
+
+            if (!nuevaPassword) {
+                mostrarMensaje("Ingresa tu nueva contraseña.", "red");
+                if (passwordInput) passwordInput.focus();
+                return;
+            }
+
+            if (btnCambiar) {
+                btnCambiar.disabled = true;
+                btnCambiar.textContent = "Actualizando...";
+            }
+            limpiarMensaje();
+
+            try {
+                const respuesta = await fetch("/api/actualizar-password", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        correo: correoUsuario,
+                        nueva_password: nuevaPassword
+                    })
+                });
+
+                const datos = await respuesta.json();
+
+                if (!respuesta.ok || !datos.ok) {
+                    mostrarMensaje(datos.mensaje || "No se pudo actualizar la contraseña.", "red");
+                    if (btnCambiar) {
+                        btnCambiar.disabled = false;
+                        btnCambiar.textContent = "Cambiar contraseña";
+                    }
+                    return;
+                }
+
+                mostrarMensaje("¡Contraseña actualizada correctamente! Redirigiendo al login...", "green");
+                setTimeout(() => { window.location.href = "login.html"; }, 2000);
+
+            } catch (error) {
+                console.error("ERROR DE CONEXIÓN:", error);
+                mostrarMensaje("No se pudo conectar con el servidor Flask.", "red");
+                if (btnCambiar) {
+                    btnCambiar.disabled = false;
+                    btnCambiar.textContent = "Cambiar contraseña";
+                }
+            }
+        }
+
+        function iniciarCuentaRegresiva(segundosTotales) {
+            let tiempoRestante = segundosTotales;
+            if (contadorBloqueo) contadorBloqueo.style.display = "block";
+
+            if (temporizadorIntervalo) clearInterval(temporizadorIntervalo);
+
+            temporizadorIntervalo = setInterval(() => {
+                if (tiempoRestante <= 0) {
+                    detenerTemporizador();
+                    habilitarFormularioToken(true);
+                    intentosToken = 3;
+                    mostrarMensaje("El tiempo de bloqueo ha expirado. Ya puedes intentar nuevamente.", "green");
+                    return;
+                }
+
+                const minutos = Math.floor(tiempoRestante / 60);
+                const segundos = tiempoRestante % 60;
+                if (contadorBloqueo) {
+                    contadorBloqueo.textContent = `Intento bloqueado. Podrás reintentar en: ${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+                }
+                tiempoRestante--;
+            }, 1000);
+        }
+
+        function detenerTemporizador() {
+            if (temporizadorIntervalo) {
+                clearInterval(temporizadorIntervalo);
+                temporizadorIntervalo = null;
+            }
+            if (contadorBloqueo) {
+                contadorBloqueo.textContent = "";
+                contadorBloqueo.style.display = "none";
+            }
+        }
+
+        function habilitarFormularioToken(habilitar) {
+            const tokenInput = document.getElementById("tokenVerificacion");
+            if (tokenInput) tokenInput.disabled = !habilitar;
+            if (btnVerificar) {
+                btnVerificar.disabled = !habilitar;
+                btnVerificar.style.display = habilitar ? "block" : "none";
+            }
+            if (btnReenviar) btnReenviar.disabled = !habilitar;
+        }
+
+        function regresarPaso1() {
+            detenerTemporizador();
+            const tokenInput = document.getElementById("tokenVerificacion");
+            if (tokenInput) {
+                tokenInput.value = "";
+                tokenInput.disabled = false;
+            }
+            habilitarFormularioToken(true);
+            intentosToken = 3;
+
+            document.getElementById("paso2").classList.add("oculto");
+            document.getElementById("paso3").classList.add("oculto");
+            document.getElementById("paso1").classList.remove("oculto");
+            document.getElementById("tituloFormulario").textContent = "Recuperación de contraseña";
+            document.getElementById("iconoHeader").textContent = "✉";
+            
+            limpiarMensaje();
+        }
+
+        function mostrarMensaje(texto, color) {
+            if (mensajeFeedback) {
+                mensajeFeedback.textContent = texto;
+                mensajeFeedback.style.color = color;
+            }
+        }
+
+        function limpiarMensaje() {
+            if (mensajeFeedback) {
+                mensajeFeedback.textContent = "";
+                mensajeFeedback.style.color = "";
+            }
+        }
+    </script>
+</body>
+</html>

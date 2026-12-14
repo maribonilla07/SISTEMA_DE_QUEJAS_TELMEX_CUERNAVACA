@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BUSQUEDAS</title>
+
+    <link rel="stylesheet" href="css/BUSQUEDAS.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        BUSQUEDAS
+    </div>
+
+    <div class="ventana">
+
+        <!-- =====================================================
+        MENU LATERAL
+        ====================================================== -->
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a class="item-menu"
+               href="informacion del portal.html"
+               onclick="seleccionarMenu(this)">
+                📋 Información del portal
+            </a>
+
+            <a class="item-menu"
+               href="BUSQUEDAS.html"
+               onclick="seleccionarMenu(this)">
+                🔎 Búsquedas
+            </a>
+
+            <a class="item-menu"
+               href="tablas qj cuautla.html"
+               onclick="seleccionarMenu(this)">
+                📊 Tablas QJ Cuautla
+            </a>
+
+            <a class="item-menu"
+               href="REP QPENDIENTES.html"
+               onclick="seleccionarMenu(this)">
+                📑 REP Qpendientes
+            </a>
+
+            <a class="item-menu"
+               href="DTTV VOL.html"
+               onclick="seleccionarMenu(this)">
+                📺 DTT VOL
+            </a>
+
+            <a class="item-menu"
+               href="QJ DASHBOARD.html"
+               onclick="seleccionarMenu(this)">
+                📈 QJ Dashboard
+            </a>
+
+            <a class="item-menu"
+               href="RESUMEN B.html"
+               onclick="seleccionarMenu(this)">
+                📊 Resumen B
+            </a>
+
+            <a class="item-menu"
+               href="ESCALADA  B.html"
+               onclick="seleccionarMenu(this)">
+                🚨 Escalada B
+            </a>
+
+            <a class="item-menu"
+               href="PISABLEX.html"
+               onclick="seleccionarMenu(this)">
+                🔧 Pisaplex
+            </a>
+
+            <a class="item-menu"
+               href="DASH QUEJAS.html"
+               onclick="seleccionarMenu(this)">
+                📉 Dash Quejas
+            </a>
+
+            <a class="item-menu"
+               href="REPORTES.HTML"
+               onclick="seleccionarMenu(this)">
+                📄 Reportes
+            </a>
+
+            <a class="item-menu"
+               href="FTTH.html"
+               onclick="seleccionarMenu(this)">
+                🌐 FTTH
+            </a>
+
+            <a class="item-menu"
+               href="FILTROS.html"
+               onclick="seleccionarMenu(this)">
+                ⚙️ Filtros
+            </a>
+
+            <a class="item-menu"
+               href="FORMATOLAYOUT.html"
+               onclick="seleccionarMenu(this)">
+                🗂️ Formato Layout
+            </a>
+            <a class="item-menu"
+               href="incidencias.html"
+               onclick="seleccionarMenu(this)">
+                ⚠️ Incidencias
+            </a>
+
+            <a class="item-menu"
+               href="HISTORIAL DE DESCARGAS.html"
+               onclick="seleccionarMenu(this)">
+                📥 Historial de descargas
+            </a>
+
+            <a class="item-menu"
+               href="mapa.html"
+               onclick="seleccionarMenu(this)">
+                🗺️ Mapa
+            </a>
+
+        </nav>
+
+        <!-- =====================================================
+             CONTENIDO PRINCIPAL
+        ====================================================== -->
+
+        <div class="contenido">
+
+            <!-- ENCABEZADO Y BUSCADOR -->
+
+            <div class="encabezado">
+
+                <div>
+                    <div class="titulo">
+                        BUSQUEDAS
+                    </div>
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <!-- BUSCADOR -->
+
+                    <div class="busqueda-fija">
+
+                        <button
+                            class="btn-lupa"
+                            id="btnBuscar"
+                            title="Buscar"
+                            type="button">
+
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar">
+
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar por folio, teléfono, empresa, COPE o estado..."
+                            autocomplete="off">
+
+                    </div>
+
+                    <!-- USUARIO -->
+
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario">
+
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario">
+
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">
+                                    Usuario
+                                </strong>
+
+                                <span id="rolUsuarioPortal">
+                                    Usuario
+                                </span>
+
+                            </div>
+
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal"
+                                type="button">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- LOGO TELMEX -->
+
+                    <div
+                        class="logo-telmex"
+                        title="Telmex">
+
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =================================================
+                 AREA DE CONTENIDO
+            ================================================== -->
+
+            <main
+                class="area-contenido"
+                id="areaContenido">
+
+                <!-- BOTONES DE ACCIONES -->
+
+                <section class="panel-tabla-quejas">
+
+                    <div class="barra-tabla">
+
+                        <div class="acciones-tabla">
+
+                            <button
+                                type="button"
+                                id="btnActualizarQuejas"
+                                class="btn-tabla btn-actualizar">
+
+                                🔄 Actualizar
+
+                            </button>
+
+                            <button
+                                type="button"
+                                id="btnAgregarColumnaQueja"
+                                class="btn-tabla btn-agregar-columna">
+                                <span class="icono-mas">➕</span>
+                                Agregar columna
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MENSAJES DE ESTADO -->
+
+                    <div
+                        id="mensajeQuejas"
+                        class="mensaje-quejas"
+                        role="status"
+                        aria-live="polite">
+
+                    </div>
+
+                    <!-- TABLA DE QUEJAS -->
+
+                    <div class="contenedor-tabla-quejas">
+
+                        <table
+                            id="tablaQuejas"
+                            class="tabla-quejas">
+                            <thead id="encabezadoTablaQuejas">
+                                <tr>
+                                    <th>Estatus</th>
+                                    <th>COPE</th>
+                                    <th>Tarea</th>
+                                    <th>Folio</th>
+                                    <th>Etapa TR</th>
+                                    <th>Etapa RNU</th>
+                                    <th>Empresa</th>
+                                    <th>Teléfono</th>
+                                    <th>Terminal</th>
+                                    <th>Folio Telmex</th>
+
+                                    <!-- CAMPO VACÍO SOLICITADO -->
+                                    <th
+                                        class="columna-vacia"
+                                        aria-label="Campo vacío">
+                                    </th>
+
+                                    <th>Reincidencia</th>
+                                    <th>Migrado</th>
+                                    <th>Estado</th>
+                                    <th>Comentario</th>
+                                    <th>Referencia</th>
+                                    <th>Fecha</th>
+                                    <th>Texto</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="cuerpoTablaQuejas">
+
+                                <tr>
+                                    <td colspan="18">
+                                        Pulsa Actualizar para consultar
+                                        los registros de quejas.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <!-- PAGINACIÓN -->
+
+                    <div class="paginacion-quejas">
+
+                        <span id="totalQuejas">
+                            Registros: 0
+                        </span>
+
+                        <div class="acciones-paginacion">
+
+                            <button
+                                type="button"
+                                id="btnPaginaAnterior"
+                                class="btn-tabla"
+                                disabled>
+
+                                ◀ Anterior
+
+                            </button>
+
+                            <span id="paginaActual">
+                                Página 1
+                            </span>
+
+                            <button
+                                type="button"
+                                id="btnPaginaSiguiente"
+                                class="btn-tabla"
+                                disabled>
+
+                                Siguiente ▶
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+<div
+    id="modalColumnaQueja"
+    class="modal-columna-queja"
+    aria-hidden="true">
+
+    <div
+        class="contenido-modal-columna"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="tituloModalColumna">
+
+        <div class="encabezado-modal-columna">
+
+            <h2 id="tituloModalColumna">
+                Agregar columna
+            </h2>
+
+            <button
+                type="button"
+                id="btnCerrarModalColumna"
+                class="btn-cerrar-modal"
+                aria-label="Cerrar">
+
+                ✖
+
+            </button>
+
+        </div>
+
+        <form id="formColumnaQueja">
+
+            <label for="nombreColumnaQueja">
+                Nombre de la columna
+            </label>
+
+            <input
+                type="text"
+                id="nombreColumnaQueja"
+                name="nombreColumnaQueja"
+                maxlength="80"
+                placeholder="Ej. Responsable"
+                required>
+
+            <label for="tipoColumnaQueja">
+                Tipo de dato
+            </label>
+
+            <select
+                id="tipoColumnaQueja"
+                name="tipoColumnaQueja"
+                required>
+
+                <option value="texto">Texto</option>
+                <option value="numero">Número</option>
+                <option value="fecha">Fecha</option>
+                <option value="booleano">Sí / No</option>
+
+            </select>
+
+            <div class="acciones-modal-columna">
+
+                <button
+                    type="button"
+                    id="btnCancelarColumnaQueja"
+                    class="btn-tabla">
+
+                    Cancelar
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="btn-tabla btn-guardar-columna">
+
+                    Guardar columna
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT ORIGINAL -->
+
+<script src="js/BUSQUEDA.js"></script>
+
+</body>
+</html>

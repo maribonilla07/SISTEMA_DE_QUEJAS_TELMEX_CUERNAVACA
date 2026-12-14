@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Crear cuenta</title>
+
+    <link
+        rel="stylesheet"
+        href="css/estilos.css">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+
+            min-height: 100vh;
+
+            background: #ffffff;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        .contenedor {
+
+            width: 100%;
+
+            min-height: 100vh;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px 20px;
+        }
+
+        .logo-seccion {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .logo-seccion img {
+
+            width: 180px;
+
+            max-width: 80%;
+
+            height: auto;
+        }
+
+        .formulario-seccion {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+        .formulario {
+
+            width: 400px;
+
+            max-width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            padding: 30px 35px;
+
+            border-radius: 15px;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 5px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .formulario > img {
+
+            width: 75px;
+
+            height: 75px;
+
+            object-fit: contain;
+
+            margin-bottom: 15px;
+        }
+
+        .titulo {
+
+            width: 100%;
+
+            text-align: center;
+
+            color: #1d4f91;
+
+            font-size: 28px;
+
+            margin-bottom: 25px;
+        }
+
+        .campo {
+
+            width: 100%;
+
+            margin-bottom: 15px;
+        }
+
+        .campo input,
+        .campo select {
+
+            width: 100%;
+
+            height: 45px;
+
+            padding: 0 15px;
+
+            border: 1px solid #cccccc;
+
+            border-radius: 8px;
+
+            font-size: 15px;
+
+            outline: none;
+
+            background: #ffffff;
+
+            transition: 0.3s;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+
+            border-color: #0066cc;
+
+            box-shadow:
+                0 0 5px rgba(0, 102, 204, 0.25);
+        }
+
+        .campo input::placeholder {
+
+            color: #888888;
+        }
+
+        .campo label {
+
+            display: block;
+
+            margin-bottom: 6px;
+
+            font-size: 14px;
+
+            color: #333333;
+
+            font-weight: bold;
+        }
+
+        .botones-inferiores {
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-top: 10px;
+        }
+
+        .btn-pequeno {
+
+            flex: 1;
+
+            height: 42px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #0066cc;
+
+            color: white;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+        .btn-pequeno:hover {
+
+            background: #004c99;
+
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        #mensaje {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        @media (max-width: 500px) {
+
+            .contenedor {
+
+                padding: 20px 15px;
+            }
+
+            .logo-seccion img {
+
+                width: 150px;
+            }
+
+            .formulario {
+
+                width: 100%;
+
+                padding: 25px 20px;
+            }
+
+            .titulo {
+
+                font-size: 24px;
+            }
+
+            .formulario > img {
+
+                width: 65px;
+
+                height: 65px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="contenedor">
+
+        <!-- LOGO -->
+
+        <div class="logo-seccion">
+
+            <img
+                src="imagenes/telmex-logo.png"
+                alt="Telmex">
+
+        </div>
+
+
+        <!-- FORMULARIO -->
+
+        <div class="formulario-seccion">
+
+            <div class="formulario">
+
+                <!-- ICONO -->
+
+                <img
+                    src="imagenes/usuario-logo.avif"
+                    alt="Usuario">
+
+
+                <!-- TITULO -->
+
+                <h1 class="titulo">
+
+                    Crear cuenta
+
+                </h1>
+
+
+                <!-- NOMBRE -->
+
+                <div class="campo">
+
+                    <label for="nombre">
+
+                        Nombre completo
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Ingresa tu nombre completo"
+                        maxlength="100">
+
+                </div>
+
+
+                <!-- USUARIO -->
+
+                <div class="campo">
+
+                    <label for="usuario">
+
+                        Usuario
+
+                    </label>
+                    <input
+                        type="text"
+                        id="usuario"
+                        placeholder="Ingresa tu usuario"
+                        maxlength="50">
+                </div>
+<!-- CORREO -->
+                <div class="campo">
+                    <label for="correo">Correo electrónico</label>
+                    <input type="email" id="correo" placeholder="Ingresa tu correo electrónico" maxlength="150">
+                </div>
+
+<!-- CÓDIGO DE VERIFICACIÓN (Oculto al inicio) -->
+                <div class="campo" id="seccionCodigo" style="display: none;">
+                    <label for="codigoVerificacion">Código de verificación</label>
+                    <input type="text" id="codigoVerificacion" placeholder="Ingresa el código de 6 dígitos" maxlength="6">
+                </div>
+                <!-- CONTRASEÑA -->
+
+                <div class="campo">
+
+                    <label for="nuevaPassword">
+
+                        Contraseña
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="nuevaPassword"
+                        placeholder="Ingresa tu contraseña"
+                        maxlength="50">
+
+                </div>
+
+
+                <!-- CONFIRMAR -->
+
+                <div class="campo">
+
+                    <label for="confirmarPassword">
+
+                        Confirmar contraseña
+
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmarPassword"
+                        placeholder="Confirma tu contraseña"
+                        maxlength="50">
+
+                </div>
+
+
+                <!-- ROL -->
+
+                <div class="campo">
+
+                    <label for="rol">
+
+                        Control de acceso
+
+                    </label>
+
+                    <select id="rol">
+
+                        <option value="administrador">
+
+                            Administrador
+
+                        </option>
+
+                        <option value="operador">
+
+                            Operador
+
+                        </option>
+
+                        <option
+                            value="visitante"
+                            selected>
+
+                            Visitante
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- BOTONES -->
+
+                <div class="botones-inferiores">
+
+                    <button
+                        type="button"
+                        class="btn-pequeno"
+                        id="btnAtras">
+
+                        Atrás
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="btn-pequeno"
+                        id="btnCrearCuenta">
+
+                        Confirmar
+
+                    </button>
+
+                </div>
+
+
+                <!-- MENSAJE -->
+
+                <div id="mensaje"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // ==================================================
+        // ELEMENTOS
+        // ==================================================
+
+        const nombre =
+            document.getElementById("nombre");
+
+        const usuario =
+            document.getElementById("usuario");
+
+        const correo =
+            document.getElementById("correo");
+
+        const nuevaPassword =
+            document.getElementById("nuevaPassword");
+
+        const confirmarPassword =
+            document.getElementById("confirmarPassword");
+
+        const rol =
+            document.getElementById("rol");
+
+        const mensaje =
+            document.getElementById("mensaje");
+
+        const btnCrearCuenta =
+            document.getElementById("btnCrearCuenta");
+
+        const btnAtras =
+            document.getElementById("btnAtras");
+
+
+        // ==================================================
+        // CREAR CUENTA
+        // ==================================================
+
+        function crearCuenta() {
+
+            const nombreUsuario =
+                nombre.value.trim();
+
+            const nombreLogin =
+                usuario.value.trim();
+
+            const correoUsuario =
+                correo.value.trim().toLowerCase();
+
+            const password =
+                nuevaPassword.value;
+
+            const confirmar =
+                confirmarPassword.value;
+
+            const rolUsuario =
+                rol.value;
+
+
+            // ==================================================
+            // VALIDAR CAMPOS
+            // ==================================================
+
+            if (
+                nombreUsuario === "" ||
+                nombreLogin === "" ||
+                correoUsuario === "" ||
+                password === "" ||
+                confirmar === "" ||
+                rolUsuario === ""
+            ) {
+
+                mensaje.textContent =
+                    "Completa todos los campos.";
+
+                mensaje.style.color =
+                    "red";
+
+                return;
+            }
+
+
+            // ==================================================
+            // VALIDAR USUARIO
+            // ==================================================
+
+            if (nombreLogin.length > 50) {
+
+                mensaje.textContent =
+                    "El usuario no puede tener más de 50 caracteres.";
+
+                mensaje.style.color =
+                    "red";
+
+                return;
+            }
+
+
+            // ==================================================
+            // VALIDAR CORREO
+            // ==================================================
+
+            const expresionCorreo =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!expresionCorreo.test(correoUsuario)) {
+
+                mensaje.textContent =
+                    "Ingresa un correo electrónico válido.";
+
+                mensaje.style.color =
+                    "red";
+
+                return;
+            }
+
+
+            // ==================================================
+            // VALIDAR CONTRASEÑAS
+            // ==================================================
+
+            if (password !== confirmar) {
+
+                mensaje.textContent =
+                    "Las contraseñas no coinciden.";
+
+                mensaje.style.color =
+                    "red";
+
+                return;
+            }
+
+
+            // ==================================================
+            // DESACTIVAR BOTÓN
+            // ==================================================
+
+            btnCrearCuenta.disabled = true;
+
+            btnCrearCuenta.textContent =
+                "Guardando...";
+
+
+            // ==================================================
+            // ENVIAR A FLASK
+            // ==================================================
+
+            fetch("/api/usuarios", {
+
+                method: "POST",
+
+                headers: {
+
+                    "Content-Type":
+                        "application/json"
+
+                },
+
+                body: JSON.stringify({
+
+                    nombre:
+                        nombreUsuario,
+
+                    usuario:
+                        nombreLogin,
+
+                    correo:
+                        correoUsuario,
+
+                    password:
+                        password,
+
+                    rol:
+                        rolUsuario
+
+                })
+
+            })
+
+            .then(respuesta =>
+                respuesta.json()
+            )
+ 
+            .then(data => {
+
+                if (!data.ok) {
+
+                    mensaje.textContent =
+                        data.mensaje;
+
+                    mensaje.style.color =
+                        "red";
+
+                    btnCrearCuenta.disabled =
+                        false;
+
+                    btnCrearCuenta.textContent =
+                        "Confirmar";
+
+                    return;
+                }
+
+
+                mensaje.textContent =
+                    "✓ Cuenta creada correctamente.";
+
+                mensaje.style.color =
+                    "green";
+
+
+                setTimeout(
+                    function() {
+
+                        window.location.href =
+                            "login.html";
+
+                    },
+                    1500
+                );
+
+            })
+
+            .catch(error => {
+
+                console.error(error);
+
+                mensaje.textContent =
+                    "Error al comunicarse con el servidor.";
+
+                mensaje.style.color =
+                    "red";
+
+                btnCrearCuenta.disabled =
+                    false;
+
+                btnCrearCuenta.textContent =
+                    "Confirmar";
+
+            });
+
+        }
+
+
+        // ==================================================
+        // BOTÓN CONFIRMAR
+        // ==================================================
+
+        btnCrearCuenta.addEventListener(
+            "click",
+            crearCuenta
+        );
+
+
+        btnAtras.addEventListener(
+            "click",
+            function() {
+
+                window.history.back();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

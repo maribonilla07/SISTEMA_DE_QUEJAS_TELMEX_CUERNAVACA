@@ -1,0 +1,597 @@
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+    --azul: #1e90ff;
+    --azul-borde: #0d6fd6;
+    --azul-activo: #0b5ec7;
+    --azul-tabla: #2876b8;
+    --azul-tabla-borde: #145b96;
+    --texto: #263746;
+    --gris-borde: #cbd5df;
+    --fondo-pagina: #2a1a30;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: var(--fondo-pagina);
+    color: var(--texto);
+    overflow: hidden;
+}
+
+button,
+input {
+    font: inherit;
+    max-width: 100%;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   VENTANA
+========================================================= */
+
+.contenedor-principal {
+    width: 100%;
+    height: 100vh;
+    padding: 2px;
+}
+
+/* La barra de título no se muestra en este diseño */
+.titulo-ventana {
+    display: none;
+}
+
+.ventana {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border: 2px solid #1b1b1b;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   MENÚ LATERAL
+========================================================= */
+
+.panel-menu {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 265px;
+    width: 265px;
+    height: 100%;
+    padding: 14px 14px 20px;
+    gap: 7px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    border-right: 1px solid #dfe5ea;
+    background: #ffffff;
+}
+
+.menu-titulo {
+    padding: 4px 0 10px;
+    color: #444444;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.item-menu {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-height: 38px;
+    padding: 8px 8px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 3px;
+    background: var(--azul);
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.15;
+    transition: background .2s;
+}
+
+.item-menu:hover {
+    background: #0f7fee;
+}
+
+.item-menu.activo {
+    background: var(--azul-activo);
+    outline: 2px solid #8fc3ff;
+    outline-offset: -3px;
+}
+
+
+/* =========================================================
+   CONTENIDO
+========================================================= */
+
+.contenido {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    padding: 22px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #ffffff;
+}
+
+
+/* =========================================================
+   ENCABEZADO
+========================================================= */
+
+.encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #dddddd;
+}
+
+.titulo {
+    color: #222222;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.encabezado-derecha {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* BUSCADOR */
+
+.busqueda-fija {
+    display: flex;
+    align-items: stretch;
+    width: 240px;
+    height: 45px;
+    overflow: hidden;
+    border: 1px solid #cbd5df;
+    border-radius: 6px;
+    background: #ffffff;
+}
+
+.btn-lupa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 46px;
+    padding: 0;
+    border: none;
+    background: var(--azul);
+}
+
+.btn-lupa img {
+    width: 26px;
+    height: 26px;
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.buscar {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+    border: none;
+    outline: none;
+    color: #333333;
+    font-size: 14px;
+}
+
+.buscar::placeholder {
+    color: #999999;
+}
+
+
+/* USUARIO */
+
+.logo-usuario {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #d3dae0;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.logo-usuario > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.menu-usuario {
+    display: none;
+    position: absolute;
+    top: 56px;
+    right: 0;
+    width: 230px;
+    padding: 15px;
+    border: 1px solid #e1e7ec;
+    border-radius: 9px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, .18);
+    cursor: default;
+    z-index: 100;
+}
+
+.menu-usuario.visible {
+    display: block;
+}
+
+.nombre-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px 4px 13px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e8edf1;
+}
+
+.nombre-usuario strong {
+    color: #263746;
+    font-size: 14px;
+}
+
+.nombre-usuario span {
+    color: #758493;
+    font-size: 12px;
+}
+
+.btn-cerrar-sesion {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 5px;
+    background: #e02020;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #c01818;
+}
+
+.btn-cerrar-sesion:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+
+/* TELMEX */
+
+.logo-telmex {
+    display: flex;
+    align-items: center;
+    height: 48px;
+}
+
+.logo-telmex img {
+    display: block;
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   SECCIÓN DE LA TABLA
+========================================================= */
+
+.area-contenido {
+    width: 100%;
+}
+
+.barra-tabla {
+    margin-bottom: 18px;
+}
+
+.acciones-tabla {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.btn-actualizar {
+    height: 43px;
+    padding: 0 20px;
+    border: 1px solid var(--azul-borde);
+    border-radius: 4px;
+    background: var(--azul);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.btn-actualizar:hover {
+    background: #0f7fee;
+}
+
+.btn-actualizar:disabled {
+    background: #8bbce8;
+    cursor: wait;
+}
+
+
+/* BARRA DE ESTADO */
+
+.resumen-registros {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 45px;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+    border: 1px solid #dce5ef;
+    border-radius: 4px;
+    background: #f5f8fc;
+}
+
+.estado-carga {
+    color: #555555;
+    text-align: right;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLA
+========================================================= */
+
+.contenedor-tabla {
+    position: relative;
+    width: 100%;
+    min-height: 180px;
+    max-height: calc(100vh - 330px);
+    overflow: auto;
+    border: 1px solid var(--gris-borde);
+    background: #ffffff;
+    scrollbar-width: auto;
+    scrollbar-color: #8cabc9 #edf1f5;
+}
+
+.contenedor-tabla::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+}
+
+.contenedor-tabla::-webkit-scrollbar-track {
+    background: #edf1f5;
+}
+
+.contenedor-tabla::-webkit-scrollbar-thumb {
+    border-radius: 5px;
+    background: #8cabc9;
+}
+
+.contenedor-tabla::-webkit-scrollbar-thumb:hover {
+    background: #5d84ad;
+}
+
+.tabla-escaladas {
+    width: max-content;
+    min-width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    color: #222222;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.tabla-escaladas th {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 12px 9px;
+    border-right: 1px solid #b9c9d8;
+    border-bottom: 2px solid var(--azul-tabla-borde);
+    background: var(--azul-tabla);
+    color: #ffffff;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.tabla-escaladas td {
+    max-width: 260px;
+    height: 32px;
+    padding: 8px 9px;
+    overflow: hidden;
+    border-right: 1px solid #dedede;
+    border-bottom: 1px solid #dedede;
+    background: #ffffff;
+    text-align: left;
+    text-overflow: ellipsis;
+}
+
+/* Anchos mínimos de las primeras columnas */
+
+.tabla-escaladas th:nth-child(1),
+.tabla-escaladas td:nth-child(1) {
+    min-width: 120px;
+}
+
+.tabla-escaladas th:nth-child(2),
+.tabla-escaladas td:nth-child(2),
+.tabla-escaladas th:nth-child(3),
+.tabla-escaladas td:nth-child(3) {
+    min-width: 156px;
+}
+
+.tabla-escaladas th:nth-child(7),
+.tabla-escaladas td:nth-child(7) {
+    min-width: 132px;
+}
+
+.tabla-escaladas th:nth-child(12),
+.tabla-escaladas td:nth-child(12),
+.tabla-escaladas th:nth-child(13),
+.tabla-escaladas td:nth-child(13),
+.tabla-escaladas th:nth-child(16),
+.tabla-escaladas td:nth-child(16),
+.tabla-escaladas th:nth-child(22),
+.tabla-escaladas td:nth-child(22) {
+    min-width: 120px;
+}
+
+.tabla-escaladas tbody tr:nth-child(even) td {
+    background: #f5f8fc;
+}
+
+.tabla-escaladas tbody tr:hover td {
+    background: #e7f2ff;
+}
+
+
+/* ESTADOS */
+
+.tabla-escaladas td.estado-completada {
+    background: #b8f5b8 !important;
+    color: #087b20;
+    font-weight: bold;
+}
+
+.tabla-escaladas td.estado-pendiente {
+    background: #fff2bd !important;
+    color: #8b6400;
+    font-weight: bold;
+}
+
+
+/* SIN REGISTROS: el mensaje se queda visible aunque la tabla
+   tenga scroll horizontal */
+
+.tabla-escaladas td.mensaje-tabla {
+    max-width: none;
+    height: 130px;
+    overflow: visible;
+    background: #fafafa !important;
+    color: #888888;
+    font-size: 13px;
+}
+
+.mensaje-fijo {
+    position: sticky;
+    left: 0;
+    width: calc(100vw - 340px);
+    padding: 20px;
+    text-align: center;
+    white-space: normal;
+}
+
+
+/* PIE */
+
+.pie-tabla {
+    padding: 14px 8px 6px;
+    color: #71808d;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TABLET Y MÓVIL
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .panel-menu {
+        flex-basis: 220px;
+        width: 220px;
+    }
+
+    .contenido {
+        padding: 18px 16px;
+    }
+
+    .mensaje-fijo {
+        width: calc(100vw - 300px);
+    }
+}
+
+@media (max-width: 700px) {
+
+    body {
+        overflow: auto;
+    }
+
+    .contenedor-principal {
+        height: auto;
+        min-height: 100vh;
+    }
+
+    .ventana {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .panel-menu {
+        flex: none;
+        width: 100%;
+        height: auto;
+        max-height: 230px;
+        border-right: none;
+        border-bottom: 1px solid #dfe5ea;
+    }
+
+    .contenido {
+        height: auto;
+        overflow: visible;
+    }
+
+    .encabezado {
+        align-items: flex-start;
+    }
+
+    .busqueda-fija {
+        width: 190px;
+    }
+
+    .contenedor-tabla {
+        max-height: 65vh;
+    }
+
+    .mensaje-fijo {
+        width: calc(100vw - 70px);
+    }
+}

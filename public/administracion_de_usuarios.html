@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administración de usuarios</title>
+    <link rel="stylesheet" href="css/administracion_de_usuarios.css">
+    <script src="js/administracion_de_usuarios.js" defer></script>
+</head>
+
+<body>
+<div class="contenedor">
+
+    <header class="encabezado">
+        <div>
+            <h1>Administración de usuarios</h1>
+            <p>Gestión de cuentas y accesos al sistema</p>
+        </div>
+    </header>
+
+    <section class="estadisticas">
+        <div class="tarjeta">
+            <span>Total de usuarios</span>
+            <strong id="totalUsuarios">0</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>Administradores</span>
+            <strong id="totalAdmins">0</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>Operadores</span>
+            <strong id="totalOperadores">0</strong>
+        </div>
+
+        <div class="tarjeta">
+            <span>Visitantes</span>
+            <strong id="totalVisitantes">0</strong>
+        </div>
+    </section>
+
+    <section class="contenido">
+        <div class="barra">
+            <h2>Usuarios registrados</h2>
+
+            <div class="acciones-barra">
+                <input
+                    type="search"
+                    id="buscarUsuario"
+                    placeholder="Buscar por nombre, usuario o correo..."
+                    autocomplete="off"
+                >
+
+                <button type="button" id="btnActualizar">
+                    ↻ Actualizar
+                </button>
+
+                <button type="button" id="btnNuevoUsuario">
+                    + Nuevo usuario
+                </button>
+            </div>
+        </div>
+
+        <div id="mensajeActualizacion" role="status" aria-live="polite"></div>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Usuario</th>
+                        <th>Correo</th>
+                        <th>Rol</th>
+                        <th>Fecha de registro</th>
+                        <th>Último ingreso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaUsuarios">
+                    <tr>
+                        <td colspan="8">Cargando usuarios...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modalUsuario" aria-hidden="true">
+    <div class="modal-contenido" role="dialog" aria-modal="true"
+         aria-labelledby="tituloModal">
+
+        <div class="modal-header">
+            <h2 id="tituloModal">Nuevo usuario</h2>
+            <button type="button" id="btnCerrarModal" class="cerrar"
+                    aria-label="Cerrar">×</button>
+        </div>
+
+        <form id="formUsuario">
+            <input type="hidden" id="id_usuario">
+
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" maxlength="150" required>
+
+            <label for="usuario">Nombre de usuario</label>
+            <input type="text" id="usuario" maxlength="100" required>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" maxlength="150">
+
+            <label for="rol">Rol del usuario</label>
+            <select id="rol" required>
+                <option value="administrador">Administrador</option>
+                <option value="operador">Operador</option>
+                <option value="visitante">Visitante</option>
+            </select>
+
+            <label for="password" id="labelPassword">Contraseña</label>
+            <input
+                type="password"
+                id="password"
+                minlength="8"
+                autocomplete="new-password"
+                placeholder="Mínimo 8 caracteres"
+            >
+
+            <small id="ayudaPassword">
+                La contraseña es obligatoria al registrar un usuario.
+            </small>
+
+            <div id="mensajeFormulario" role="alert"></div>
+
+            <div class="modal-botones">
+                <button type="button" id="btnCancelar">Cancelar</button>
+                <button type="submit" id="btnGuardar">Guardar usuario</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

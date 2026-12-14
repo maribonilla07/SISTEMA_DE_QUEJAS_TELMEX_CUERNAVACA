@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sistema Telmex</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100%;
+            height: 100vh;
+            background: white;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            overflow: hidden;
+        }
+
+        .contenedor-logo {
+            width: 100%;
+            height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo {
+            width: 250px;
+            height: auto;
+
+            display: block;
+
+            animation: secuenciaLogo 3s ease-in-out forwards;
+        }
+
+        /* =========================
+           ANIMACIÓN DEL LOGO
+           ========================= */
+
+        @keyframes secuenciaLogo {
+
+            /* Aparece */
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            /* Logo completamente visible */
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            /* Se mantiene */
+            66.6% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            /* Zoom y desaparece */
+            100% {
+                opacity: 0;
+                transform: scale(3);
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         LOGO TELMEX
+         ========================= -->
+
+    <div class="contenedor-logo">
+
+        <img
+            src="imagenes/telmex-logo.png"
+            class="logo"
+            alt="Logo Telmex"
+        >
+
+    </div>
+
+
+    <!-- =========================
+         REDIRECCIÓN AL MENÚ
+         (login.html es el menú con los botones
+         "Iniciar sesión" y "Crear cuenta")
+         ========================= -->
+
+    <script>
+
+        setTimeout(function() {
+
+            window.location.href = "login.html";
+
+        }, 3000);
+
+    </script>
+
+</body>
+
+</html>

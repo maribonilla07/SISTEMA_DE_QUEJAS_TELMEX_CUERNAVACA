@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>HISTORIAL DE DESCARGAS</title>
+
+    <link
+        rel="stylesheet"
+        href="css/HISTORIAL DE DESCARGAS.css"
+    >
+
+</head>
+
+
+<body>
+
+
+<div class="contenedor-principal">
+
+
+    <div class="titulo-ventana">
+
+        HISTORIAL DE DESCARGAS
+
+    </div>
+
+
+    <div class="ventana">
+        <nav class="panel-menu">
+
+
+            <div class="menu-titulo">
+
+                MENÚ PRINCIPAL
+
+            </div>
+            <a 
+    class="item-menu" 
+    href="informacion del portal.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📋 información del portal
+</a>
+
+<a 
+    class="item-menu" 
+    href="BUSQUEDAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🔎 BUSQUEDADS
+</a>
+
+<a 
+    class="item-menu" 
+    href="tablas qj cuautla.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📊 tablas qj cuautla
+</a>
+
+<a 
+    class="item-menu" 
+    href="REP QPENDIENTES.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📑 REP Qpendientes
+</a>
+
+<a 
+    class="item-menu" 
+    href="DTTV VOL.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📺 Dttv vol
+</a>
+
+<a 
+    class="item-menu" 
+    href="QJ DASHBOARD.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📈 Qj dashboard
+</a>
+
+<a 
+    class="item-menu" 
+    href="RESUMEN B.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📊 Resumen b
+</a>
+
+<a 
+    class="item-menu" 
+    href="ESCALADA B.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🚨 escalada b
+</a>
+
+<a 
+    class="item-menu" 
+    href="PISABLEX.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🔧 pisaplex
+</a>
+
+<a 
+    class="item-menu" 
+    href="DASH QUEJAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📉 dash quejas
+</a>
+
+<a 
+    class="item-menu" 
+    href="REPORTES.HTML" 
+    onclick="seleccionarMenu(this)"
+>
+    📄 reportes
+</a>
+
+<a 
+    class="item-menu" 
+    href="FTTH.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🌐 ftth
+</a>
+
+<a 
+    class="item-menu" 
+    href="FILTROS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    ⚙️ filtros
+</a>
+
+<a 
+    class="item-menu" 
+    href="FORMATOLAYOUT.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🗂️ formatolayout
+</a>
+<a 
+    class="item-menu" 
+    href="incidencias.html" 
+    onclick="seleccionarMenu(this)"
+>
+    ⚠️ incidencias
+</a>
+
+<a 
+    class="item-menu" 
+    href="HISTORIAL DE DESCARGAS.html" 
+    onclick="seleccionarMenu(this)"
+>
+    📥 Historial de descargas
+</a>
+
+<a 
+    class="item-menu" 
+    href="mapa.html" 
+    onclick="seleccionarMenu(this)"
+>
+    🗺️ mapa
+</a>
+        </nav>
+
+
+        <!-- =================================================
+             CONTENIDO
+        ================================================== -->
+
+        <div class="contenido">
+
+
+            <!-- =================================================
+                 ENCABEZADO
+            ================================================== -->
+
+            <div class="encabezado">
+
+
+                <div>
+
+                    <div class="titulo">
+
+                        HISTORIAL DE DESCARGAS
+
+                    </div>
+
+                </div>
+
+
+                <div class="encabezado-derecha">
+
+
+                    <!-- BUSCADOR -->
+
+                    <div class="busqueda-fija">
+
+
+                        <button
+                            class="btn-lupa"
+                            title="Buscar"
+                            onclick="buscar()"
+                            type="button"
+                        >
+
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar"
+                            >
+
+                        </button>
+
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            onkeyup="buscar()"
+                            autocomplete="off"
+                        >
+
+
+                    </div>
+
+
+                    <!-- ACTUALIZAR -->
+
+                    <button
+                        type="button"
+                        id="btnActualizarHistorial"
+                        class="btn-actualizar"
+                        onclick="cargarHistorialDescargas()"
+                        title="Actualizar historial"
+                    >
+
+                        ↻
+
+                    </button>
+
+
+                    <!-- USUARIO -->
+
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario"
+                    >
+
+
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario"
+                        >
+
+
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario"
+                        >
+
+
+                            <div class="nombre-usuario">
+
+
+                                <strong
+                                    id="nombreUsuarioPortal"
+                                >
+
+                                    Usuario
+
+                                </strong>
+
+
+                                <span
+                                    id="rolUsuarioPortal"
+                                >
+
+                                    Usuario
+
+                                </span>
+
+
+                            </div>
+
+
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal"
+                                type="button"
+                            >
+
+                                Cerrar sesión
+
+                            </button>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- LOGO TELMEX -->
+
+                    <div
+                        class="logo-telmex"
+                        title="Telmex"
+                    >
+
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex"
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+            <!-- =================================================
+                 AREA DE CONTENIDO
+            ================================================== -->
+
+            <main
+                class="area-contenido"
+                id="areaContenido"
+            >
+
+
+                <!-- ESTADO -->
+
+                <div
+                    class="estado-historial"
+                    id="estadoHistorial"
+                >
+
+                    <span
+                        class="indicador-estado"
+                        id="indicadorEstado"
+                    ></span>
+
+
+                    <span id="textoEstado">
+
+                        Conectando con el historial...
+
+                    </span>
+
+
+                </div>
+
+
+                <!-- =================================================
+                     DESCARGAS DE HOY
+                ================================================== -->
+
+                <section class="seccion-descargas">
+
+
+                    <div class="titulo-seccion-descargas">
+
+
+                        <div class="icono-seccion">
+
+                            ↓
+
+                        </div>
+
+
+                        <div>
+
+                            <h2>
+
+                                Descargas de hoy
+
+                            </h2>
+
+
+                            <p>
+
+                                Registro automático de los archivos
+                                descargados el día de hoy.
+
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="informacion-descargas">
+
+                        <span>
+
+                            Descargas de hoy:
+
+                        </span>
+
+
+                        <strong
+                            id="contadorDescargasHoy"
+                        >
+
+                            0
+
+                        </strong>
+
+
+                    </div>
+
+
+                    <div class="tabla-contenedor">
+
+
+                        <table class="tabla-descargas">
+
+
+                            <thead>
+
+
+                                <tr>
+
+
+                                    <th>
+
+                                        Hora de descarga
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Archivo
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Origen
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Tamaño
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Estado
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Acción
+
+                                    </th>
+
+
+                                </tr>
+
+
+                            </thead>
+
+
+                            <tbody
+                                id="tablaDescargasHoy"
+                            >
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                    <div class="nota-descargas">
+
+                        Las descargas se registran automáticamente
+                        cada hora.
+
+                    </div>
+
+
+                </section>
+
+
+                <!-- =================================================
+                     DESCARGAS ANTERIORES
+                ================================================== -->
+
+                <section class="seccion-descargas">
+
+
+                    <div class="titulo-seccion-descargas">
+
+
+                        <div class="icono-seccion carpeta">
+
+                            📁
+
+                        </div>
+
+
+                        <div>
+
+
+                            <h2>
+
+                                Descargas anteriores
+
+                            </h2>
+
+
+                            <p>
+
+                                Descarga archivos generados en fechas
+                                anteriores.
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="informacion-descargas">
+
+
+                        <span>
+
+                            Descargas anteriores:
+
+                        </span>
+
+
+                        <strong
+                            id="contadorDescargasAnteriores"
+                        >
+
+                            0
+
+                        </strong>
+
+
+                    </div>
+
+
+                    <div class="tabla-contenedor">
+
+
+                        <table class="tabla-descargas">
+
+
+                            <thead>
+
+
+                                <tr>
+
+
+                                    <th>
+
+                                        Fecha
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Hora
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Archivo
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Origen
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Tamaño
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Estado
+
+                                    </th>
+
+
+                                    <th>
+
+                                        Acción
+
+                                    </th>
+
+
+                                </tr>
+
+
+                            </thead>
+
+
+                            <tbody
+                                id="tablaDescargasAnteriores"
+                            >
+
+                            </tbody>
+
+
+                        </table>
+
+
+                    </div>
+
+
+                    <div
+                        class="pie-tabla"
+                        id="pieTablaDescargas"
+                    >
+
+                    </div>
+
+
+                </section>
+
+
+            </main>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+<script
+    src="js/HISTORIAL DE DESCARGAS.js"
+></script>
+
+
+</body>
+
+</html>

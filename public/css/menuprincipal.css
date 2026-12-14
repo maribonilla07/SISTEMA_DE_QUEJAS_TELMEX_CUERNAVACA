@@ -1,0 +1,1025 @@
+:root {
+    --azul-boton: #1e90ff;
+    --azul-boton-hover: #0f7fee;
+    --azul-borde: #0d6fd6;
+
+    --rojo-alerta: #e8221b;
+    --rojo-alerta-glow: #ff3b30;
+
+    --gris-fondo: #f4f4f4;
+    --panel-fondo: #ffffff;
+    --panel-ancho: min(256px, 78%);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--gris-fondo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* =========================================================
+   ESTRUCTURA Y VENTANA PRINCIPAL
+========================================================= */
+
+.contenedor-principal {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.titulo-ventana {
+    display: none;
+}
+
+.ventana {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: var(--panel-fondo);
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   BOTÓN Y PANEL DE MENÚ LATERAL
+========================================================= */
+
+.btn-menu {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 4px;
+    background: var(--azul-boton);
+    cursor: pointer;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    transition: background .15s ease, left .25s ease;
+}
+
+.btn-menu:hover {
+    background: var(--azul-boton-hover);
+}
+
+.btn-menu span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: #fff;
+    border-radius: 1px;
+}
+
+.ventana.menu-abierto .btn-menu {
+    left: calc(var(--panel-ancho) + 10px);
+    background: #c0392b;
+}
+
+.ventana.menu-abierto .btn-menu span {
+    display: none;
+}
+
+.ventana.menu-abierto .btn-menu::before,
+.ventana.menu-abierto .btn-menu::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 2px;
+    background: #fff;
+    border-radius: 1px;
+}
+
+.ventana.menu-abierto .btn-menu::before {
+    transform: rotate(45deg);
+}
+
+.ventana.menu-abierto .btn-menu::after {
+    transform: rotate(-45deg);
+}
+
+.panel-menu {
+    position: absolute;
+    top: 26px;
+    left: 14px;
+    width: var(--panel-ancho);
+    height: calc(100% - 64px);
+    background: #fafafa;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    padding: 38px 10px 10px 10px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    z-index: 20;
+    transform: translateX(-280px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .25s ease, opacity .2s ease;
+}
+
+.ventana.menu-abierto .panel-menu {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.panel-menu .item-menu {
+    display: block;
+    width: 100%;
+    min-height: 36px;
+    margin-bottom: 6px;
+    padding: 7px 10px;
+    background: var(--azul-boton);
+    border: 1px solid var(--azul-borde);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background .15s ease, transform .1s ease;
+}
+
+.panel-menu .item-menu:hover {
+    background: var(--azul-boton-hover);
+}
+
+.panel-menu .item-menu:active {
+    transform: scale(.98);
+}
+
+.panel-menu .item-menu.activo {
+    background: #0f5fbf;
+    box-shadow: inset 0 0 0 2px #ffffff55;
+}
+
+
+/* =========================================================
+   CONTENIDO PRINCIPAL
+========================================================= */
+
+.contenido {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: clamp(60px, 12vh, 80px);
+    padding-left: 12px;
+    padding-right: 12px;
+    padding-bottom: 16px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+
+/* =========================================================
+   FILA DE ICONOS SUPERIORES
+========================================================= */
+
+.fila-iconos {
+    position: absolute;
+    top: 22px;
+    right: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    height: 52px;
+}
+
+.icono-campana,
+.icono-usuario,
+.logo-telmex {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.icono-campana {
+    border-radius: 50%;
+    border: 1px dashed #c9c9c9;
+    background: #fafafa;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.icono-campana:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+.icono-campana img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+    display: block;
+}
+
+.icono-campana .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    background: #d32f2f;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+}
+
+.icono-campana.tiene-alerta .badge {
+    display: flex;
+}
+
+.panel-notificaciones {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: min(260px, 80vw);
+    max-height: 300px;
+    overflow-y: auto;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .18);
+    padding: 10px;
+    z-index: 100;
+    display: none;
+}
+
+.panel-notificaciones.visible {
+    display: block;
+    animation: aparecerNotificacion .15s ease;
+}
+
+@keyframes aparecerNotificacion {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.titulo-notificaciones {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.notificacion {
+    padding: 10px;
+    margin-bottom: 6px;
+    background: #fff3f3;
+    border-left: 4px solid var(--rojo-alerta);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.notificacion:hover {
+    background: #ffe3e3;
+}
+
+.notificacion strong {
+    display: block;
+    font-size: 11px;
+    color: #c71914;
+    margin-bottom: 4px;
+}
+
+.notificacion span {
+    display: block;
+    font-size: 10px;
+    color: #555;
+    line-height: 1.4;
+}
+
+.sin-notificaciones {
+    text-align: center;
+    padding: 20px 10px;
+    color: #888;
+    font-size: 11px;
+}
+
+.icono-usuario {
+    border-radius: 50%;
+    border: 1px dashed #c9c9c9;
+    background: #fafafa;
+    overflow: visible;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.icono-usuario:hover {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+}
+
+.icono-usuario img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 50%;
+}
+
+.menu-usuario {
+    position: absolute;
+    top: 54px;
+    right: 0;
+    width: min(190px, 80vw);
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .18);
+    padding: 10px;
+    z-index: 100;
+    display: none;
+}
+
+.menu-usuario.visible {
+    display: block;
+    animation: aparecerUsuario .15s ease;
+}
+
+@keyframes aparecerUsuario {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nombre-usuario {
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.nombre-usuario strong {
+    display: block;
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.nombre-usuario span {
+    display: block;
+    font-size: 10px;
+    color: #888;
+}
+
+.btn-cerrar-sesion {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 4px;
+    background: var(--rojo-alerta);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+
+.btn-cerrar-sesion:hover {
+    background: #c71914;
+}
+
+.logo-telmex {
+    background: #fafafa;
+    border: 1px dashed #c9c9c9;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.logo-telmex img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 4px;
+}
+
+
+/* =========================================================
+   BOTÓN DE CREDENCIALES DEL PORTAL (CENTRADO Y AZUL)
+========================================================= */
+
+.btn-credenciales-portal {
+    display: block !important;
+    width: 100% !important;
+    max-width: 220px !important;
+    margin: 10px auto !important;
+    padding: 10px 16px !important;
+    background: var(--azul-boton) !important;
+    border: 1px solid var(--azul-borde) !important;
+    border-radius: 6px !important;
+    color: #fff !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    text-align: center !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: 0 4px 10px rgba(30, 144, 255, 0.25) !important;
+    transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease !important;
+}
+
+.btn-credenciales-portal:hover {
+    background: var(--azul-boton-hover) !important;
+    box-shadow: 0 6px 14px rgba(30, 144, 255, 0.35) !important;
+    transform: translateY(-1px) !important;
+}
+
+.btn-credenciales-portal:active {
+    transform: scale(0.97) !important;
+    box-shadow: 0 2px 5px rgba(30, 144, 255, 0.2) !important;
+}
+
+
+/* =========================================================
+   ALERTAS Y NOTIFICACIONES DE INCIDENCIAS
+   La flecha y la caja van fuera del flujo (position: absolute)
+   para que la campana nunca se mueva al mostrarlas.
+========================================================= */
+
+.contenedor-alerta-campana {
+    position: relative;
+    display: inline-block;
+}
+
+.flecha {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: calc(50% - 18px);
+    width: 0;
+    height: 0;
+    border-left: 18px solid transparent;
+    border-right: 18px solid transparent;
+    border-bottom: 26px solid var(--rojo-alerta-glow);
+    filter: drop-shadow(0 0 6px rgba(255, 59, 48, 0.7));
+    pointer-events: none;
+    z-index: 2500;
+}
+
+.caja-alerta {
+    position: absolute;
+    top: calc(100% + 28px);
+    right: -10px;
+    width: 230px;
+    max-width: calc(100vw - 24px);
+    background: var(--rojo-alerta);
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 8px 20px rgba(255, 42, 42, 0.4);
+    text-align: center;
+    z-index: 2500;
+}
+
+.btn-cerrar-alerta {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 50%;
+    transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn-cerrar-alerta:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: scale(1.1);
+}
+
+.caja-alerta h2 {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.caja-alerta p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* El atributo hidden debe ganar sobre position/display */
+.flecha[hidden],
+.caja-alerta[hidden] {
+    display: none !important;
+}
+
+.btn-atras {
+    position: absolute;
+    bottom: 24px;
+    right: 30px;
+    padding: 9px 26px;
+    background: var(--azul-boton);
+    border: 1px solid var(--azul-borde);
+    border-radius: 3px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background .15s ease, transform .1s ease;
+}
+
+.btn-atras:hover {
+    background: var(--azul-boton-hover);
+}
+
+.btn-atras:active {
+    transform: scale(.97);
+}
+
+
+/* =========================================================
+   MODAL DE CREDENCIALES
+========================================================= */
+
+.modal-credenciales {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.60);
+    z-index: 99999;
+    padding: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+.modal-credenciales.visible {
+    display: flex;
+}
+
+.contenido-credenciales {
+    position: relative;
+    width: min(560px, calc(100vw - 32px));
+    max-width: 100%;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.30);
+    box-sizing: border-box;
+    animation: aparecerCredenciales .20s ease;
+}
+
+@keyframes aparecerCredenciales {
+    from {
+        opacity: 0;
+        transform: translateY(-20px) scale(.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.encabezado-credenciales {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.encabezado-credenciales h2 {
+    margin: 0;
+    color: #005baa;
+    font-size: clamp(17px, 4vw, 21px);
+}
+
+.btn-cerrar-credenciales {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #e8e8e8;
+    color: #333;
+    font-size: 25px;
+    line-height: 35px;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .15s ease, transform .15s ease;
+}
+
+.btn-cerrar-credenciales:hover {
+    background: #d5d5d5;
+    transform: scale(1.05);
+}
+
+.texto-credenciales {
+    color: #555;
+    line-height: 1.5;
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.campo-credenciales {
+    margin-bottom: 17px;
+}
+
+.campo-credenciales label {
+    display: block;
+    margin-bottom: 7px;
+    font-weight: bold;
+    color: #333;
+    font-size: 13px;
+}
+
+.campo-credenciales input {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 16px;
+    outline: none;
+    background: #fff;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.campo-credenciales input:focus {
+    border-color: var(--azul-boton);
+    box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.15);
+}
+
+.acciones-modal-credenciales {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 22px;
+}
+
+.btn-guardar-credenciales,
+.btn-cancelar-credenciales {
+    flex: 1;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-guardar-credenciales {
+    border: none;
+    background: var(--azul-boton);
+    color: #fff;
+}
+
+.btn-guardar-credenciales:hover {
+    background: var(--azul-boton-hover);
+}
+
+.btn-cancelar-credenciales {
+    border: 1px solid #bbb;
+    background: #f2f2f2;
+    color: #444;
+}
+
+.btn-cancelar-credenciales:hover {
+    background: #e2e2e2;
+}
+
+.mensaje-credenciales {
+    display: none;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    text-align: center;
+}
+
+.mensaje-credenciales.visible {
+    display: block;
+}
+
+.mensaje-credenciales.exito {
+    background: #e8f7ee;
+    color: #16833b;
+    border: 1px solid #b9e5c8;
+}
+
+.mensaje-credenciales.error {
+    background: #fff0f0;
+    color: #c71914;
+    border: 1px solid #f0b5b5;
+}
+
+
+/* =========================================================
+   PANEL DE ESTADO DE CREDENCIALES
+========================================================= */
+
+.estado-credenciales {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    width: min(300px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    padding: 18px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.20);
+    border-left: 5px solid var(--azul-boton);
+    z-index: 5000;
+}
+
+.estado-credenciales > div {
+    margin-bottom: 8px;
+    color: #444;
+}
+
+.estado-credenciales span {
+    display: block;
+    color: #16833b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+.acciones-credenciales {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.acciones-credenciales button {
+    flex: 1;
+    padding: 8px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#btnEditarCredencialesPortal {
+    background: var(--azul-boton);
+    color: #fff;
+}
+
+#btnEditarCredencialesPortal:hover {
+    background: var(--azul-boton-hover);
+}
+
+
+/* =========================================================
+   ADMINISTRACIÓN DE USUARIOS
+========================================================= */
+
+.btn-administracion-usuarios {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 8px;
+    border: none;
+    border-radius: 4px;
+    background: var(--azul-boton);
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background .15s ease;
+}
+
+.btn-administracion-usuarios:hover {
+    background: var(--azul-boton-hover);
+}
+
+.btn-administracion-usuarios[hidden] {
+    display: none !important;
+}
+
+.modal-administracion-usuarios {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(0, 0, 0, .65);
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.contenido-administracion-usuarios {
+    width: 96%;
+    height: 94%;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.encabezado-administracion-usuarios {
+    min-height: 55px;
+    background: #0878d1;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.encabezado-administracion-usuarios h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+#btnCerrarAdministracionUsuarios {
+    background: white;
+    color: #0878d1;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+#iframeAdministracionUsuarios {
+    width: 100%;
+    flex: 1;
+    border: none;
+}
+
+
+/* =========================================================
+   MEDIA QUERIES Y ADAPTABILIDAD MÓVIL
+========================================================= */
+
+@media (pointer: coarse) {
+    .panel-menu .item-menu,
+    .btn-guardar-credenciales,
+    .btn-cancelar-credenciales,
+    .btn-atras,
+    .btn-credenciales-portal,
+    .btn-cerrar-sesion,
+    .btn-cerrar-credenciales,
+    #btnEditarCredencialesPortal,
+    #btnEliminarCredencialesPortal {
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 600px) {
+    :root {
+        --panel-ancho: min(280px, 82vw);
+    }
+
+    .contenido {
+        padding: 64px 12px 75px;
+    }
+
+    .fila-iconos {
+        right: 10px;
+        gap: 8px;
+    }
+
+    .contenido-credenciales {
+        width: 100%;
+        max-height: calc(100dvh - 24px);
+        padding: 20px;
+    }
+
+    .acciones-modal-credenciales {
+        flex-direction: column;
+    }
+
+    .btn-guardar-credenciales,
+    .btn-cancelar-credenciales {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .caja-alerta {
+        width: 190px;
+    }
+
+    .btn-atras {
+        right: 12px;
+        bottom: 12px;
+    }
+}
+
+@media (max-width: 400px) {
+    .modal-credenciales {
+        padding: 10px;
+    }
+
+    .contenido-credenciales {
+        padding: 16px;
+    }
+
+    .encabezado-credenciales h2 {
+        font-size: 17px;
+    }
+
+    .campo-credenciales input {
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .icono-campana,
+    .icono-usuario,
+    .logo-telmex {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-height: 500px) {
+    .contenido-credenciales {
+        max-height: calc(100dvh - 20px);
+        padding: 16px;
+    }
+
+    .contenido {
+        padding-top: 60px;
+    }
+
+    .panel-menu {
+        padding-top: 55px;
+    }
+}

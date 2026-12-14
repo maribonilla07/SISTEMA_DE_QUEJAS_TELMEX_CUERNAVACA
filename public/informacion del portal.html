@@ -1,0 +1,852 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Telmex - Información del Portal</title>
+
+    <style>
+        :root {
+            --azul: #1e90ff;
+            --azul-hover: #0f7fee;
+            --azul-oscuro: #0f5fbf;
+            --azul-claro: #eaf4ff;
+            --gris-fondo: #f4f4f4;
+            --gris-borde: #d9e1e8;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--gris-fondo);
+            overflow: hidden;
+        }
+
+        body > div {
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .titulo-ventana {
+            display: none;
+        }
+
+        .ventana {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+            background: var(--blanco);
+            border-radius: 0;
+            box-shadow: none;
+            overflow: hidden;
+        }
+
+        .panel-menu {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 220px;
+            height: 100%;
+            background: #fafafa;
+            border-right: 1px solid #d9d9d9;
+            padding: 18px 10px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 20;
+        }
+
+        .menu-titulo {
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .panel-menu .item-menu {
+            display: block;
+            width: 100%;
+            margin-bottom: 6px;
+            padding: 8px 10px;
+            background: var(--azul);
+            border: 1px solid #0d6fd6;
+            border-radius: 3px;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background .15s ease;
+        }
+
+        .panel-menu .item-menu:hover {
+            background: var(--azul-hover);
+        }
+
+        .panel-menu .item-menu:active {
+            transform: scale(.98);
+        }
+
+        .panel-menu .item-menu.activo {
+            background: var(--azul-oscuro);
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.4);
+        }
+
+        .contenido {
+            position: absolute;
+            top: 0;
+            left: 220px;
+            width: calc(100% - 220px);
+            height: 100%;
+            min-width: 0;
+            padding: 20px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-width: 0;
+            height: 60px;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 15px;
+        }
+
+        .titulo {
+            font-size: clamp(17px, 1.5vw, 23px);
+            font-weight: bold;
+            color: #333;
+        }
+
+        .encabezado-derecha {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+            flex-shrink: 0;
+        }
+
+        .busqueda-fija {
+            display: flex;
+            align-items: center;
+            height: 38px;
+            border: 1px solid #cbd5df;
+            border-radius: 5px;
+            background: white;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .btn-lupa {
+            width: 38px;
+            min-width: 38px;
+            height: 38px;
+            border: none;
+            background: var(--azul);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .btn-lupa:hover {
+            background: var(--azul-hover);
+        }
+
+        .btn-lupa img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .buscar {
+            width: clamp(110px, 15vw, 190px);
+            height: 36px;
+            border: none;
+            outline: none;
+            padding: 0 10px;
+            font-size: 11px;
+            color: #333;
+        }
+
+        .buscar::placeholder {
+            color: #999;
+        }
+
+        .logo-usuario {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: visible;
+            border: 1px solid #d5d5d5;
+            background: #fafafa;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .logo-usuario > img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .menu-usuario {
+            position: absolute;
+            top: 52px;
+            right: 0;
+            width: 300px;
+            background: #fff;
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+            padding: 26px 24px 22px;
+            z-index: 100;
+            display: none;
+            cursor: default;
+            text-align: center;
+        }
+
+        .menu-usuario.visible {
+            display: block;
+            animation: aparecerMenuUsuario .18s ease;
+        }
+
+        @keyframes aparecerMenuUsuario {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .nombre-usuario {
+            margin-bottom: 22px;
+        }
+
+        .nombre-usuario strong {
+            display: block;
+            font-size: 19px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .nombre-usuario span {
+            display: block;
+            font-size: 13px;
+            color: #8a8a8a;
+        }
+
+        .btn-cerrar-sesion {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            background: #e02020;
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .15s ease;
+        }
+
+        .btn-cerrar-sesion:hover {
+            background: #c01818;
+        }
+
+        .logo-telmex {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .logo-telmex img {
+            max-height: 48px;
+            max-width: 145px;
+            object-fit: contain;
+        }
+
+        .control-tabla {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .btn-actualizar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            height: 34px;
+            padding: 0 16px;
+            background: var(--azul);
+            border: 1px solid #0d6fd6;
+            border-radius: 4px;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .15s ease;
+        }
+
+        .btn-actualizar:hover {
+            background: var(--azul-hover);
+        }
+
+        .btn-actualizar:active {
+            transform: scale(.97);
+        }
+
+        .btn-actualizar:disabled {
+            opacity: .7;
+            cursor: not-allowed;
+        }
+
+        .icono-actualizar {
+            font-size: 15px;
+        }
+
+        .contenedor-tabla {
+            width: 100%;
+            height: calc(100% - 150px);
+            min-height: 0;
+            overflow: auto;
+            border: 1px solid #cdd8e3;
+            border-radius: 4px;
+            background: white;
+            will-change: transform;
+        }
+
+        .tabla {
+            border-collapse: collapse;
+            min-width: 6000px;
+            width: max-content;
+            font-size: 10px;
+        }
+
+        .tabla th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: var(--azul);
+            color: white;
+            font-weight: bold;
+            border: 1px solid #0d6fd6;
+            padding: 8px 10px;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        .tabla td {
+            border: 1px solid #e0e5ea;
+            padding: 7px 9px;
+            white-space: nowrap;
+            text-align: center;
+            background: white;
+        }
+
+        .tabla tbody tr:nth-child(even) td {
+            background: #f5f9fd;
+        }
+
+        .tabla tbody tr:hover td {
+            background: var(--azul-claro);
+        }
+
+        .estado {
+            width: 100%;
+            margin-top: 7px;
+            font-size: 10px;
+            color: #777;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 5px 15px;
+        }
+
+        .btn-atras {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            z-index: 30;
+            padding: 8px 25px;
+            background: var(--azul);
+            border: 1px solid #0d6fd6;
+            border-radius: 3px;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background .15s ease;
+        }
+
+        .btn-atras:hover {
+            background: var(--azul-hover);
+        }
+
+        .btn-atras:active {
+            transform: scale(.97);
+        }
+
+        .contenedor-tabla::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        .contenedor-tabla::-webkit-scrollbar-track {
+            background: #edf1f5;
+        }
+
+        .contenedor-tabla::-webkit-scrollbar-thumb {
+            background: #9aa8b5;
+            border-radius: 5px;
+        }
+
+        .contenedor-tabla::-webkit-scrollbar-thumb:hover {
+            background: #71808e;
+        }
+
+        .actualizando {
+            animation: actualizar .6s ease;
+        }
+
+        @keyframes actualizar {
+            0% {
+                opacity: .45;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @media(max-width:1000px) {
+            .panel-menu {
+                width: 180px;
+            }
+
+            .contenido {
+                left: 180px;
+                width: calc(100% - 180px);
+                padding: 15px;
+            }
+
+            .encabezado-derecha {
+                gap: 8px;
+            }
+
+            .buscar {
+                width: 120px;
+            }
+
+            .logo-telmex img {
+                max-width: 100px;
+            }
+        }
+
+        @media(max-width:700px) {
+            .panel-menu {
+                width: 150px;
+                padding: 12px 7px;
+            }
+
+            .panel-menu .item-menu {
+                padding: 8px 5px;
+                font-size: 9px;
+                overflow-wrap: anywhere;
+            }
+
+            .menu-titulo {
+                font-size: 11px;
+            }
+
+            .contenido {
+                left: 150px;
+                width: calc(100% - 150px);
+                padding: 12px;
+            }
+
+            .encabezado {
+                height: auto;
+                min-height: 60px;
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-bottom: 10px;
+            }
+
+            .encabezado-derecha {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .busqueda-fija {
+                flex: 1;
+            }
+
+            .buscar {
+                width: 100%;
+            }
+
+            .logo-telmex img {
+                max-width: 75px;
+            }
+
+            .contenedor-tabla {
+                height: calc(100% - 185px);
+            }
+
+            .btn-atras {
+                bottom: 10px;
+                right: 10px;
+                padding: 8px 18px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .panel-menu {
+                width: 115px;
+                padding: 10px 5px;
+            }
+
+            .panel-menu .item-menu {
+                font-size: 8px;
+                padding: 8px 3px;
+            }
+
+            .menu-titulo {
+                font-size: 9px;
+            }
+
+            .contenido {
+                left: 115px;
+                width: calc(100% - 115px);
+                padding: 8px;
+            }
+
+            .titulo {
+                font-size: 15px;
+            }
+
+            .encabezado-derecha {
+                gap: 6px;
+            }
+
+            .logo-usuario {
+                width: 32px;
+                height: 32px;
+            }
+
+            .logo-telmex img {
+                max-width: 55px;
+                max-height: 35px;
+            }
+
+            .contenedor-tabla {
+                height: calc(100% - 195px);
+            }
+
+            .estado {
+                font-size: 9px;
+            }
+
+            .btn-atras {
+                font-size: 10px;
+                padding: 7px 12px;
+            }
+        }
+
+        @media(max-height:500px) {
+            .contenido {
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .encabezado {
+                height: 45px;
+                margin-bottom: 8px;
+            }
+
+            .contenedor-tabla {
+                height: calc(100% - 125px);
+            }
+
+            .btn-atras {
+                bottom: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div style="position: relative;">
+
+    <div class="titulo-ventana">
+        información del portal
+    </div>
+
+    <div class="ventana">
+
+        <nav class="panel-menu">
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a class="item-menu activo" 
+            href="informacion del portal.html">📋 información del portal</a>
+            <a class="item-menu" 
+            href="BUSQUEDAS.html">🔎 BUSQUEDAS</a>
+            <a class="item-menu" 
+            href="tablas qj cuautla.html">📊 tablas qj cuautla</a>
+            <a class="item-menu" 
+            href="REP Qpendientes.html">📑 REP Qpendientes</a>
+            <a class="item-menu" 
+            href="Dttv vol.html">📺 Dttv vol</a>
+            <a class="item-menu" 
+            href="Qj dashboard.html">📈 Qj dashboard</a>
+            <a class="item-menu" 
+            href="Resumen b.html">📊 Resumen b</a>
+            <a class="item-menu" 
+            href="escalada b.html">🚨 escalada b</a>
+            <a class="item-menu" 
+            href="pisaplex.html">🔧 pisaplex</a>
+            <a class="item-menu" 
+            href="dash quejas.html">📉 dash quejas</a>
+            <a class="item-menu" 
+            href="reportes.html">📄 reportes</a>
+            <a class="item-menu"
+            href="ftth.html">🌐 ftth</a>
+            <a class="item-menu" 
+            href="filtros.html">⚙️ filtros</a>
+            <a class="item-menu" 
+            href="formatolayout.html">🗂️ formatolayout</a>
+            <a class="item-menu" 
+            href="incidencias.html">⚠️ incidencias</a>
+            <a class="item-menu" 
+            href="Historial de descargas.html">📥 Historial de descargas</a>
+            <a class="item-menu" 
+            href="mapa.html">🗺️ mapa</a>
+        </nav>
+
+        <div class="contenido">
+
+            <div class="encabezado">
+                <div>
+                    <div class="titulo">
+                        Información de origen
+                    </div>
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+                        <button class="btn-lupa" id="btnBuscar" title="Buscar" type="button">
+                            <img src="imagenes/busqueda.jpg" alt="Buscar">
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar en la tabla..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="logo-usuario" id="logoUsuario" title="Usuario">
+                        <img src="imagenes/usuario-logo.avif" alt="Usuario">
+
+                        <div class="menu-usuario" id="menuUsuario">
+                            <div class="nombre-usuario">
+                                <strong id="nombreUsuarioPortal">Usuario</strong>
+                                <span id="rolUsuarioPortal">Usuario</span>
+                            </div>
+
+                            <button class="btn-cerrar-sesion" id="btnCerrarSesionPortal" type="button">
+                                Cerrar sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="logo-telmex" title="Telmex">
+                        <img src="imagenes/telmex-logo.png" alt="Telmex">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="control-tabla">
+                <button class="btn-actualizar" id="btnActualizar" type="button">
+                    <span class="icono-actualizar">↻</span> Actualizar tabla
+                </button>
+            </div>
+
+            <div class="contenedor-tabla" id="contenedorTabla">
+
+                <table class="tabla" id="tablaDatos">
+                    <thead>
+                        <tr>
+                            <th>SEDE</th>
+                            <th>biblioteca</th>
+                            <th>TipoQuejas</th>
+                            <th>FOLIO</th>
+                            <th>TIPO_Q</th>
+                            <th>FUENTE</th>
+                            <th>TELEFONO</th>
+                            <th>TipoServicio</th>
+                            <th>Nombre</th>
+                            <th>F_GEN</th>
+                            <th>HR_GEN</th>
+                            <th>EXP_GEN</th>
+                            <th>F_CER</th>
+                            <th>HR_CER</th>
+                            <th>COD_RED</th>
+                            <th>EXP_LIQ</th>
+                            <th>COD_LIQ</th>
+                            <th>CEN_TRAB</th>
+                            <th>COD_CAUSA</th>
+                            <th>COD_FALTA</th>
+                            <th>COD_ACCION</th>
+                            <th>ETAPA</th>
+                            <th>Reincidencia</th>
+                            <th>pisaCentroTrabajo</th>
+                            <th>Central</th>
+                            <th>Zona</th>
+                            <th>Distrito</th>
+                            <th>DISTANCIA</th>
+                            <th>Terminal</th>
+                            <th>CablePrin</th>
+                            <th>Terminal3</th>
+                            <th>Terminal4</th>
+                            <th>COLONIA</th>
+                            <th>GESTORVOZ</th>
+                            <th>LEYENDA</th>
+                            <th>DROPID</th>
+                            <th>QuejaCanal</th>
+                            <th>QuejaFecha</th>
+                            <th>QuejaFechaLiquida</th>
+                            <th>EtapaNuevaFecha</th>
+                            <th>QuejaDilacion</th>
+                            <th>QuejaEtapaDilacion</th>
+                            <th>QuejaGrupoDilacion</th>
+                            <th>QuejaGrupoEtapaDilacion</th>
+                            <th>division</th>
+                            <th>subdireccion</th>
+                            <th>area</th>
+                            <th>EtapaResponsable</th>
+                            <th>Ciudades20</th>
+                            <th>QuejaResponsable</th>
+                            <th>catSiglasCope</th>
+                            <th>catDescCope</th>
+                            <th>OSPreviaTipo</th>
+                            <th>OSPreviaEtapa</th>
+                            <th>OSPreviaFolio</th>
+                            <th>OSPreviaFechaCreacion</th>
+                            <th>OSPreviaFechaPosteo</th>
+                            <th>OSPreviaExpedienteASS</th>
+                            <th>OSPreviaExpedientePS</th>
+                            <th>OSPreviaEmpresa</th>
+                            <th>EnPlanta</th>
+                            <th>PlexVersion</th>
+                            <th>PlexFolio</th>
+                            <th>PlexTareaTipo</th>
+                            <th>PlexEstado</th>
+                            <th>PlexNombreTecnico</th>
+                            <th>PlexExpediente</th>
+                            <th>PlexZona</th>
+                            <th>PlexGrupoAsignacion</th>
+                            <th>PlexEmpresa</th>
+                            <th>PlexCita</th>
+                            <th>ExistenEnPLEX</th>
+                            <th>QJPreviaFolio</th>
+                            <th>QJPreviaFechaCreacion</th>
+                            <th>QJPreviaFechaLiquida</th>
+                            <th>QJPreviaExpediente</th>
+                            <th>QJPreviaExpedienteLiquida</th>
+                            <th>QJPreviaCodigoLiquida</th>
+                            <th>EvaluaGarantia</th>
+                            <th>FibraCobre</th>
+                            <th>Escalacion</th>
+                            <th>escalacionfecha</th>
+                            <th>FechaPlexCita</th>
+                            <th>HoraPlexCita</th>
+                            <th>FECHACITA</th>
+                            <th>Producto</th>
+                            <th>SFFolioPar</th>
+                            <th>SFFolioParEtapa</th>
+                            <th>SFidContrato</th>
+                            <th>SFPLEXTareaTipo</th>
+                            <th>SFPLEXEstado</th>
+                            <th>SFPLEXCalifica</th>
+                            <th>SFPLEXExpediente</th>
+                            <th>SFPLEXNombreTecnico</th>
+                            <th>SFPLEXEmpresa</th>
+                            <th>TECNOLOGIA</th>
+                            <th>FibraRP</th>
+                            <th>FibraRPV</th>
+                            <th>FibraRPOcup</th>
+                            <th>FibraMigra</th>
+                            <th>LiquidaUsuario</th>
+                            <th>LiquidaCausa</th>
+                            <th>VelNavega</th>
+                            <th>DQEResultado</th>
+                            <th>DQEResDesc</th>
+                            <th>ModemModelo</th>
+                            <th>esBajaCandidato</th>
+                        </tr>
+                    </thead>
+
+                    <tbody></tbody>
+                </table>
+
+            </div>
+
+            <div class="estado">
+                <span id="cantidadRegistros">0 registros</span>
+                <span>
+                    Última actualización:
+                    <strong id="horaActualizacion">--:--</strong>
+                </span>
+            </div>
+
+        </div>
+
+        <button class="btn-atras" id="btnAtras" type="button">
+            Atrás
+        </button>
+
+    </div>
+</div>
+
+<script src="js/INFORMACION DEL PORTAL.js"></script>
+
+</body>
+</html>

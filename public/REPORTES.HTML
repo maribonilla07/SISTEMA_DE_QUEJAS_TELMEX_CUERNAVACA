@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>REPORTES</title>
+
+    <link rel="stylesheet" href="css/REPORTES.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        reportes
+    </div>
+
+    <div class="ventana">
+
+        <!-- MENÚ LATERAL -->
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a class="item-menu" href="informacion del portal.html" onclick="seleccionarMenu(this)">
+                📋 Información del portal
+            </a>
+
+            <a class="item-menu" 
+            href="BUSQUEDAS.html" onclick="seleccionarMenu(this)">
+                🔎 Búsquedas
+            </a>
+
+            <a class="item-menu" 
+            href="tablas qj cuautla.html" onclick="seleccionarMenu(this)">
+                📊 Tablas QJ Cuautla
+            </a>
+
+            <a class="item-menu" 
+            href="REP QPENDIENTES.html" onclick="seleccionarMenu(this)">
+                📑 REP Qpendientes
+            </a>
+
+            <a class="item-menu" 
+            href="DTTV VOL.html" onclick="seleccionarMenu(this)">
+                📺 Dttv vol
+            </a>
+
+            <a class="item-menu" 
+            href="QJ DASHBOARD.html" onclick="seleccionarMenu(this)">
+                📈 QJ Dashboard
+            </a>
+
+            <a class="item-menu" 
+            href="RESUMEN B.html" onclick="seleccionarMenu(this)">
+                📊 Resumen B
+            </a>
+
+            <a class="item-menu" 
+            href="ESCALADA B.html" onclick="seleccionarMenu(this)">
+                🚨 Escalada B
+            </a>
+
+            <a class="item-menu" 
+            href="PISABLEX.html" onclick="seleccionarMenu(this)">
+                🔧 Pisaplex
+            </a>
+
+            <a class="item-menu" 
+            href="DASH QUEJAS.html" onclick="seleccionarMenu(this)">
+                📉 Dash quejas
+            </a>
+
+            <a class="item-menu activo" 
+            href="REPORTES.HTML" onclick="seleccionarMenu(this)">
+                📄 Reportes
+            </a>
+
+            <a class="item-menu" 
+            href="FTTH.html" onclick="seleccionarMenu(this)">
+                🌐 FTTH
+            </a>
+
+            <a class="item-menu" 
+            href="FILTROS.html" onclick="seleccionarMenu(this)">
+                ⚙️ Filtros
+            </a>
+
+            <a class="item-menu" 
+            href="FORMATOLAYOUT.html" onclick="seleccionarMenu(this)">
+                🗂️ FormatoLayout
+            </a>
+            <a class="item-menu" 
+            href="incidencias.html" onclick="seleccionarMenu(this)">
+                ⚠️ Incidencias
+            </a>
+
+            <a class="item-menu"
+            href="HISTORIAL DE DESCARGAS.html" onclick="seleccionarMenu(this)">
+                📥 Historial de descargas
+            </a>
+
+            <a class="item-menu" 
+            href="mapa.html" onclick="seleccionarMenu(this)">
+                🗺️ Mapa
+            </a>
+
+        </nav>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="contenido">
+
+            <!-- ENCABEZADO -->
+            <div class="encabezado">
+
+                <div>
+                    <div class="titulo">
+                        REPORTES
+                    </div>
+                </div>
+
+                <div class="encabezado-derecha">
+
+                    <div class="busqueda-fija">
+
+                        <button
+                            type="button"
+                            class="btn-lupa"
+                            title="Buscar"
+                            onclick="buscar()">
+
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar">
+
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            onkeyup="buscar()">
+
+                    </div>
+
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario">
+
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario">
+
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario">
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">
+                                    Usuario
+                                </strong>
+
+                                <span id="rolUsuarioPortal">
+                                    Usuario
+                                </span>
+
+                            </div>
+
+                            <button
+                                type="button"
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="logo-telmex" title="Telmex">
+
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ÁREA DE REPORTES -->
+            <main class="area-contenido" id="areaContenido">
+
+                <section class="panel-reportes">
+
+                    <!-- TÍTULO -->
+                    <div class="reportes-titulo">
+
+                        <div>
+                            <p>
+                                Seguimiento de incidencias y quejas de Telecomunicaciones
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="btnGenerarPDF"
+                            class="btn-pdf">
+
+                            📄 Descargar reporte PDF
+
+                        </button>
+
+                    </div>
+
+                    <!-- FILTROS -->
+                    <div class="filtros-reportes">
+
+                        <div class="campo-filtro">
+
+                            <label for="fechaInicio">
+                                Fecha inicial
+                            </label>
+
+                            <input
+                                type="date"
+                                id="fechaInicio">
+
+                        </div>
+
+                        <div class="campo-filtro">
+
+                            <label for="fechaFin">
+                                Fecha final
+                            </label>
+
+                            <input
+                                type="date"
+                                id="fechaFin">
+
+                        </div>
+
+                        <div class="campo-filtro">
+
+                            <label for="filtroCope">
+                                COPE
+                            </label>
+
+                            <select id="filtroCope">
+
+                                <option value="todos">
+                                    Todos los COPE
+                                </option>
+
+                                <option value="cuautla">
+                                    Cuautla
+                                </option>
+
+                                <option value="diana">
+                                    Diana
+                                </option>
+
+                                <option value="zepeda">
+                                    Zepeda
+                                </option>
+
+                                <option value="jojutla">
+                                    Jojutla
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <button
+                            type="button"
+                            id="btnFiltrarReportes"
+                            class="btn-filtrar">
+
+                            🔎 Filtrar
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="btnLimpiarReportes"
+                            class="btn-limpiar">
+
+                            Limpiar
+
+                        </button>
+
+                    </div>
+
+                    <!-- INDICADORES -->
+                    <div class="indicadores-reportes">
+
+                        <div class="tarjeta-reporte">
+
+                            <span>Resueltas hoy</span>
+
+                            <strong id="resueltasHoy">--</strong>
+
+                            <small>Incidencias cerradas hoy</small>
+
+                        </div>
+
+                        <div class="tarjeta-reporte">
+
+                            <span>Resueltas ayer</span>
+
+                            <strong id="resueltasAyer">--</strong>
+
+                            <small>Incidencias cerradas ayer</small>
+
+                        </div>
+
+                        <div class="tarjeta-reporte tarjeta-prioridad">
+
+                            <span>Prioridad</span>
+
+                            <strong id="totalPrioridad">--</strong>
+
+                            <small>Incidencias prioritarias</small>
+
+                        </div>
+
+                        <div class="tarjeta-reporte">
+
+                            <span>Variación diaria</span>
+
+                            <strong id="variacionDiaria">--</strong>
+
+                            <small>Comparación con ayer</small>
+
+                        </div>
+
+                    </div>
+
+                    <!-- COMPARACIÓN -->
+                    <div class="seccion-reporte">
+
+                        <h3>Comparación de incidencias resueltas</h3>
+
+                        <div class="comparacion">
+
+                            <div>
+
+                                <span>Hoy</span>
+
+                                <div class="barra-fondo">
+
+                                    <div
+                                        id="barraHoy"
+                                        class="barra barra-hoy">
+                                    </div>
+
+                                </div>
+
+                                <strong id="textoBarraHoy">0</strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>Ayer</span>
+
+                                <div class="barra-fondo">
+
+                                    <div
+                                        id="barraAyer"
+                                        class="barra barra-ayer">
+                                    </div>
+
+                                </div>
+
+                                <strong id="textoBarraAyer">0</strong>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- RESUMEN POR COPE -->
+                    <div class="seccion-reporte">
+
+                        <h3>Resumen por COPE</h3>
+
+                        <div class="tabla-contenedor">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>COPE</th>
+                                        <th>Resueltas</th>
+                                        <th>Prioridad</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tablaResumenCope">
+
+                                    <tr>
+                                        <td colspan="3">
+                                            Cargando información...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- INCIDENCIAS PRIORITARIAS -->
+                    <div class="seccion-reporte">
+
+                        <h3>Incidencias prioritarias</h3>
+
+                        <div class="tabla-contenedor">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Folio</th>
+                                        <th>COPE</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Prioridad</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tablaPrioridad">
+
+                                    <tr>
+                                        <td colspan="4">
+                                            Cargando información...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- HISTORIAL -->
+                    <div class="seccion-reporte">
+
+                        <h3>Historial de incidencias resueltas</h3>
+
+                        <div class="tabla-contenedor">
+
+                            <table>
+
+                                <thead>
+                                    <tr>
+                                        <th>Folio</th>
+                                        <th>COPE</th>
+                                        <th>Fecha de cierre</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="tablaHistorial">
+
+                                    <tr>
+                                        <td colspan="4">
+                                            Cargando información...
+                                        </td>
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                    <!-- MENSAJES -->
+                    <div
+                        id="mensajeReportes"
+                        class="mensaje-reportes"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- BIBLIOTECAS PARA PDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.4/jspdf.plugin.autotable.min.js"></script>
+
+<!-- JAVASCRIPT DEL MÓDULO -->
+<script src="js/REPORTES.js"></script>
+
+</body>
+</html>

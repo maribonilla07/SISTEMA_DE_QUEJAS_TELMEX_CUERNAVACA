@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DASH QUEJAS</title>
+
+    <link rel="stylesheet" href="css/DASH QUEJAS.css">
+</head>
+
+<body>
+
+<div class="contenedor-principal">
+
+    <div class="titulo-ventana">
+        DASH QUEJAS
+    </div>
+
+    <div class="ventana">
+
+        <!-- =====================================================
+             MENÚ LATERAL
+        ====================================================== -->
+
+        <nav class="panel-menu">
+
+            <div class="menu-titulo">
+                MENÚ PRINCIPAL
+            </div>
+
+            <a class="item-menu" href="informacion del portal.html" onclick="seleccionarMenu(this)">
+                📋 información del portal
+            </a>
+
+            <a class="item-menu" href="BUSQUEDAS.html" onclick="seleccionarMenu(this)">
+                🔎 BUSQUEDAS
+            </a>
+
+            <a class="item-menu" href="tablas qj cuautla.html" onclick="seleccionarMenu(this)">
+                📊 tablas qj cuautla
+            </a>
+
+            <a class="item-menu" href="REP QPENDIENTES.html" onclick="seleccionarMenu(this)">
+                📑 REP Qpendientes
+            </a>
+
+            <a class="item-menu" href="DTTV VOL.html" onclick="seleccionarMenu(this)">
+                📺 Dttv vol
+            </a>
+
+            <a class="item-menu" href="QJ DASHBOARD.html" onclick="seleccionarMenu(this)">
+                📈 Qj dashboard
+            </a>
+
+            <a class="item-menu" href="RESUMEN B.html" onclick="seleccionarMenu(this)">
+                📊 Resumen b
+            </a>
+
+            <a class="item-menu" href="ESCALADA B.html" onclick="seleccionarMenu(this)">
+                🚨 escalada b
+            </a>
+
+            <a class="item-menu" href="PISABLEX.html" onclick="seleccionarMenu(this)">
+                🔧 pisaplex
+            </a>
+
+            <a class="item-menu" href="DASH QUEJAS.html" onclick="seleccionarMenu(this)">
+                📉 dash quejas
+            </a>
+
+            <a class="item-menu" href="REPORTES.HTML" onclick="seleccionarMenu(this)">
+                📄 reportes
+            </a>
+
+            <a class="item-menu" href="FTTH.html" onclick="seleccionarMenu(this)">
+                🌐 ftth
+            </a>
+
+            <a class="item-menu" href="FILTROS.html" onclick="seleccionarMenu(this)">
+                ⚙️ filtros
+            </a>
+
+            <a class="item-menu" href="FORMATOLAYOUT.html" onclick="seleccionarMenu(this)">
+                🗂️ formatolayout
+            </a>
+            <a class="item-menu" href="incidencias.html" onclick="seleccionarMenu(this)">
+                ⚠️ incidencias
+            </a>
+
+            <a class="item-menu" href="HISTORIAL DE DESCARGAS.html" onclick="seleccionarMenu(this)">
+                📥 Historial de descargas
+            </a>
+
+            <a class="item-menu" href="mapa.html" onclick="seleccionarMenu(this)">
+                🗺️ mapa
+            </a>
+
+        </nav>
+
+
+        <!-- =====================================================
+             CONTENIDO PRINCIPAL
+        ====================================================== -->
+
+        <div class="contenido">
+
+            <!-- ENCABEZADO -->
+
+            <div class="encabezado">
+
+                <div>
+                    <div class="titulo">
+                        DASH QUEJAS
+                    </div>
+                </div>
+
+
+                <div class="encabezado-derecha">
+
+                    <!-- BUSCADOR -->
+
+                    <div class="busqueda-fija">
+
+                        <button
+                            class="btn-lupa"
+                            title="Buscar"
+                            onclick="buscar()"
+                        >
+                            <img
+                                src="imagenes/busqueda.jpg"
+                                alt="Buscar"
+                            >
+                        </button>
+
+                        <input
+                            type="text"
+                            id="buscar"
+                            class="buscar"
+                            placeholder="Buscar..."
+                            onkeyup="buscar()"
+                        >
+
+                    </div>
+
+
+                    <!-- USUARIO -->
+
+                    <div
+                        class="logo-usuario"
+                        id="logoUsuario"
+                        title="Usuario"
+                    >
+
+                        <img
+                            src="imagenes/usuario-logo.avif"
+                            alt="Usuario"
+                        >
+
+                        <div
+                            class="menu-usuario"
+                            id="menuUsuario"
+                        >
+
+                            <div class="nombre-usuario">
+
+                                <strong id="nombreUsuarioPortal">
+                                    Usuario
+                                </strong>
+
+                                <span id="rolUsuarioPortal">
+                                    Usuario
+                                </span>
+
+                            </div>
+
+                            <button
+                                class="btn-cerrar-sesion"
+                                id="btnCerrarSesionPortal"
+                            >
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- LOGOTIPO TELMEX -->
+
+                    <div
+                        class="logo-telmex"
+                        title="Telmex"
+                    >
+
+                        <img
+                            src="imagenes/telmex-logo.png"
+                            alt="Telmex"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TABLA DASH QUEJAS
+            ================================================== -->
+
+            <main
+                class="area-contenido"
+                id="areaContenido"
+            >
+
+                <div class="contenedor-tabla">
+
+                    <!-- BARRA SUPERIOR DE LA TABLA -->
+
+                    <div class="barra-tabla">
+
+                        <div class="titulo-tabla">
+                            INFORMACIÓN DE QUEJAS
+                        </div>
+
+                        <div class="total-registros">
+                            Registros:
+                            <span id="totalRegistros">0</span>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTENEDOR CON DESPLAZAMIENTO -->
+
+                    <div class="tabla-scroll">
+
+                        <table id="tablaQuejas">
+
+                            <thead>
+                                <tr id="encabezadosTabla">
+                                </tr>
+                            </thead>
+
+                            <tbody id="cuerpoTabla">
+
+                                <tr class="fila-vacia">
+                                    <td id="mensajeTabla" colspan="107">
+                                        No hay registros disponibles.
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     CAMPOS DE LA TABLA
+========================================================== -->
+
+<script>
+
+    const camposTablaQuejas = [
+
+        "biblioteca",
+        "TipoQuejas",
+        "FOLIO",
+        "TIPO_Q",
+        "FUENTE",
+        "TELEFONO",
+        "TipoServicio",
+        "Nombre",
+        "F_GEN",
+        "HR_GEN",
+        "EXP_GEN",
+        "F_CER",
+        "HR_CER",
+        "COD_RED",
+        "EXP_LIQ",
+        "COD_LIQ",
+        "CEN_TRAB",
+        "COD_CAUSA",
+        "COD_FALTA",
+        "COD_ACCION",
+        "ETAPA",
+        "Reincidencia",
+        "pisaCentroTrabajo",
+        "Central",
+        "Zona",
+        "Distrito",
+        "DISTANCIA",
+        "Terminal",
+        "CablePrin",
+        "Terminal3",
+        "Terminal4",
+        "COLONIA",
+        "GESTORVOZ",
+        "LEYENDA",
+        "DROPID",
+        "QuejaCanal",
+        "QuejaFecha",
+        "QuejaFechaLiquida",
+        "EtapaNuevaFecha",
+        "QuejaDilacion",
+        "QuejaEtapaDilacion",
+        "QuejaGrupoDilacion",
+        "QuejaGrupoEtapaDilacion",
+        "division",
+        "subdireccion",
+        "area",
+        "EtapaResponsable",
+        "Ciudades20",
+        "QuejaResponsable",
+        "catSiglasCope",
+        "catDescCope",
+        "OSPreviaTipo",
+        "OSPreviaEtapa",
+        "OSPreviaFolio",
+        "OSPreviaFechaCreacion",
+        "OSPreviaFechaPosteo",
+        "OSPreviaExpedienteASS",
+        "OSPreviaExpedientePS",
+        "OSPreviaEmpresa",
+        "EnPlanta",
+        "PlexVersion",
+        "PlexFolio",
+        "PlexTareaTipo",
+        "PlexEstado",
+        "PlexNombreTecnico",
+        "PlexExpediente",
+        "PlexZona",
+        "PlexGrupoAsignacion",
+        "PlexEmpresa",
+        "PlexCita",
+        "ExistenEnPLEX",
+        "QJPreviaFolio",
+        "QJPreviaFechaCreacion",
+        "QJPreviaFechaLiquida",
+        "QJPreviaExpediente",
+        "QJPreviaExpedienteLiquida",
+        "QJPreviaCodigoLiquida",
+        "EvaluaGarantia",
+        "FibraCobre",
+        "Escalacion",
+        "escalacionfecha",
+        "FechaPlexCita",
+        "HoraPlexCita",
+        "FECHACITA",
+        "Producto",
+        "SFFolioPar",
+        "SFFolioParEtapa",
+        "SFidContrato",
+        "SFPLEXTareaTipo",
+        "SFPLEXEstado",
+        "SFPLEXCalifica",
+        "SFPLEXExpediente",
+        "SFPLEXNombreTecnico",
+        "SFPLEXEmpresa",
+        "TECNOLOGIA",
+        "FibraRP",
+        "FibraRPV",
+        "FibraRPOcup",
+        "FibraMigra",
+        "LiquidaUsuario",
+        "LiquidaCausa",
+        "VelNavega",
+        "DQEResultado",
+        "DQEResDesc",
+        "ModemModelo",
+        "esBajaCandidato"
+
+    ];
+
+
+    // Hacer disponible el arreglo para DASH QUEJAS.js
+
+    window.camposTablaQuejas = camposTablaQuejas;
+
+
+    // =========================================================
+    // GENERAR ENCABEZADOS AUTOMÁTICAMENTE
+    // =========================================================
+
+    function generarEncabezadosTabla() {
+
+        const encabezados = document.getElementById("encabezadosTabla");
+
+        encabezados.innerHTML = "";
+
+        camposTablaQuejas.forEach(function(campo) {
+
+            const th = document.createElement("th");
+
+            th.textContent = campo;
+
+            th.dataset.campo = campo;
+
+            encabezados.appendChild(th);
+
+        });
+
+        document.getElementById("mensajeTabla").colSpan =
+            camposTablaQuejas.length;
+
+    }
+
+
+    // =========================================================
+    // CARGAR REGISTROS EN LA TABLA
+    // =========================================================
+
+    function cargarRegistrosTabla(registros) {
+
+        const cuerpo = document.getElementById("cuerpoTabla");
+
+        const total = document.getElementById("totalRegistros");
+
+        cuerpo.innerHTML = "";
+
+        if (!Array.isArray(registros) || registros.length === 0) {
+
+            const fila = document.createElement("tr");
+
+            fila.className = "fila-vacia";
+
+            const celda = document.createElement("td");
+
+            celda.colSpan = camposTablaQuejas.length;
+
+            celda.textContent = "No hay registros disponibles.";
+
+            fila.appendChild(celda);
+
+            cuerpo.appendChild(fila);
+
+            total.textContent = "0";
+
+            return;
+
+        }
+
+
+        registros.forEach(function(registro) {
+
+            const fila = document.createElement("tr");
+
+            camposTablaQuejas.forEach(function(campo) {
+
+                const celda = document.createElement("td");
+
+                let valor = registro[campo];
+
+                if (valor === null || valor === undefined) {
+                    valor = "";
+                }
+
+                celda.textContent = valor;
+
+                celda.title = valor;
+
+                fila.appendChild(celda);
+
+            });
+
+            cuerpo.appendChild(fila);
+
+        });
+
+
+        total.textContent = registros.length;
+
+    }
+
+
+    // =========================================================
+    // BUSCAR EN LOS REGISTROS DE LA TABLA
+    // =========================================================
+
+    function buscar() {
+
+        const texto = document
+            .getElementById("buscar")
+            .value
+            .toLowerCase()
+            .trim();
+
+        const filas = document.querySelectorAll(
+            "#cuerpoTabla tr:not(.fila-vacia)"
+        );
+
+        let encontrados = 0;
+
+        filas.forEach(function(fila) {
+
+            const contenido = fila.textContent.toLowerCase();
+
+            if (contenido.includes(texto)) {
+
+                fila.style.display = "";
+
+                encontrados++;
+
+            } else {
+
+                fila.style.display = "none";
+
+            }
+
+        });
+
+        const total = document.getElementById("totalRegistros");
+
+        total.textContent = encontrados;
+
+    }
+
+
+    // =========================================================
+    // INICIALIZAR TABLA
+    // =========================================================
+
+    document.addEventListener("DOMContentLoaded", function() {
+
+        generarEncabezadosTabla();
+
+    });
+
+</script>
+
+
+<!-- =========================================================
+     JAVASCRIPT EXTERNO
+========================================================== -->
+
+<script src="js/DASH QUEJAS.js"></script>
+
+</body>
+</html>

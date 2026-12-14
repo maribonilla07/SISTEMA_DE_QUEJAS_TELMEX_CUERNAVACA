@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Menu Principal</title>
+
+    <link
+        rel="stylesheet"
+        href="css/menuprincipal.css">
+
+</head>
+<body>
+<div class="contenedor-principal">
+    <div class="ventana" id="ventana">
+        <button
+            type="button"
+            class="btn-menu"
+            id="btnMenu"
+            title="Mostrar u ocultar menú"
+            aria-expanded="false" 
+            aria-controls="panelMenu">
+
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </button>
+        <nav
+        class="panel-menu"
+        id="panelMenu">
+        <div class="titulo-menu">  MENÚ PRINCIPAL</div>
+        <a class="item-menu" data-pagina="informacion del portal.html">
+            <span class="icono-menu">🌐</span>
+            <span class="texto-menu"> informacion del portal</span>
+        </a>
+        <a
+        class="item-menu"
+        data-pagina="BUSQUEDAS.html">
+        <span class="icono-menu">🔎</span>
+        <span class="texto-menu">BUSQUEDAS </span>
+    </a>
+    <a class="item-menu"
+    data-pagina="TABLAS QJ CUAUTLA.html">
+    <span class="icono-menu">📋</span>
+    <span class="texto-menu"> tablas qj cuautla </span></a>
+
+    <a
+        class="item-menu"
+        data-pagina="REP QPENDIENTES.html">
+
+        <span class="icono-menu">⏳</span>
+
+        <span class="texto-menu">
+            REP Qpendientes
+        </span>
+
+    </a>
+
+
+    <!-- DTTV VOL -->
+
+    <a
+        class="item-menu"
+        data-pagina="DTTV VOL.html">
+
+        <span class="icono-menu">📊</span>
+
+        <span class="texto-menu">
+            Dttv vol
+        </span>
+
+    </a>
+
+
+    <!-- QJ DASHBOARD -->
+
+    <a
+        class="item-menu"
+        data-pagina="QJ DASHBOARD.html">
+
+        <span class="icono-menu">📈</span>
+
+        <span class="texto-menu">
+            QJ DASHBOARD
+        </span>
+
+    </a>
+
+
+    <!-- RESUMEN B -->
+
+    <a
+        class="item-menu"
+        data-pagina="RESUMEN B.html">
+
+        <span class="icono-menu">📄</span>
+
+        <span class="texto-menu">
+            Resumen b
+        </span>
+
+    </a>
+
+
+    <!-- ESCALADA B -->
+
+    <a
+        class="item-menu"
+        data-pagina="ESCALADA B.html">
+
+        <span class="icono-menu">🚨</span>
+
+        <span class="texto-menu">
+            escalada b
+        </span>
+
+    </a>
+
+
+    <!-- PISAPLEX -->
+
+    <a
+        class="item-menu"
+        data-pagina="PISABLEX.html">
+        <span class="icono-menu">🛠️</span>
+        <span class="texto-menu">
+            pisaplex
+        </span>
+
+    </a>
+
+
+    <!-- DASH QUEJAS -->
+
+    <a
+        class="item-menu"
+        data-pagina="DASH QUEJAS.html">
+
+        <span class="icono-menu">📊</span>
+
+        <span class="texto-menu">
+            dash quejas
+        </span>
+
+    </a>
+
+
+    <!-- REPORTES -->
+
+    <a
+        class="item-menu"
+        data-pagina="REPORTES.html">
+
+        <span class="icono-menu">📑</span>
+
+        <span class="texto-menu">
+            reportes
+        </span>
+
+    </a>
+
+
+    <!-- FTTH -->
+
+    <a
+        class="item-menu"
+        data-pagina="FTTH.html">
+
+        <span class="icono-menu">🌐</span>
+
+        <span class="texto-menu">
+            ftth
+        </span>
+
+    </a>
+
+
+    <!-- FILTROS -->
+
+    <a
+        class="item-menu"
+        data-pagina="FILTROS.html">
+
+        <span class="icono-menu">🔽</span>
+
+        <span class="texto-menu">
+            filtros
+        </span>
+
+    </a>
+
+
+    <!-- FORMATO LAYOUT -->
+
+    <a
+        class="item-menu"
+        data-pagina="FORMATOLAYOUT.html">
+
+        <span class="icono-menu">📝</span>
+
+        <span class="texto-menu">
+            formatolayout
+        </span>
+
+    </a>
+    <!-- INCIDENCIAS -->
+
+    <a
+        class="item-menu"
+        data-pagina="INCIDENCIAS.html">
+
+        <span class="icono-menu">⚠️</span>
+
+        <span class="texto-menu">
+            incidencias
+        </span>
+
+    </a>
+
+
+    <!-- HISTORIAL DE DESCARGAS -->
+
+    <a
+        class="item-menu"
+        data-pagina="HISTORIAL DE DESCARGAS.html">
+
+        <span class="icono-menu">📥</span>
+        <span class="texto-menu">
+            Historial de descargas
+        </span>
+    </a>
+    <a
+        class="item-menu"
+        data-pagina="mapa.html">
+        <span class="icono-menu">🗺️</span>
+        <span class="texto-menu">
+            mapa
+        </span>
+    </a>
+</nav>
+        <div class="contenido">
+            <div class="fila-iconos">
+                
+                <!-- CONTENEDOR CAMPANA + ALERTA -->
+                <div class="contenedor-alerta-campana">
+                    <div
+                        class="icono-campana"
+                        id="iconoCampana"
+                        title="Notificaciones">
+                        <img
+                            src="imagenes/campana-de-notificaacion.png"
+                            alt="Notificaciones">
+                        <span
+                            class="badge"
+                            id="badgeNotificaciones">
+                            0
+                        </span>
+                        <div
+                            class="panel-notificaciones"
+                            id="panelNotificaciones">
+                            <div class="titulo-notificaciones">
+                                Incidencias detectadas
+                            </div>
+                            <div id="listaNotificaciones">
+                                <div class="sin-notificaciones">
+                                    No hay incidencias nuevas
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- FLECHA ROJA -->
+                    <div
+                        class="flecha"
+                        id="flechaAlerta"
+                        hidden>
+                    </div>
+
+                    <!-- CAJA DE ALERTA ROJA -->
+                    <div
+                        class="caja-alerta"
+                        id="cajaAlerta"
+                        hidden>
+                        <button
+                            type="button"
+                            class="btn-cerrar-alerta"
+                            id="btnCerrarAlerta"
+                            title="Minimizar alerta"
+                        >×</button>
+                        <h2>
+                            ALERTA
+                        </h2>
+                        <p>
+                            Tienes una incidencia de
+                            <span id="diasIncidencia">
+                                0
+                            </span>
+                            días
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- USUARIO -->
+<div
+    class="icono-usuario"
+    id="iconoUsuario"
+    title="Usuario">
+    <img
+        src="imagenes/usuario-logo.avif"
+        alt="Usuario">
+    <div
+        class="menu-usuario"
+        id="menuUsuario">
+        <div class="nombre-usuario">
+            <strong id="nombreUsuario">
+                Usuario
+            </strong>
+            <span id="rolUsuario">
+                Usuario
+            </span>
+        </div>
+        <!-- CORREGIDO: Clase unida con guion medio -->
+        <button
+            type="button"
+            class="btn-credenciales-portal"
+            id="btnAbrirCredencialesDesdeUsuario">
+                    Mostrar credenciales
+        </button>
+        <button
+            type="button"
+            class="btn-administracion-usuarios"
+            id="btnAbrirAdministracionUsuarios"
+            style="display: none;">
+                    Administración de usuarios
+        </button>
+        <button
+            type="button"
+            class="btn-cerrar-sesion"
+            id="btnCerrarSesion">
+            Cerrar sesión
+        </button>
+    </div>
+</div>
+
+                <!-- LOGO TELMEX -->
+                <div
+                    class="logo-telmex"
+                    id="logoTelmex"
+                    title="Telmex">
+                    <img
+                        src="imagenes/telmex-logo.png"
+                        alt="Telmex">
+                </div>
+            </div>
+            <button
+                type="button"
+                class="btn-atras"
+                id="btnAtras">
+                Atrás
+            </button>
+        </div>
+    </div>
+</div>
+<div
+    id="modalCredencialesPortal"
+    class="modal-credenciales">
+    <div class="contenido-credenciales">
+        <div class="encabezado-credenciales">
+            <h2>
+                Credenciales del Portal Telmex
+            </h2>
+            <button
+                type="button"
+                id="btnCerrarCredencialesPortal"
+                class="btn-cerrar-credenciales"
+                title="Cerrar">
+                ×
+            </button>
+        </div>
+        <p class="texto-credenciales">
+            Ingresa una sola vez las credenciales
+            utilizadas para acceder al Portal Telmex.
+            <br>
+            <br>
+            Se guardarán para que Simulador
+            pueda utilizarlas automáticamente.
+        </p>
+        <form id="formCredencialesPortal">
+            <div class="campo-credenciales">
+                <label for="usuarioPortal">
+                    Usuario del portal
+                </label>
+                <input
+                    type="text"
+                    id="usuarioPortal"
+                    name="usuarioPortal"
+                    autocomplete="username"
+                    placeholder="Usuario del Portal Telmex"
+                    required>
+            </div>
+            <div class="campo-credenciales">
+                <label for="passwordPortal">
+                    Contraseña del portal
+                </label>
+                <input
+                    type="password"
+                    id="passwordPortal"
+                    name="passwordPortal"
+                    autocomplete="current-password"
+                    placeholder="Contraseña del Portal Telmex"
+                    required>
+            </div>
+            <div
+                id="mensajeCredenciales"
+                class="mensaje-credenciales">
+            </div>
+            <div class="acciones-modal-credenciales">
+                <button
+                    type="button"
+                    id="btnCancelarCredencialesPortal"
+                    class="btn-cancelar-credenciales">
+                    Cerrar
+                </button>
+                <button
+                    type="submit"
+                    id="btnGuardarCredencialesPortal"
+                    class="btn-guardar-credenciales">
+                    Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+<div id="modalAdministracionUsuarios"
+    class="modal-administracion-usuarios">
+
+    <div class="contenido-administracion-usuarios">
+
+        <div class="encabezado-administracion-usuarios">
+            <h2>Administración de usuarios</h2>
+
+            <button
+                type="button"
+                id="btnCerrarAdministracionUsuarios">
+                ×
+            </button>
+        </div>
+
+        <iframe
+            id="iframeAdministracionUsuarios"
+            src="about:blank">
+        </iframe>
+
+    </div>
+</div>
+<script src="js/credenciales portal.js"></script>
+<script src="js/menuprincipal.js"></script>
+<script src="js/usuario-sesion.js"></script>
+
+</body>
+</html>
