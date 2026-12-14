@@ -992,3 +992,39 @@ window.addEventListener(
     "pagehide",
     detenerActualizacionFTTH
 );
+async function actualizarTablaFTTH() {
+
+    const boton = document.getElementById("btnActualizarFTTH");
+
+    const estado = document.getElementById("estadoActualizacionFTTH");
+
+    if (cargandoFTTH) return;
+
+    if (boton) {
+        boton.disabled = true;
+        boton.textContent = "⏳ Actualizando...";
+    }
+
+    if (estado) {
+        estado.textContent = "Consultando información del portal...";
+    }
+
+    try {
+
+        await cargarDatosFTTH();
+
+        if (estado) {
+            estado.textContent = "Última consulta: " +
+                new Date().toLocaleTimeString("es-MX");
+        }
+
+    } finally {
+
+        if (boton) {
+            boton.disabled = false;
+            boton.textContent = "🔄 Actualizar tabla";
+        }
+
+    }
+
+}
