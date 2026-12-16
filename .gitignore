@@ -1,6 +1,11 @@
 .env
+.env.*
+!.env.example
 venv/
 .venv/
 __pycache__/
 *.pyc
+*.pyo
 descargas_quejas/
+*.crdownload
+*.log

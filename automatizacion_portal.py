@@ -244,122 +244,52 @@ def obtener_credenciales_portal(id_usuario):
         )
 
         return None
-
-
-# ============================================================
-# FECHA / HORA
-# ============================================================
-
 def ahora():
 
     return datetime.now().strftime(
         "%Y-%m-%d %H:%M:%S"
     )
-
-
-# ============================================================
-# CREAR DRIVER
-# ============================================================
-
 def crear_driver():
-
-    print()
-    print("=" * 40)
-    print(" CREANDO GOOGLE CHROME")
-    print("=" * 40)
-
     opciones = Options()
-
-    opciones.add_experimental_option(
-        "detach",
-        True
-    )
-
+    opciones.add_argument("--headless=new")
+    opciones.add_argument("--window-size=1920,1080")
+    opciones.add_argument("--disable-gpu")
+    opciones.add_argument("--no-first-run")
+    opciones.add_argument("--no-default-browser-check")
+    opciones.add_argument("--disable-popup-blocking")
+    opciones.add_argument("--ignore-certificate-errors")
+    opciones.add_argument("--allow-running-insecure-content")
     prefs = {
-        "download.default_directory":
-            DOWNLOAD_DIR,
-
-        "download.prompt_for_download":
-            False,
-
-        "download.directory_upgrade":
-            True,
-
-        "safebrowsing.enabled":
-            True,
-
-        "safebrowsing.disable_download_protection":
-            True,
-
-        "profile.default_content_setting_values.automatic_downloads":
-            1,
+        "download.default_directory": DOWNLOAD_DIR,
+        "download.prompt_for_download": False,
+        "download.directory_upgrade": True,
+        "safebrowsing.enabled": True,
+        "safebrowsing.disable_download_protection": True,
+        "profile.default_content_setting_values.automatic_downloads": 1,
     }
-
+    opciones.add_experimental_option("prefs", prefs)
     opciones.add_experimental_option(
-        "prefs",
-        prefs
+        "excludeSwitches",
+        ["enable-logging"]
     )
-
-    opciones.add_argument(
-        "--ignore-certificate-errors"
-    )
-
-    opciones.add_argument(
-        "--allow-running-insecure-content"
-    )
-
-    opciones.add_argument(
-        "--disable-popup-blocking"
-    )
-
-    opciones.add_argument(
-        "--start-maximized"
-    )
-
     try:
-
         driver = webdriver.Chrome(
             options=opciones
         )
-
         driver.execute_cdp_cmd(
-            "Page.setDownloadBehavior",
+            "Browser.setDownloadBehavior",
             {
                 "behavior": "allow",
-                "downloadPath": DOWNLOAD_DIR
+                "downloadPath": DOWNLOAD_DIR,
+                "eventsEnabled": True
             }
         )
-
-        driver.set_page_load_timeout(
-            60
-        )
-
-        print(
-            "[OK] Chrome creado."
-        )
-
-        print(
-            f"[OK] Carpeta de descargas: "
-            f"{DOWNLOAD_DIR}"
-        )
-
+        driver.set_page_load_timeout(60)
         return driver
-
     except Exception as e:
-
-        print(
-            "[ERROR] No se pudo crear Chrome."
-        )
-
+        print("[ERROR] No se pudo iniciar Selenium.")
         print(e)
-
         raise
-
-
-# ============================================================
-# CLICK SEGURO
-# ============================================================
-
 def click_seguro(driver, elemento):
 
     try:
@@ -617,105 +547,60 @@ def buscar_fila_morelos(driver):
                         f"[OK] Morelos encontrado "
                         f"en iframe {i}."
                     )
-
                     return encontrado
-
             except Exception:
-
                 continue
-
         driver.switch_to.default_content()
-
     except Exception:
-
         pass
-
     return None
-
-
-# ============================================================
-# FILTRAR BUSCADOR
-# ============================================================
-
 def _filtrar_buscador(driver):
-
     selectores = [
-
         (
             By.XPATH,
             "//input[@type='search' "
             "or contains(@aria-controls,"
             "'DataTables')]"
         ),
-
         (
             By.CSS_SELECTOR,
             "input[type='search']"
         ),
-
     ]
-
     for by, selector in selectores:
-
         try:
-
             campos = driver.find_elements(
                 by,
                 selector
             )
-
             for campo in campos:
-
                 try:
-
                     if not campo.is_displayed():
-
                         continue
-
                     campo.clear()
-
                     campo.send_keys(
                         BUSCAR
                     )
-
                     campo.send_keys(
                         Keys.ENTER
                     )
-
                     time.sleep(2)
-
                     print(
                         f"[OK] Buscador filtrado "
                         f"por: {BUSCAR}"
                     )
-
                     return True
-
                 except Exception:
-
                     continue
-
         except Exception:
-
             continue
-
     return False
-
-
-# ============================================================
-# ABRIR QUEJAS
-# ============================================================
-
 def abrir_quejas(driver):
-
     print(
         "\n[INFO] Buscando menú Quejas..."
     )
-
     driver.switch_to.default_content()
-
     try:
-
         elemento = WebDriverWait(
             driver,
             15
@@ -727,39 +612,24 @@ def abrir_quejas(driver):
                 )
             )
         )
-
         print(
             "[OK] Menú Quejas encontrado."
         )
-
         if click_seguro(
             driver,
             elemento
         ):
-
             print(
                 "[OK] Se hizo clic en Quejas."
             )
-
             time.sleep(2)
-
             return True
-
     except Exception as e:
-
         print(
             "[ERROR] No se pudo abrir Quejas:"
         )
-
         print(e)
-
     return False
-
-
-# ============================================================
-# ABRIR SÁBANA
-# ============================================================
-
 def abrir_sabana_quejas(driver):
 
     print(
@@ -3573,12 +3443,6 @@ def guardar_diagnostico(
         )
 
         print(e)
-
-
-# ============================================================
-# LOGIN
-# ============================================================
-
 def hacer_login(driver):
     """Abre el portal con el acceso ya disponible en el equipo.
 
@@ -3619,11 +3483,6 @@ def hacer_login(driver):
         print(f"[ERROR] No se pudo validar el acceso al portal: {e}")
         guardar_diagnostico(driver, "error_acceso_portal")
         return False
-
-
-# ============================================================
-# REVISAR PORTAL
-# ============================================================
 
 def revisar_portal(
     driver,
