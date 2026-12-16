@@ -3745,6 +3745,185 @@ def api_formato_layout():
 
         if conexion:
             conexion.close()
+
+@app.route("/api/ftth", methods=["GET"])
+def obtener_datos_ftth():
+
+    conn = None
+    cur = None
+
+    try:
+        if not usuario_sesion_vigente():
+            return jsonify({
+                "ok": False,
+                "mensaje": "Debes iniciar sesión."
+            }), 401
+
+        conn = conectar_bd()
+        cur = conn.cursor()
+
+        cur.execute("""
+            SELECT
+                id_ftth,
+                puertos_disponibles,
+                ptos_inst,
+                ptos_serv,
+                terminales_en_cero,
+                terminales_con_1_2_ptos,
+                terminales_totales,
+                meses_inventario_12m,
+                clientes_cobre_por_migrar,
+                clientes_1p,
+                infinitum_349,
+                infinitum_389,
+                infinitum_479,
+                infinitum_499,
+                infinitum_599,
+                infinitum_649,
+                bolsa_5,
+                bolsa_6,
+                bolsa_7,
+                casas_pasadas,
+                casas_pasadas_telmex,
+                donados,
+                cts_infi,
+                cts_infi_ftth,
+                cts_infi_cobre,
+                altas_mes_anterior,
+                altas_mes_actual,
+                fecha_registro,
+                fecha_actualizacion
+            FROM public.ftth
+            ORDER BY id_ftth DESC
+        """)
+
+        columnas = [desc[0] for desc in cur.description]
+
+        registros = [
+            dict(zip(columnas, fila))
+            for fila in cur.fetchall()
+        ]
+
+        return jsonify({
+            "ok": True,
+            "total": len(registros),
+            "registros": registros
+        }), 200
+
+    except Exception as e:
+        print("[ERROR API FTTH]", e)
+
+        return jsonify({
+            "ok": False,
+            "mensaje": "Error al consultar los datos FTTH."
+        }), 500
+
+    finally:
+        if cur:
+            cur.close()
+
+        if conn:
+            conn.close()
+
+@app.route("/api/reportes", methods=["GET"])
+def obtener_reportes():
+
+    conn = None
+    cur = None
+
+    try:
+        # Validar sesión
+        if not usuario_sesion_vigente():
+            return respuesta_error(
+                "Debes iniciar sesión para consultar los reportes.",
+                401
+            )
+
+        conn = conectar_bd()
+
+        cur = conn.cursor(
+            cursor_factory=psycopg2.extras.RealDictCursor
+        )
+
+        cur.execute("""
+            SELECT
+                id_queja,
+                folio,
+                fecha,
+                hora,
+                f_gen,
+                f_cer,
+                id_cope,
+                catdesccope,
+                catsiglascope,
+                estado,
+                etapa,
+                etapanuevafecha,
+                dttopriori,
+                nbrepriori
+            FROM public.vista_reportes
+            ORDER BY
+                f_cer DESC NULLS LAST,
+                fecha DESC NULLS LAST,
+                id_queja DESC
+        """)
+
+        registros = cur.fetchall()
+
+        resultado = []
+
+        for registro in registros:
+
+            fila = {}
+
+            for campo, valor in registro.items():
+
+                if isinstance(valor, (datetime, date)):
+                    fila[campo] = valor.isoformat()
+
+                elif isinstance(valor, dt_time):
+                    fila[campo] = valor.isoformat()
+
+                elif isinstance(valor, Decimal):
+                    fila[campo] = float(valor)
+
+                else:
+                    fila[campo] = valor
+
+            resultado.append(fila)
+
+        return jsonify({
+            "ok": True,
+            "total": len(resultado),
+            "registros": resultado
+        }), 200
+
+    except psycopg2.errors.UndefinedTable:
+        print("[REPORTES] No existe public.vista_reportes")
+
+        return respuesta_error(
+            "No existe la vista vista_reportes. "
+            "Ejecuta primero el código SQL en PostgreSQL.",
+            404
+        )
+
+    except Exception as e:
+
+        print("[ERROR API REPORTES]", str(e))
+
+        return respuesta_error(
+            "Ocurrió un error al consultar los reportes.",
+            500
+        )
+
+    finally:
+
+        if cur:
+            cur.close()
+
+        if conn:
+            conn.close()
+
 # FTTH: usa /api/informacion-portal (obtener_informacion_portal).
 # Se eliminó la ruta duplicada api_informacion_portal().
 @app.route("/api/quejas", methods=["GET"])

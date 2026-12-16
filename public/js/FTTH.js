@@ -1,5 +1,4 @@
-
-const API_FTTH = "/api/informacion-portal";
+const API_REPORTES = "/api/informacion-portal";
 
 const INTERVALO_ACTUALIZACION_FTTH = 30000;
 

@@ -1,11 +1,70 @@
+
+"use strict";
+
+/* =========================================================
+   CONFIGURACIÓN
+========================================================= */
+
 const API_REPORTES = "/api/reportes";
+
 let registrosReportes = [];
 let registrosFiltrados = [];
-function obtenerElemento(id) {
-    return document.getElementById(id);
+let registrosCerrados = [];
+let registrosPrioritarios = [];
+
+let cargandoReportes = false;
+
+
+/* =========================================================
+   ELEMENTOS HTML
+========================================================= */
+
+const fechaInicio = document.getElementById("fechaInicio");
+const fechaFin = document.getElementById("fechaFin");
+const filtroCope = document.getElementById("filtroCope");
+
+const btnFiltrarReportes =
+    document.getElementById("btnFiltrarReportes");
+
+const btnLimpiarReportes =
+    document.getElementById("btnLimpiarReportes");
+
+const btnGenerarPDF =
+    document.getElementById("btnGenerarPDF");
+
+const buscarReportes =
+    document.getElementById("buscar");
+
+const tablaResumenCope =
+    document.getElementById("tablaResumenCope");
+
+const tablaPrioridad =
+    document.getElementById("tablaPrioridad");
+
+const tablaHistorial =
+    document.getElementById("tablaHistorial");
+
+const mensajeReportes =
+    document.getElementById("mensajeReportes");
+
+
+/* =========================================================
+   UTILIDADES
+========================================================= */
+
+function escaparHTML(valor) {
+
+    return String(valor ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
 }
 
+
 function obtenerFechaLocal(fecha = new Date()) {
+
     const anio = fecha.getFullYear();
     const mes = String(fecha.getMonth() + 1).padStart(2, "0");
     const dia = String(fecha.getDate()).padStart(2, "0");
@@ -13,328 +72,502 @@ function obtenerFechaLocal(fecha = new Date()) {
     return `${anio}-${mes}-${dia}`;
 }
 
+
+function convertirFecha(valor) {
+
+    if (!valor) {
+        return null;
+    }
+
+    const texto = String(valor).trim();
+
+    // Formato ISO: YYYY-MM-DD
+    let coincidencia = texto.match(
+        /^(\d{4})-(\d{1,2})-(\d{1,2})/
+    );
+
+    if (coincidencia) {
+
+        const anio = Number(coincidencia[1]);
+        const mes = Number(coincidencia[2]) - 1;
+        const dia = Number(coincidencia[3]);
+
+        const fecha = new Date(anio, mes, dia);
+
+        return Number.isNaN(fecha.getTime()) ? null : fecha;
+    }
+
+    // Formato DD/MM/YYYY o DD-MM-YYYY
+    coincidencia = texto.match(
+        /^(\d{1,2})[/-](\d{1,2})[/-](\d{4})/
+    );
+
+    if (coincidencia) {
+
+        const dia = Number(coincidencia[1]);
+        const mes = Number(coincidencia[2]) - 1;
+        const anio = Number(coincidencia[3]);
+
+        const fecha = new Date(anio, mes, dia);
+
+        return Number.isNaN(fecha.getTime()) ? null : fecha;
+    }
+
+    return null;
+}
+
+
+function formatearFecha(valor) {
+
+    const fecha = convertirFecha(valor);
+
+    if (!fecha) {
+        return "Sin fecha";
+    }
+
+    return fecha.toLocaleDateString("es-MX", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+    });
+}
+
+
 function normalizarTexto(valor) {
+
     return String(valor ?? "")
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .trim()
         .toLowerCase();
 }
-function obtenerCampo(registro, nombres) {
-    if (!registro) return "";
 
-    const claves = Object.keys(registro);
 
-    for (const nombre of nombres) {
-        const clave = claves.find(
-            k => normalizarTexto(k).replace(/[_\s-]/g, "") ===
-                normalizarTexto(nombre).replace(/[_\s-]/g, "")
-        );
-
-        if (clave !== undefined && registro[clave] != null) {
-            return registro[clave];
-        }
-    }
-
-    return "";
-}
-
-function obtenerFechaRegistro(valor) {
-
-    if (!valor) return "";
-
-    const texto = String(valor).trim();
-
-    let coincidencia;
-
-    // DD/MM/YYYY o DD-MM-YYYY
-    coincidencia = texto.match(
-        /^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/
-    );
-
-    if (coincidencia) {
-
-        return [
-            coincidencia[3],
-            coincidencia[2].padStart(2, "0"),
-            coincidencia[1].padStart(2, "0")
-        ].join("-");
-    }
-
-    // YYYY-MM-DD o YYYY/MM/DD
-    coincidencia = texto.match(
-        /^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/
-    );
-
-    if (coincidencia) {
-
-        return [
-            coincidencia[1],
-            coincidencia[2].padStart(2, "0"),
-            coincidencia[3].padStart(2, "0")
-        ].join("-");
-    }
-
-    return "";
-}
-function obtenerFechaCierre(registro) {
-    return obtenerFechaRegistro(
-        obtenerCampo(registro, [
-            "f_cer",
-            "fecha_cierre",
-            "fecha_cer"
-        ])
-    );
-}
-function obtenerFolio(registro) {
-    return obtenerCampo(registro, [
-        "folio",
-        "id_queja",
-        "numero_folio",
-        "num_folio"
-    ]) || "Sin folio";
-}
 function obtenerCope(registro) {
-    return String(obtenerCampo(registro, [
-        "catdesccope",
-        "catDescCope",
-        "catsiglascope",
-        "catSiglasCope",
-        "cope",
-        "nombre_cope",
-        "sede"
-    ]) || "");
+
+    const nombre = registro.catdesccope || "";
+    const siglas = registro.catsiglascope || "";
+
+    return String(nombre || siglas || "Sin COPE").trim();
 }
 
-function normalizarCope(registro) {
-    const nombre = normalizarTexto(obtenerCope(registro));
 
-    if (nombre.includes("cuautla")) return "cuautla";
-    if (nombre.includes("diana")) return "diana";
-    if (nombre.includes("zepeda")) return "zepeda";
-    if (nombre.includes("jojutla")) return "jojutla";
+function normalizarCope(valor) {
 
-    return nombre;
+    const texto = normalizarTexto(valor);
+
+    if (texto.includes("cuautla")) return "cuautla";
+    if (texto.includes("diana")) return "diana";
+    if (texto.includes("zepeda")) return "zepeda";
+    if (texto.includes("jojutla")) return "jojutla";
+
+    return texto;
 }
+
+
+function obtenerFolio(registro) {
+
+    return registro.folio ||
+           registro.id_queja ||
+           "Sin folio";
+}
+
+
+function obtenerFechaCierre(registro) {
+
+    return registro.f_cer || null;
+}
+
+
+function tieneFechaCierre(registro) {
+
+    return Boolean(obtenerFechaCierre(registro));
+}
+
+
+function obtenerPrioridad(registro) {
+
+    return registro.nbrepriori ||
+           registro.dttopriori ||
+           "Sin clasificar";
+}
+
+
+/*
+   La clasificación automática es provisional.
+   Solo reconoce etiquetas explícitas.
+   No interpreta códigos numéricos desconocidos.
+*/
+
 function esPrioritaria(registro) {
-    if (!registro) return false;
 
-    const campos = Object.keys(registro);
+    const nombre = normalizarTexto(registro.nbrepriori);
+    const dato = normalizarTexto(registro.dttopriori);
 
-    const camposPrioridad = campos.filter(campo =>
-        /prioridad|urgencia|criticidad/i.test(campo)
+    const texto = `${nombre} ${dato}`;
+
+    return (
+        texto.includes("prioridad") ||
+        texto.includes("prioritario") ||
+        texto.includes("urgente") ||
+        texto.includes("critica") ||
+        texto.includes("critico") ||
+        texto.includes("alta")
     );
+}
 
-    for (const campo of camposPrioridad) {
-        const valor = normalizarTexto(registro[campo]);
 
-        if (
-            valor === "prioridad" ||
-            valor === "si" ||
-            valor === "sí" ||
-            valor === "1" ||
-            valor === "true" ||
-            valor === "urgente" ||
-            valor === "critica" ||
-            valor === "critico" ||
-            valor === "alta"
-        ) {
-            return true;
-        }
+function mostrarMensajeReportes(mensaje, tipo = "info") {
+
+    if (!mensajeReportes) {
+        return;
     }
 
-    return false;
+    mensajeReportes.textContent = mensaje;
+    mensajeReportes.className = "mensaje-reportes";
+
+    if (tipo === "error") {
+        mensajeReportes.classList.add("error");
+    } else if (tipo === "exito") {
+        mensajeReportes.classList.add("exito");
+    }
 }
+
+
+function mostrarCargando() {
+
+    if (tablaResumenCope) {
+        tablaResumenCope.innerHTML = `
+            <tr>
+                <td colspan="3">Cargando información...</td>
+            </tr>
+        `;
+    }
+
+    if (tablaPrioridad) {
+        tablaPrioridad.innerHTML = `
+            <tr>
+                <td colspan="4">Cargando información...</td>
+            </tr>
+        `;
+    }
+
+    if (tablaHistorial) {
+        tablaHistorial.innerHTML = `
+            <tr>
+                <td colspan="4">Cargando información...</td>
+            </tr>
+        `;
+    }
+}
+
+
+/* =========================================================
+   CONSULTAR API
+========================================================= */
+
 async function cargarReportes() {
-    const mensaje = obtenerElemento("mensajeReportes");
+
+    if (cargandoReportes) {
+        return;
+    }
+
+    cargandoReportes = true;
 
     try {
-        if (mensaje) {
-            mensaje.textContent =
-                "Consultando información de PostgreSQL...";
-        }
+
+        mostrarCargando();
 
         const respuesta = await fetch(API_REPORTES, {
             method: "GET",
+            credentials: "same-origin",
             headers: {
                 "Accept": "application/json"
             },
             cache: "no-store"
         });
 
-        if (!respuesta.ok) {
-            throw new Error(
-                `Error HTTP ${respuesta.status}: no se pudo consultar el servidor.`
-            );
-        }
-
         const datos = await respuesta.json();
-        let registros = [];
 
-        if (Array.isArray(datos)) {
-            registros = datos;
-        } else if (Array.isArray(datos.registros)) {
-            registros = datos.registros;
-        } else if (Array.isArray(datos.data)) {
-            registros = datos.data;
-        } else if (Array.isArray(datos.datos)) {
-            registros = datos.datos;
-        } else {
+        if (!respuesta.ok || !datos.ok) {
+
             throw new Error(
                 datos.mensaje ||
                 datos.error ||
-                "El servidor no devolvió una lista de registros."
+                "No se pudo consultar la información."
             );
         }
 
-        registrosReportes = registros;
+        registrosReportes = Array.isArray(datos.registros)
+            ? datos.registros
+            : [];
 
-        configurarFechasReportes();
+        console.log(
+            "[REPORTES] Registros recibidos:",
+            registrosReportes.length
+        );
 
         aplicarFiltrosReportes();
 
-        if (mensaje) {
-            mensaje.textContent =
-                `Información actualizada correctamente. Registros recibidos: ${registrosReportes.length}.`;
-        }
+        mostrarMensajeReportes(
+            `Información cargada correctamente. Registros recibidos: ${registrosReportes.length}.`,
+            "exito"
+        );
 
     } catch (error) {
-        console.error("Error al cargar reportes:", error);
 
-        if (mensaje) {
-            mensaje.textContent =
-                "Error al cargar los reportes: " + error.message;
+        console.error("[ERROR REPORTES]", error);
+
+        mostrarMensajeReportes(
+            error.message || "No fue posible cargar los reportes.",
+            "error"
+        );
+
+        if (tablaResumenCope) {
+            tablaResumenCope.innerHTML = `
+                <tr><td colspan="3">No se pudo cargar la información.</td></tr>
+            `;
         }
+
+        if (tablaPrioridad) {
+            tablaPrioridad.innerHTML = `
+                <tr><td colspan="4">No se pudo cargar la información.</td></tr>
+            `;
+        }
+
+        if (tablaHistorial) {
+            tablaHistorial.innerHTML = `
+                <tr><td colspan="4">No se pudo cargar la información.</td></tr>
+            `;
+        }
+
+    } finally {
+
+        cargandoReportes = false;
     }
 }
-function configurarFechasReportes() {
-    const hoy = new Date();
 
-    const ayer = new Date();
-    ayer.setDate(ayer.getDate() - 1);
 
-    obtenerElemento("fechaInicio").value =
-        obtenerFechaLocal(ayer);
+/* =========================================================
+   FILTROS
+========================================================= */
 
-    obtenerElemento("fechaFin").value =
-        obtenerFechaLocal(hoy);
-}
 function aplicarFiltrosReportes() {
-    const inicio = obtenerElemento("fechaInicio").value;
-    const fin = obtenerElemento("fechaFin").value;
-    const cope = obtenerElemento("filtroCope").value;
 
-    const mensaje = obtenerElemento("mensajeReportes");
+    const inicio = fechaInicio?.value || "";
+    const fin = fechaFin?.value || "";
+    const copeSeleccionado = filtroCope?.value || "todos";
 
-    if (inicio && fin && inicio > fin) {
-        mensaje.textContent =
-            "La fecha inicial no puede ser posterior a la fecha final.";
-
-        return;
-    }
+    const busqueda = normalizarTexto(
+        buscarReportes?.value || ""
+    );
 
     registrosFiltrados = registrosReportes.filter(registro => {
-        const fecha = obtenerFechaCierre(registro);
 
-        const coincideFecha =
-            fecha !== "" &&
-            (!inicio || fecha >= inicio) &&
-            (!fin || fecha <= fin);
+        const cope = normalizarCope(obtenerCope(registro));
 
-        const copeRegistro = normalizarCope(registro);
+        // Filtro por COPE
+        if (
+            copeSeleccionado !== "todos" &&
+            cope !== normalizarCope(copeSeleccionado)
+        ) {
+            return false;
+        }
 
-        const coincideCope =
-            cope === "todos" ||
-            copeRegistro.includes(cope);
+        /*
+          Se utiliza la fecha de cierre cuando existe.
+          Si no existe, se usa fecha y después f_gen.
+          Esto permite que las incidencias sin cierre
+          también aparezcan en la lista de prioridades.
+        */
 
-        return coincideFecha && coincideCope;
+        const fechaReferencia =
+            registro.f_cer ||
+            registro.fecha ||
+            registro.f_gen;
+
+        const fechaRegistro = convertirFecha(fechaReferencia);
+
+        if (inicio) {
+
+            const fechaInicial = convertirFecha(inicio);
+
+            if (
+                fechaInicial &&
+                (!fechaRegistro || fechaRegistro < fechaInicial)
+            ) {
+                return false;
+            }
+        }
+
+        if (fin) {
+
+            const fechaFinal = convertirFecha(fin);
+
+            if (
+                fechaFinal &&
+                (!fechaRegistro || fechaRegistro > fechaFinal)
+            ) {
+                return false;
+            }
+        }
+
+        // Búsqueda general
+        if (busqueda) {
+
+            const contenido = normalizarTexto([
+                registro.id_queja,
+                registro.folio,
+                registro.catdesccope,
+                registro.catsiglascope,
+                registro.estado,
+                registro.etapa,
+                registro.dttopriori,
+                registro.nbrepriori
+            ].join(" "));
+
+            if (!contenido.includes(busqueda)) {
+                return false;
+            }
+        }
+
+        return true;
     });
+
+    // Registros con fecha de cierre
+    registrosCerrados = registrosFiltrados.filter(
+        tieneFechaCierre
+    );
+
+    // Registros prioritarios
+    registrosPrioritarios = registrosFiltrados.filter(
+        esPrioritaria
+    );
 
     actualizarIndicadores();
     actualizarComparacion();
     actualizarResumenCope();
     actualizarTablaPrioridad();
     actualizarHistorial();
+
+    console.log("[REPORTES] Filtrados:", registrosFiltrados.length);
+    console.log("[REPORTES] Cerrados:", registrosCerrados.length);
+    console.log("[REPORTES] Prioritarios:", registrosPrioritarios.length);
 }
-function obtenerRegistrosDiarios() {
-    const hoy = obtenerFechaLocal();
 
-    const fechaAyer = new Date();
-    fechaAyer.setDate(fechaAyer.getDate() - 1);
 
-    const ayer = obtenerFechaLocal(fechaAyer);
+/* =========================================================
+   INDICADORES
+========================================================= */
 
-    const cope = obtenerElemento("filtroCope").value;
+function obtenerRegistrosDiarios(fechaObjetivo) {
 
-    const datos = registrosReportes.filter(registro => {
-        return cope === "todos" ||
-            normalizarCope(registro).includes(cope);
+    const fechaTexto = obtenerFechaLocal(fechaObjetivo);
+
+    return registrosCerrados.filter(registro => {
+
+        const fechaCierre = convertirFecha(
+            obtenerFechaCierre(registro)
+        );
+
+        return fechaCierre &&
+               obtenerFechaLocal(fechaCierre) === fechaTexto;
     });
-
-    return {
-        hoy: datos.filter(registro =>
-            obtenerFechaCierre(registro) === hoy
-        ),
-
-        ayer: datos.filter(registro =>
-            obtenerFechaCierre(registro) === ayer
-        )
-    };
 }
+
+
 function actualizarIndicadores() {
-    const diarios = obtenerRegistrosDiarios();
 
-    const hoyTotal = diarios.hoy.length;
-    const ayerTotal = diarios.ayer.length;
+    const hoy = new Date();
 
-    const prioridades = registrosFiltrados.filter(
-        esPrioritaria
-    ).length;
+    const ayer = new Date(hoy);
+    ayer.setDate(ayer.getDate() - 1);
 
-    obtenerElemento("resueltasHoy").textContent =
-        hoyTotal;
+    const totalHoy = obtenerRegistrosDiarios(hoy).length;
+    const totalAyer = obtenerRegistrosDiarios(ayer).length;
 
-    obtenerElemento("resueltasAyer").textContent =
-        ayerTotal;
+    const totalPrioridad = registrosPrioritarios.length;
 
-    obtenerElemento("totalPrioridad").textContent =
-        prioridades;
+    const elementoHoy = document.getElementById("resueltasHoy");
+    const elementoAyer = document.getElementById("resueltasAyer");
+    const elementoPrioridad = document.getElementById("totalPrioridad");
+    const elementoVariacion = document.getElementById("variacionDiaria");
 
-    let variacion = 0;
-
-    if (ayerTotal > 0) {
-        variacion =
-            ((hoyTotal - ayerTotal) / ayerTotal) * 100;
-    } else if (hoyTotal > 0) {
-        variacion = 100;
+    if (elementoHoy) {
+        elementoHoy.textContent = totalHoy;
     }
 
-    const texto =
-        (variacion > 0 ? "+" : "") +
-        variacion.toFixed(1) + "%";
+    if (elementoAyer) {
+        elementoAyer.textContent = totalAyer;
+    }
 
-    obtenerElemento("variacionDiaria").textContent =
-        texto;
+    if (elementoPrioridad) {
+        elementoPrioridad.textContent = totalPrioridad;
+    }
+
+    if (elementoVariacion) {
+
+        let variacion = 0;
+
+        if (totalAyer > 0) {
+
+            variacion = (
+                (totalHoy - totalAyer) / totalAyer
+            ) * 100;
+
+        } else if (totalHoy > 0) {
+
+            variacion = 100;
+        }
+
+        const signo = variacion > 0 ? "+" : "";
+
+        elementoVariacion.textContent =
+            `${signo}${variacion.toFixed(1)}%`;
+    }
 }
-function actualizarComparacion() {
-    const diarios = obtenerRegistrosDiarios();
 
-    const totalHoy = diarios.hoy.length;
-    const totalAyer = diarios.ayer.length;
+
+/* =========================================================
+   COMPARACIÓN DIARIA
+========================================================= */
+
+function actualizarComparacion() {
+
+    const hoy = new Date();
+
+    const ayer = new Date(hoy);
+    ayer.setDate(ayer.getDate() - 1);
+
+    const totalHoy = obtenerRegistrosDiarios(hoy).length;
+    const totalAyer = obtenerRegistrosDiarios(ayer).length;
 
     const maximo = Math.max(totalHoy, totalAyer, 1);
 
-    obtenerElemento("barraHoy").style.width =
-        (totalHoy / maximo * 100) + "%";
+    const porcentajeHoy = (totalHoy / maximo) * 100;
+    const porcentajeAyer = (totalAyer / maximo) * 100;
 
-    obtenerElemento("barraAyer").style.width =
-        (totalAyer / maximo * 100) + "%";
+    const barraHoy = document.getElementById("barraHoy");
+    const barraAyer = document.getElementById("barraAyer");
 
-    obtenerElemento("textoBarraHoy").textContent =
-        totalHoy;
+    const textoHoy = document.getElementById("textoBarraHoy");
+    const textoAyer = document.getElementById("textoBarraAyer");
 
-    obtenerElemento("textoBarraAyer").textContent =
-        totalAyer;
+    if (barraHoy) {
+        barraHoy.style.width = `${porcentajeHoy}%`;
+    }
+
+    if (barraAyer) {
+        barraAyer.style.width = `${porcentajeAyer}%`;
+    }
+
+    if (textoHoy) {
+        textoHoy.textContent = totalHoy;
+    }
+
+    if (textoAyer) {
+        textoAyer.textContent = totalAyer;
+    }
 }
 
 
@@ -343,267 +576,357 @@ function actualizarComparacion() {
 ========================================================= */
 
 function actualizarResumenCope() {
-    const copes = [
-        "cuautla",
-        "diana",
-        "zepeda",
-        "jojutla"
-    ];
 
-    const nombres = {
-        cuautla: "Cuautla",
-        diana: "Diana",
-        zepeda: "Zepeda",
-        jojutla: "Jojutla"
-    };
+    if (!tablaResumenCope) {
+        return;
+    }
 
-    const cuerpo = obtenerElemento("tablaResumenCope");
+    const resumen = {};
 
-    cuerpo.innerHTML = "";
+    registrosCerrados.forEach(registro => {
 
-    copes.forEach(cope => {
-        const registros = registrosFiltrados.filter(
-            registro => normalizarCope(registro) === cope
-        );
+        const cope = obtenerCope(registro);
 
-        const prioridades = registros.filter(
-            esPrioritaria
-        ).length;
+        if (!resumen[cope]) {
+            resumen[cope] = {
+                resueltas: 0,
+                prioridad: 0
+            };
+        }
 
-        const fila = document.createElement("tr");
+        resumen[cope].resueltas++;
 
-        const celdaNombre = document.createElement("td");
-        const celdaResueltas = document.createElement("td");
-        const celdaPrioridad = document.createElement("td");
-
-        celdaNombre.textContent = nombres[cope];
-        celdaResueltas.textContent = registros.length;
-        celdaPrioridad.textContent = prioridades;
-
-        fila.append(
-            celdaNombre,
-            celdaResueltas,
-            celdaPrioridad
-        );
-
-        cuerpo.appendChild(fila);
+        if (esPrioritaria(registro)) {
+            resumen[cope].prioridad++;
+        }
     });
+
+    const copes = Object.keys(resumen).sort();
+
+    if (copes.length === 0) {
+
+        tablaResumenCope.innerHTML = `
+            <tr>
+                <td colspan="3">No hay incidencias cerradas para los filtros seleccionados.</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+    tablaResumenCope.innerHTML = copes.map(cope => {
+
+        const datos = resumen[cope];
+
+        return `
+            <tr>
+                <td>${escaparHTML(cope)}</td>
+                <td>${datos.resueltas}</td>
+                <td>${datos.prioridad}</td>
+            </tr>
+        `;
+
+    }).join("");
 }
+
+
+/* =========================================================
+   TABLA DE INCIDENCIAS PRIORITARIAS
+========================================================= */
+
 function actualizarTablaPrioridad() {
-    const cuerpo = obtenerElemento("tablaPrioridad");
 
-    cuerpo.innerHTML = "";
+    if (!tablaPrioridad) {
+        return;
+    }
 
-    const prioridades = registrosFiltrados.filter(
-        esPrioritaria
-    );
+    if (registrosPrioritarios.length === 0) {
 
-    if (prioridades.length === 0) {
-        cuerpo.innerHTML = `
+        tablaPrioridad.innerHTML = `
             <tr>
-                <td colspan="4">
-                    No se encontraron incidencias prioritarias.
-                </td>
+                <td colspan="4">No se encontraron incidencias prioritarias.</td>
             </tr>
         `;
 
         return;
     }
 
-    prioridades.forEach(registro => {
-        const fila = document.createElement("tr");
+    tablaPrioridad.innerHTML = registrosPrioritarios.map(registro => {
 
-        const valores = [
-            obtenerFolio(registro),
-            obtenerCope(registro),
-            obtenerFechaCierre(registro),
-            "Prioridad"
-        ];
+        const folio = obtenerFolio(registro);
+        const cope = obtenerCope(registro);
+        const fecha = formatearFecha(registro.f_cer);
+        const prioridad = obtenerPrioridad(registro);
 
-        valores.forEach((valor, indice) => {
-            const celda = document.createElement("td");
+        return `
+            <tr>
+                <td>${escaparHTML(folio)}</td>
+                <td>${escaparHTML(cope)}</td>
+                <td>${escaparHTML(fecha)}</td>
+                <td>${escaparHTML(prioridad)}</td>
+            </tr>
+        `;
 
-            if (indice === 3) {
-                const etiqueta = document.createElement("span");
-                etiqueta.className = "etiqueta-prioridad";
-                etiqueta.textContent = valor;
-                celda.appendChild(etiqueta);
-            } else {
-                celda.textContent = valor;
-            }
-
-            fila.appendChild(celda);
-        });
-
-        cuerpo.appendChild(fila);
-    });
+    }).join("");
 }
+
+
+/* =========================================================
+   HISTORIAL DE INCIDENCIAS CERRADAS
+========================================================= */
+
 function actualizarHistorial() {
-    const cuerpo = obtenerElemento("tablaHistorial");
 
-    cuerpo.innerHTML = "";
+    if (!tablaHistorial) {
+        return;
+    }
 
-    if (registrosFiltrados.length === 0) {
-        cuerpo.innerHTML = `
+    const historial = [...registrosCerrados].sort((a, b) => {
+
+        const fechaA = convertirFecha(a.f_cer);
+        const fechaB = convertirFecha(b.f_cer);
+
+        return (fechaB?.getTime() || 0) -
+               (fechaA?.getTime() || 0);
+    });
+
+    if (historial.length === 0) {
+
+        tablaHistorial.innerHTML = `
             <tr>
-                <td colspan="4">
-                    No existen incidencias cerradas en este periodo.
-                </td>
+                <td colspan="4">No hay incidencias con fecha de cierre para los filtros seleccionados.</td>
             </tr>
         `;
 
         return;
     }
 
-    registrosFiltrados.forEach(registro => {
-        const fila = document.createElement("tr");
+    tablaHistorial.innerHTML = historial.map(registro => {
 
-        const valores = [
-            obtenerFolio(registro),
-            obtenerCope(registro),
-            obtenerFechaCierre(registro),
-            "Cerrada"
-        ];
+        const folio = obtenerFolio(registro);
+        const cope = obtenerCope(registro);
+        const fecha = formatearFecha(registro.f_cer);
 
-        valores.forEach(valor => {
-            const celda = document.createElement("td");
-            celda.textContent = valor;
-            fila.appendChild(celda);
-        });
+        const estado = registro.estado ||
+            "Con fecha de cierre";
 
-        cuerpo.appendChild(fila);
-    });
+        return `
+            <tr>
+                <td>${escaparHTML(folio)}</td>
+                <td>${escaparHTML(cope)}</td>
+                <td>${escaparHTML(fecha)}</td>
+                <td>${escaparHTML(estado)}</td>
+            </tr>
+        `;
+
+    }).join("");
 }
+
+
+/* =========================================================
+   BÚSQUEDA
+========================================================= */
+
+function buscar() {
+
+    aplicarFiltrosReportes();
+}
+
+
+/* =========================================================
+   LIMPIAR FILTROS
+========================================================= */
+
+function limpiarFiltrosReportes() {
+
+    if (fechaInicio) {
+        fechaInicio.value = "";
+    }
+
+    if (fechaFin) {
+        fechaFin.value = "";
+    }
+
+    if (filtroCope) {
+        filtroCope.value = "todos";
+    }
+
+    if (buscarReportes) {
+        buscarReportes.value = "";
+    }
+
+    aplicarFiltrosReportes();
+
+    mostrarMensajeReportes(
+        "Se limpiaron los filtros.",
+        "exito"
+    );
+}
+
+
+/* =========================================================
+   GENERAR PDF
+========================================================= */
+
 function generarReportePDF() {
+
     if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("No se encontró la biblioteca jsPDF.");
+
+        mostrarMensajeReportes(
+            "No se encontró la biblioteca jsPDF.",
+            "error"
+        );
+
         return;
     }
 
     const { jsPDF } = window.jspdf;
 
-    const pdf = new jsPDF("p", "mm", "a4");
+    const pdf = new jsPDF("landscape");
 
+    const fechaGeneracion = new Date().toLocaleString("es-MX");
+
+    pdf.setFontSize(18);
+    pdf.text("REPORTE DE INCIDENCIAS", 14, 18);
+
+    pdf.setFontSize(10);
+    pdf.text(
+        `Fecha de generación: ${fechaGeneracion}`,
+        14,
+        26
+    );
+
+    pdf.text(
+        `Registros consultados: ${registrosFiltrados.length}`,
+        14,
+        32
+    );
+
+    pdf.text(
+        `Incidencias con fecha de cierre: ${registrosCerrados.length}`,
+        14,
+        38
+    );
+
+    pdf.text(
+        `Incidencias prioritarias: ${registrosPrioritarios.length}`,
+        14,
+        44
+    );
+    let posicionY = 52;
+    const resumen = {};
+    registrosCerrados.forEach(registro => {
+        const cope = obtenerCope(registro);
+        if (!resumen[cope]) {
+            resumen[cope] = {
+                resueltas: 0,
+                prioridad: 0
+            };
+        }
+        resumen[cope].resueltas++;
+        if (esPrioritaria(registro)) {
+            resumen[cope].prioridad++;
+        }
+    });
+    pdf.setFontSize(13);
+    pdf.text("Resumen por COPE", 14, posicionY);
     if (typeof pdf.autoTable !== "function") {
-        alert("No se encontró la extensión jsPDF-AutoTable.");
+        mostrarMensajeReportes(
+            "No se encontró la biblioteca jsPDF-AutoTable.",
+            "error"
+        );
         return;
     }
-
-    const fecha = obtenerFechaLocal();
-
-    const inicio = obtenerElemento("fechaInicio").value;
-    const fin = obtenerElemento("fechaFin").value;
-
-    const cope = obtenerElemento("filtroCope")
-        .selectedOptions[0].text;
-
-    const hoy = obtenerElemento("resueltasHoy").textContent;
-    const ayer = obtenerElemento("resueltasAyer").textContent;
-    const prioridad = obtenerElemento("totalPrioridad").textContent;
-
-    pdf.setFont("helvetica", "bold");
-    pdf.setFontSize(16);
-
-    pdf.text("TELMEX - REPORTE DE INCIDENCIAS", 14, 18);
-
-    pdf.setFont("helvetica", "normal");
-    pdf.setFontSize(10);
-
-    pdf.text("Área: Telecomunicaciones", 14, 27);
-    pdf.text("Fecha de generación: " + fecha, 14, 33);
-    pdf.text("Periodo: " + inicio + " al " + fin, 14, 39);
-    pdf.text("COPE: " + cope, 14, 45);
-
-    pdf.setFont("helvetica", "bold");
-    pdf.text("RESUMEN GENERAL", 14, 57);
-
-    pdf.setFont("helvetica", "normal");
-
-    pdf.text("Incidencias resueltas hoy: " + hoy, 14, 65);
-    pdf.text("Incidencias resueltas ayer: " + ayer, 14, 71);
-    pdf.text("Incidencias prioritarias: " + prioridad, 14, 77);
-
     pdf.autoTable({
-        startY: 86,
-
-        head: [[
-            "Folio",
-            "COPE",
-            "Fecha de cierre",
-            "Prioridad"
-        ]],
-
-        body: registrosFiltrados.map(registro => [
+        startY: posicionY + 4,
+        head: [["COPE", "Resueltas", "Prioridad"]],
+        body: Object.entries(resumen).map(([cope, datos]) => [
+            cope,
+            datos.resueltas,
+            datos.prioridad
+        ]),
+        theme: "grid"
+    });
+    posicionY = pdf.lastAutoTable.finalY + 12;
+    pdf.setFontSize(13);
+    pdf.text("Incidencias prioritarias", 14, posicionY);
+    pdf.autoTable({
+        startY: posicionY + 4,
+        head: [["Folio", "COPE", "Fecha de cierre", "Prioridad"]],
+        body: registrosPrioritarios.map(registro => [
             String(obtenerFolio(registro)),
             obtenerCope(registro),
-            obtenerFechaCierre(registro),
-            esPrioritaria(registro) ? "Sí" : "No"
+            formatearFecha(registro.f_cer),
+            String(obtenerPrioridad(registro))
         ]),
-
+        theme: "grid",
         styles: {
-            fontSize: 8,
-            cellPadding: 3
-        },
-
-        headStyles: {
-            fillColor: [30, 144, 255]
-        },
-
-        margin: {
-            left: 14,
-            right: 14
+            fontSize: 8
+        }
+    });
+    posicionY = pdf.lastAutoTable.finalY + 12;
+    if (posicionY > 170) {
+        pdf.addPage();
+        posicionY = 20;
+    }
+    pdf.setFontSize(13);
+    pdf.text("Historial de incidencias con fecha de cierre", 14, posicionY);
+    pdf.autoTable({
+        startY: posicionY + 4,
+        head: [["Folio", "COPE", "Fecha de cierre", "Estado"]],
+        body: registrosCerrados.map(registro => [
+            String(obtenerFolio(registro)),
+            obtenerCope(registro),
+            formatearFecha(registro.f_cer),
+            String(registro.estado || "Con fecha de cierre")
+        ]),
+        theme: "grid",
+        styles: {
+            fontSize: 8
         }
     });
 
-    const paginas = pdf.internal.getNumberOfPages();
+    pdf.save("Reporte_Incidencias_Telmex.pdf");
 
-    for (let i = 1; i <= paginas; i++) {
-        pdf.setPage(i);
-
-        pdf.setFontSize(8);
-
-        pdf.text(
-            "TELMEX - Reporte operativo | Página " +
-            i + " de " + paginas,
-            14,
-            290
-        );
-    }
-
-    pdf.save("Reporte_Telmex_" + fecha + ".pdf");
-}
-function limpiarFiltrosReportes() {
-    configurarFechasReportes();
-
-    obtenerElemento("filtroCope").value = "todos";
-
-    aplicarFiltrosReportes();
+    mostrarMensajeReportes(
+        "El reporte PDF se generó correctamente.",
+        "exito"
+    );
 }
 function inicializarReportes() {
-    const botonFiltrar = obtenerElemento("btnFiltrarReportes");
-
-    if (!botonFiltrar) {
-        return;
-    }
-
-    botonFiltrar.addEventListener(
+    btnFiltrarReportes?.addEventListener(
         "click",
         aplicarFiltrosReportes
     );
-
-    obtenerElemento("btnGenerarPDF").addEventListener(
-        "click",
-        generarReportePDF
-    );
-
-    obtenerElemento("btnLimpiarReportes").addEventListener(
+    btnLimpiarReportes?.addEventListener(
         "click",
         limpiarFiltrosReportes
     );
-
+    btnGenerarPDF?.addEventListener(
+        "click",
+        generarReportePDF
+    );
+    fechaInicio?.addEventListener(
+        "change",
+        aplicarFiltrosReportes
+    );
+    fechaFin?.addEventListener(
+        "change",
+        aplicarFiltrosReportes
+    );
+    filtroCope?.addEventListener(
+        "change",
+        aplicarFiltrosReportes
+    );
+    buscarReportes?.addEventListener(
+        "input",
+        buscar
+    );
     cargarReportes();
 }
+window.buscar = buscar;
 if (document.readyState === "loading") {
+
     document.addEventListener(
         "DOMContentLoaded",
         inicializarReportes
