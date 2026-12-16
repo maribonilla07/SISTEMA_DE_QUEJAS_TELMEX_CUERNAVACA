@@ -19,26 +19,20 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.common.exceptions import (
-    TimeoutException,
+from selenium.common.exceptions import (TimeoutException,
     NoSuchElementException,
     StaleElementReferenceException,
     WebDriverException,
 )
-
+from dotenv import load_dotenv
 
 load_dotenv()
-
-
-# ============================================================
-# CONFIGURACIÓN
-# ============================================================
 
 BASE_DIR = os.path.dirname(
     os.path.abspath(__file__)
 )
-
-PORTAL_URL = (
+PORTAL_URL = os.getenv(
+    "PORTAL_URL",
     "https://reportesplanta.intranet.telmex.com/"
     "testing/capnacional/Dashboard.asp?"
 )
@@ -48,11 +42,16 @@ SABANA_QUEJAS_URL = (
     "testing/capnacional/SabanaQuejas.asp"
 )
 
-BUSCAR = "Morelos"
+BUSCAR = os.getenv(
+    "PORTAL_DIVISION",
+    "Morelos"
+)
 
-DOWNLOAD_DIR = os.path.join(
-    os.path.expanduser("~"),
-    "descargas_quejas"
+DOWNLOAD_DIR = os.path.expanduser(
+    os.getenv(
+        "DOWNLOAD_DIR",
+        "~/descargas_quejas"
+    )
 )
 
 os.makedirs(
@@ -65,7 +64,10 @@ RUTA_JSON = os.path.join(
     "INFORMACION DEL PORTAL.json"
 )
 
-FLASK_URL = "http://127.0.0.1:5000"
+FLASK_URL = os.getenv(
+    "BASE_URL",
+    "http://127.0.0.1:5000"
+).rstrip("/")
 
 API_HISTORIAL = (
     f"{FLASK_URL}/api/historial-descargas"
@@ -81,39 +83,23 @@ API_CREDENCIALES_PORTAL = (
 
 
 DB_CONFIG = {
-    "host": os.getenv(
-        "DB_HOST",
-        "localhost"
-    ),
-
-    "port": os.getenv(
-        "DB_PORT",
-        "5432"
-    ),
-
-    "dbname": os.getenv(
-        "DB_NAME",
-        "telmex-sistema"
-    ),
-
-    "user": os.getenv(
-        "DB_USER",
-        "postgres"
-    ),
-
-    "password": os.getenv(
-        "DB_PASSWORD",
-        ""
-    )
+    "host": os.getenv("DB_HOST", "localhost"),
+    "port": os.getenv("DB_PORT", "5432"),
+    "dbname": os.getenv("DB_NAME", "telmex-sistema"),
+    "user": os.getenv("DB_USER", "postgres"),
+    "password": os.getenv("DB_PASSWORD", "")
 }
 
 
-INTERVALO_REVISION = 300
+INTERVALO_REVISION = int(
+    os.getenv("SELENIUM_INTERVALO", "300")
+)
 
 FORZAR_DESCARGA_CADA = 3600
 
-TIMEOUT_DESCARGA = 180
-
+TIMEOUT_DESCARGA = int(
+    os.getenv("SELENIUM_TIMEOUT_DESCARGA", "180")
+)
 TEMPORALES = (
     ".crdownload",
     ".tmp",

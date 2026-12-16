@@ -4024,17 +4024,8 @@ def sesion_actividad():
 
     if not usuario_sesion_vigente():
         return respuesta_error("Sesión no válida.", 401)
-
-    # Solo esta ruta renueva el tiempo de inactividad.
     session["_ultima_actividad"] = _ahora_ts()
-
     return jsonify({"ok": True})
-
-
-# ============================================================
-# CERRAR SESIÓN
-# ============================================================
-
 @app.route("/api/logout", methods=["POST"])
 def logout():
 
@@ -4050,7 +4041,6 @@ def logout():
         "ok": True,
         "mensaje": "Sesión cerrada correctamente."
     })
-# SELENIUM COMO HILO DENTRO DE FLASK
 def iniciar_hilo_selenium():
 
     global HILO_SELENIUM
@@ -4093,12 +4083,6 @@ def iniciar_hilo_selenium():
             traceback.print_exc()
 
             return False
-
-
-# ============================================================
-# DTT VOL
-# ============================================================
-
 def crear_estructura_dtt_vol():
     """Crea/actualiza la configuración de sedes y la vista DTT VOL."""
     conn = conectar_bd()
