@@ -1,9 +1,3 @@
-
-/* =========================================================
-   FORMATOLAYOUT - CONEXION CON INFORMACION DEL PORTAL
-   Fuente: public.vw_formato_layout
-========================================================= */
-
 const API_FORMATOLAYOUT = "/api/formato-layout";
 
 const INTERVALO_ACTUALIZACION_FORMATO = 30000;
@@ -12,11 +6,6 @@ let registrosFormatoLayout = [];
 let cargandoFormatoLayout = false;
 
 let intervaloFormatoLayout = null;
-
-/* =========================================================
-   REFERENCIAS HTML
-========================================================= */
-
 const cuerpoTablaFormatoLayout =
     document.getElementById("cuerpoTablaFormatoLayout");
 
@@ -31,11 +20,6 @@ const estadoFormatoLayout =
 
 const btnActualizarFormatoLayout =
     document.getElementById("btnActualizarFormatoLayout");
-
-/* =========================================================
-   COLUMNAS
-========================================================= */
-
 const columnasFormatoLayout = [
     { campo: "telefono", posibles: ["telefono", "telefono_cliente"] },
     { campo: "id_tarea", posibles: ["id_tarea", "idtarea"] },

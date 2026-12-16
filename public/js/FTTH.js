@@ -993,7 +993,6 @@ window.addEventListener(
     detenerActualizacionFTTH
 );
 async function actualizarTablaFTTH() {
-
     const boton = document.getElementById("btnActualizarFTTH");
 
     const estado = document.getElementById("estadoActualizacionFTTH");

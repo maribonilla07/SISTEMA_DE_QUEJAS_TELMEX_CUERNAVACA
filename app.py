@@ -2473,9 +2473,6 @@ def iniciar_selenium_api():
         "ok": True,
         "mensaje": "Automatización iniciada correctamente."
     })
-
-
-# La ruta POST de Selenium está integrada en historial_descargas().
 def crear_tabla_qj_dashboard():
 
     """
@@ -2542,11 +2539,6 @@ def crear_tabla_qj_dashboard():
 
     finally:
         cerrar(conn, cur)
-        
-# ============================================================
-# INFORMACIÓN DEL PORTAL TELMEX
-# ============================================================
-
 @app.route("/api/informacion-portal", methods=["GET"])
 def obtener_informacion_portal():
 
@@ -3578,28 +3570,18 @@ def obtener_pisaplex():
 
     if not usuario_sesion_vigente():
         return respuesta_error("Debes iniciar sesión en el sistema.", 401)
-
     sincronizar = request.args.get("sincronizar", "1") != "0"
     historial = request.args.get("historial", "0") == "1"
-
     claves = [clave for clave, _ in PISAPLEX_COLUMNAS]
     lista = ", ".join(claves)
-
-    # Dos intentos: si falta la tabla de PISAPLEX se crea y se reintenta.
     for intento in range(2):
-
         conn = conectar_bd()
-
         if not conn:
             return respuesta_error("No se pudo conectar a PostgreSQL.")
-
         cur = None
-
         try:
             cur = conn.cursor()
-
             cols = _columnas_tabla_portal(cur)
-
             if not cols:
                 return respuesta_error(
                     f'No existe la tabla "{TABLA_PORTAL}" en PostgreSQL.',
@@ -3609,25 +3591,19 @@ def obtener_pisaplex():
                 sin_origen = _sincronizar_pisaplex(cur, cols)
             else:
                 _, sin_origen = _construir_sql_pisaplex(cols)
-
             donde = "" if historial else "WHERE vigente = TRUE"
-
             cur.execute(f"""
                 SELECT {lista}, vigente, primera_vez, ultima_vez
                 FROM public.pisaplex_portal
                 {donde}
                 ORDER BY id_registro ASC
             """)
-
             nombres = [d[0] for d in cur.description]
-
             registros = [
                 {n: a_json(v) for n, v in zip(nombres, fila)}
                 for fila in cur.fetchall()
             ]
-
             conn.commit()
-
             return jsonify({
                 "ok": True,
                 "total": len(registros),
@@ -3636,38 +3612,28 @@ def obtener_pisaplex():
                 "actualizado": datetime.now().isoformat(),
                 "registros": registros
             }), 200
-
         except psycopg2.errors.UndefinedTable as e:
-
             detalle = str(e).strip()
             cerrar(conn, cur, rollback=True)
-
             print("[PISAPLEX] Falta la tabla:", detalle)
-
             if intento == 0:
                 crear_tabla_pisaplex_portal()
                 continue
-
             return respuesta_error(
                 "No se encontró la tabla pisaplex_portal.",
                 404,
                 detalle=detalle
             )
-
         except Exception as e:
-
             detalle = str(e).strip()
             cerrar(conn, cur, rollback=True)
-
             print("[ERROR PISAPLEX]", detalle)
             traceback.print_exc()
-
             return respuesta_error(
                 "No se pudo consultar PISAPLEX.",
                 500,
                 detalle=detalle
             )
-
         finally:
             cerrar(conn, cur, rollback=True)
 
@@ -4013,12 +3979,6 @@ def guardar_comentario_queja():
 
     finally:
         cerrar(conn, cur)
-
-
-# ============================================================
-# ACTIVIDAD DE SESIÓN
-# ============================================================
-
 @app.route("/api/sesion/actividad", methods=["POST"])
 def sesion_actividad():
 
@@ -4284,23 +4244,10 @@ def dtt_vol_resumen():
         GROUP BY sede, orden
         ORDER BY orden
     """)
-# ============================================================
-# MAPA: KMZ y COPES
-# ============================================================
-
-# El KMZ (50 MB máx. en el JS) viaja junto con su GeoJSON, que al
-# descomprimirse pesa mucho más que el .kmz. Por eso el límite total
-# es amplio.
 app.config["MAX_CONTENT_LENGTH"] = 300 * 1024 * 1024
-
-# Werkzeug limita por defecto los campos de formulario que no son
-# archivos (500 KB). El campo "geojson" lo supera y causaba el 413.
 app.config["MAX_FORM_MEMORY_SIZE"] = 300 * 1024 * 1024
-
-
 @app.errorhandler(413)
 def archivo_demasiado_grande(_e):
-    # Respuesta JSON para que el JS no intente leer HTML como JSON.
     mensaje = "El archivo es demasiado grande para el servidor."
     return respuesta_error(mensaje, 413, error=mensaje)
 
@@ -5293,6 +5240,58 @@ def eliminar_tabla_qj(identificador):
 
     finally:
         conn.close()
+@app.route("/api/filtros", methods=["GET"])
+def obtener_filtros():
+    conn = None
+    cur = None
+
+    try:
+        if not usuario_sesion_vigente():
+            return respuesta_error(
+                "Debes iniciar sesión en el sistema.",
+                401
+            )
+
+        conn = conectar_bd()
+
+        if not conn:
+            return respuesta_error(
+                "No se pudo conectar a PostgreSQL.",
+                500
+            )
+
+        cur = conn.cursor(cursor_factory=RealDictCursor)
+
+        cur.execute("""
+            SELECT *
+            FROM public.filtros
+            ORDER BY id_queja DESC
+        """)
+
+        filas = cur.fetchall()
+
+        registros = [
+            fila_a_json(dict(fila))
+            for fila in filas
+        ]
+
+        return jsonify(registros), 200
+
+    except Exception as e:
+
+        if conn:
+            conn.rollback()
+
+        print("[ERROR API FILTROS]", str(e))
+        traceback.print_exc()
+
+        return respuesta_error(
+            "No fue posible consultar la tabla FILTROS.",
+            500
+        )
+
+    finally:
+        cerrar(conn, cur)
 @app.route("/")
 def inicio():
 
