@@ -4050,12 +4050,7 @@ def logout():
         "ok": True,
         "mensaje": "Sesión cerrada correctamente."
     })
-
-
-# ============================================================
 # SELENIUM COMO HILO DENTRO DE FLASK
-# ============================================================
-
 def iniciar_hilo_selenium():
 
     global HILO_SELENIUM
