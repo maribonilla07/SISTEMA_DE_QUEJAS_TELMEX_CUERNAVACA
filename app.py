@@ -8,7 +8,7 @@ import secrets
 from functools import wraps
 from datetime import datetime, date, time as dt_time
 from decimal import Decimal
-from flask import Flask, request, jsonify, send_from_directory, session
+from flask import Flask, request, jsonify, send_from_directory, session, g, Response
 from werkzeug.security import generate_password_hash, check_password_hash
 import psycopg2
 import psycopg2.errors
@@ -73,6 +73,11 @@ CORREO_REGEX = re.compile(
 )
 
 TIEMPO_EXPIRACION_PRESENCIA = 90
+SESION_INACTIVIDAD_MIN = int(os.getenv("SESION_INACTIVIDAD_MIN", "16"))
+SESION_INACTIVIDAD_HOLGURA_SEG = 30
+TIEMPO_INACTIVIDAD_SESION = (
+    SESION_INACTIVIDAD_MIN * 60 + SESION_INACTIVIDAD_HOLGURA_SEG
+)
 
 
 def conectar_bd():
@@ -134,12 +139,6 @@ def respuesta_error(mensaje, codigo=500, **extra):
 
 def generar_codigo_6_digitos():
     return str(secrets.randbelow(900000) + 100000)
-
-
-# ============================================================
-# CORREO
-# ============================================================
-
 def enviar_correo_html(destino, asunto, cuerpo_html):
 
     remitente = os.getenv(
@@ -171,12 +170,6 @@ def enviar_correo_html(destino, asunto, cuerpo_html):
             destino,
             mensaje.as_string()
         )
-
-
-# ============================================================
-# FUNCIONES GENERALES DE USUARIOS
-# ============================================================
-
 def registrar_ultimo_acceso(id_usuario):
 
     conn = conectar_bd()
@@ -247,20 +240,42 @@ def verificar_configuracion():
 
     print("=" * 46 + "\n")
 # VALIDACIÓN DE SESIÓN
+def _ahora_ts():
+    return datetime.now().timestamp()
+
+
+def sesion_inactiva_expirada():
+    """True si pasó más tiempo del permitido desde la última actividad
+    reportada por el usuario (solo /api/sesion/actividad y el login la
+    renuevan; las consultas automáticas NO mantienen viva la sesión)."""
+    ultima = session.get("_ultima_actividad")
+    if ultima is None:
+        session["_ultima_actividad"] = _ahora_ts()
+        return False
+
+    try:
+        return (_ahora_ts() - float(ultima)) > TIEMPO_INACTIVIDAD_SESION
+    except (TypeError, ValueError):
+        return True
+def cerrar_sesion_por_inactividad():
+    global USUARIO_ACTIVO_SELENIUM
+    print("[SESION] Cerrada por inactividad.")
+    eliminar_presencia_actual()
+    USUARIO_ACTIVO_SELENIUM = dict(USUARIO_VACIO)
+    session.clear()
 def usuario_sesion_vigente():
-
     usuario_sesion = session.get("usuario")
-
     if not usuario_sesion:
+        g.sesion_invalida = True
         return None
-
+    if sesion_inactiva_expirada():
+        cerrar_sesion_por_inactividad()
+        g.sesion_invalida = True
+        return None
     conn = conectar_bd()
-
     if not conn:
         return None
-
     cur = None
-
     try:
         cur = conn.cursor(cursor_factory=RealDictCursor)
 
@@ -281,6 +296,7 @@ def usuario_sesion_vigente():
         fila = cur.fetchone()
 
         if not fila or fila["activo"] is False:
+            g.sesion_invalida = True
             session.pop("usuario", None)
             session.pop("_presencia_id", None)
             return None
@@ -410,6 +426,17 @@ app.secret_key = os.getenv(
 )
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+
+
+@app.after_request
+def marcar_sesion_invalida(respuesta):
+    """Distingue 'sesión expirada' de otros 401 (p. ej. fallo de la BD)
+    para que el navegador regrese al inicio de sesión solo cuando toca."""
+
+    if respuesta.status_code == 401 and getattr(g, "sesion_invalida", False):
+        respuesta.headers["X-Sesion-Invalida"] = "1"
+
+    return respuesta
 
 RUTA_MAPA_JS = os.path.join(
     CARPETA_JS,
@@ -2090,6 +2117,7 @@ def login():
 
         # Iniciar una sesión nueva.
         session.clear()
+        session["_ultima_actividad"] = _ahora_ts()
 
         session["usuario"] = {
             "id_usuario": usuario_bd["id_usuario"],
@@ -3751,65 +3779,8 @@ def api_formato_layout():
 
         if conexion:
             conexion.close()
-#FTTH 
-@app.route("/api/informacion-portal", methods=["GET"])
-def api_informacion_portal():
-    conn = None
-    cursor = None
-    try:
-        conn = conectar_bd()
-        if conn is None:
-            return jsonify({
-                "ok": False,
-                "mensaje": "No fue posible conectar con PostgreSQL",
-                "datos": [],
-                "total": 0
-            }), 500
-        cursor = conn.cursor(
-            cursor_factory=RealDictCursor
-        )
-        cursor.execute("""
-            SELECT *
-            FROM public."INFORMACION DEL PORTAL"
-        """)
-
-        registros = cursor.fetchall()
-        datos = [
-            dict(registro)
-            for registro in registros
-        ]
-        return jsonify({
-            "ok": True,
-            "datos": datos,
-            "total": len(datos)
-        }), 200
-    except psycopg2.Error as error:
-        print(
-            "ERROR POSTGRESQL API INFORMACION PORTAL:",
-            error
-        )
-        return jsonify({
-            "ok": False,
-            "mensaje": "Error al consultar la información del portal",
-            "datos": [],
-            "total": 0
-        }), 500
-    except Exception as error:
-        print(
-            "ERROR API INFORMACION PORTAL:",
-            error
-        )
-        return jsonify({
-            "ok": False,
-            "mensaje": str(error),
-            "datos": [],
-            "total": 0
-        }), 500
-    finally:
-        if cursor is not None:
-            cursor.close()
-        if conn is not None:
-            conn.close()
+# FTTH: usa /api/informacion-portal (obtener_informacion_portal).
+# Se eliminó la ruta duplicada api_informacion_portal().
 @app.route("/api/quejas", methods=["GET"])
 def obtener_quejas():
 
@@ -4053,6 +4024,9 @@ def sesion_actividad():
 
     if not usuario_sesion_vigente():
         return respuesta_error("Sesión no válida.", 401)
+
+    # Solo esta ruta renueva el tiempo de inactividad.
+    session["_ultima_actividad"] = _ahora_ts()
 
     return jsonify({"ok": True})
 
@@ -5347,11 +5321,50 @@ def inicio():
         app.static_folder,
         "login.html"
     )
+PAGINAS_SIN_INACTIVIDAD = {"login.html"}
+SCRIPT_INACTIVIDAD = '<script src="/js/inactividad.js"></script>'
+
+
 @app.route("/<path:nombre_archivo>")
 def archivos(nombre_archivo):
 
     if nombre_archivo.startswith("api/"):
         return respuesta_error("Ruta no encontrada", 404)
+
+    nombre_min = nombre_archivo.lower()
+
+    # Todas las páginas HTML (menos el login) cargan el control de
+    # inactividad automáticamente, sin editar cada archivo.
+    if nombre_min.endswith(".html") and nombre_min not in PAGINAS_SIN_INACTIVIDAD:
+
+        base = os.path.normpath(app.static_folder)
+        ruta = os.path.normpath(os.path.join(base, nombre_archivo))
+
+        if ruta.startswith(base + os.sep) and os.path.isfile(ruta):
+
+            try:
+                with open(ruta, "r", encoding="utf-8") as archivo:
+                    html = archivo.read()
+            except (OSError, UnicodeDecodeError):
+                html = None
+
+            if html is not None:
+
+                if "inactividad.js" not in html:
+                    pos = html.lower().rfind("</body>")
+
+                    if pos != -1:
+                        html = (
+                            html[:pos]
+                            + SCRIPT_INACTIVIDAD + "\n"
+                            + html[pos:]
+                        )
+                    else:
+                        html += "\n" + SCRIPT_INACTIVIDAD
+
+                respuesta = Response(html, mimetype="text/html")
+                respuesta.headers["Cache-Control"] = "no-cache"
+                return respuesta
 
     return send_from_directory(
         app.static_folder,

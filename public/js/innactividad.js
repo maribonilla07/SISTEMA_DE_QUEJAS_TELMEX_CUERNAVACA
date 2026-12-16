@@ -1,18 +1,83 @@
 (() => {
     "use strict";
 
-    const TIEMPO_INACTIVIDAD = 15 * 60 * 1000;
-    const TIEMPO_ADVERTENCIA = 60 * 1000;
+    if (window.__inactividadSistema) return;
+    window.__inactividadSistema = true;
+
+    const TIEMPO_INACTIVIDAD = 16 * 60 * 1000;  
+    const TIEMPO_ADVERTENCIA = 60 * 1000;        
     const INTERVALO_VERIFICACION = 1000;
     const INTERVALO_SERVIDOR = 15000;
-    const PAGINA_LOGIN = "login.html";
+    const PAGINA_LOGIN = "/login.html";
+    const CLAVE_ACTIVIDAD = "ultimaActividadSistema";
 
-    let intervaloCuentaRegresiva = null;
-    let ultimaActividad = Date.now();
-    let ultimoEnvioServidor = 0;
+    const esIframe = window.top !== window;
+    const fetchOriginal = window.fetch.bind(window);
+
     let sesionCerrada = false;
     let advertenciaVisible = false;
+    let ultimoEnvioServidor = 0;
+    let ultimaLocal = Date.now();
+    function hayUsuarioActivo() {
+        try {
+            return Boolean(
+                localStorage.getItem("usuarioActivo") ||
+                sessionStorage.getItem("usuarioActivo")
+            );
+        } catch (e) {
+            return false;
+        }
+    }
 
+    if (/login\.html$/i.test(window.location.pathname) || !hayUsuarioActivo()) {
+        return;
+    }
+    function leerUltimaActividad() {
+        let guardada = 0;
+
+        try {
+            guardada = Number(localStorage.getItem(CLAVE_ACTIVIDAD));
+        } catch (e) { /* sin almacenamiento */ }
+
+        return Number.isFinite(guardada)
+            ? Math.max(guardada, ultimaLocal)
+            : ultimaLocal;
+    }
+
+    function guardarActividad(ts) {
+        ultimaLocal = ts;
+
+        try {
+            localStorage.setItem(CLAVE_ACTIVIDAD, String(ts));
+        } catch (e) { /* sin almacenamiento */ }
+    }
+
+    function avisarServidor(forzar = false) {
+        const ahora = Date.now();
+
+        if (!forzar && ahora - ultimoEnvioServidor < INTERVALO_SERVIDOR) {
+            return;
+        }
+
+        ultimoEnvioServidor = ahora;
+
+        window.fetch("/api/sesion/actividad", {
+            method: "POST",
+            credentials: "same-origin"
+        }).catch(() => {});
+    }
+
+    function registrarActividad() {
+        if (sesionCerrada || advertenciaVisible) return;
+
+        const ahora = Date.now();
+
+        // Limita las escrituras (mousemove se dispara muchas veces)
+        if (ahora - ultimaLocal < 1000) return;
+
+        guardarActividad(ahora);
+        avisarServidor();
+    }
     function crearModalInactividad() {
         if (document.getElementById("modalInactividad")) return;
 
@@ -48,66 +113,46 @@
 
         document.body.appendChild(modal);
 
-        document.getElementById("btnContinuarSesion").addEventListener("click", continuarSesion);
-        document.getElementById("btnCerrarSesionInactividad").addEventListener("click", () => {
-            cerrarSesion("manual");
-        });
+        document
+            .getElementById("btnContinuarSesion")
+            .addEventListener("click", continuarSesion);
+
+        document
+            .getElementById("btnCerrarSesionInactividad")
+            .addEventListener("click", () => cerrarSesion("manual"));
     }
 
-    function mostrarAdvertencia() {
-        if (sesionCerrada || advertenciaVisible) return;
-
-        advertenciaVisible = true;
+    function mostrarAdvertencia(restanteMs) {
         const modal = document.getElementById("modalInactividad");
         if (!modal) return;
 
+        advertenciaVisible = true;
         modal.style.display = "flex";
 
-        let segundosRestantes = Math.ceil(TIEMPO_ADVERTENCIA / 1000);
-        actualizarContador(segundosRestantes);
-
-        clearInterval(intervaloCuentaRegresiva);
-        intervaloCuentaRegresiva = setInterval(() => {
-            segundosRestantes--;
-            actualizarContador(segundosRestantes);
-
-            if (segundosRestantes <= 0) {
-                clearInterval(intervaloCuentaRegresiva);
-                cerrarSesion("inactividad");
-            }
-        }, 1000);
-    }
-
-    function actualizarContador(segundos) {
+        const segundos = Math.max(0, Math.ceil(restanteMs / 1000));
         const contador = document.getElementById("contadorInactividad");
-        if (!contador) return;
 
-        const min = Math.floor(segundos / 60);
-        const seg = segundos % 60;
-        contador.textContent = `${String(min).padStart(2, "0")}:${String(seg).padStart(2, "0")}`;
+        if (contador) {
+            const min = Math.floor(segundos / 60);
+            const seg = segundos % 60;
+
+            contador.textContent =
+                `${String(min).padStart(2, "0")}:${String(seg).padStart(2, "0")}`;
+        }
     }
 
     function ocultarAdvertencia() {
         advertenciaVisible = false;
-        clearInterval(intervaloCuentaRegresiva);
+
         const modal = document.getElementById("modalInactividad");
         if (modal) modal.style.display = "none";
     }
 
-    async function continuarSesion() {
+    function continuarSesion() {
         ocultarAdvertencia();
-        ultimaActividad = Date.now();
-
-        try {
-            await fetch("/api/sesion/actividad", {
-                method: "POST",
-                credentials: "same-origin"
-            });
-        } catch (error) {
-            console.error("Error al reportar actividad:", error);
-        }
+        guardarActividad(Date.now());
+        avisarServidor(true);
     }
-
     async function cerrarSesion(motivo) {
         if (sesionCerrada) return;
         sesionCerrada = true;
@@ -115,7 +160,7 @@
         ocultarAdvertencia();
 
         try {
-            await fetch("/api/logout", {
+            await fetchOriginal("/api/logout", {
                 method: "POST",
                 credentials: "same-origin"
             });
@@ -123,53 +168,93 @@
             console.error("Error al cerrar sesión en el servidor:", error);
         }
 
-        localStorage.removeItem("usuarioActivo");
+        try {
+            localStorage.removeItem("usuarioActivo");
+            localStorage.removeItem(CLAVE_ACTIVIDAD);
+            sessionStorage.clear();
+        } catch (e) { /* sin almacenamiento */ }
+
+        const ventana = window.top || window;
 
         if (motivo === "inactividad") {
-            alert("Tu sesión se ha cerrado automáticamente por inactividad.");
+            ventana.alert("Tu sesión se ha cerrado automáticamente por inactividad.");
+        } else if (motivo === "expirada") {
+            ventana.alert("Tu sesión ha expirado. Inicia sesión nuevamente.");
         }
 
-        window.location.href = PAGINA_LOGIN;
+        ventana.location.href = PAGINA_LOGIN;
     }
+    window.fetch = async function (...args) {
+        const respuesta = await fetchOriginal(...args);
 
-    function registrarActividad() {
-        if (sesionCerrada || advertenciaVisible) return;
+        try {
+            if (
+                respuesta.status === 401 &&
+                respuesta.headers.get("X-Sesion-Invalida") === "1" &&
+                !sesionCerrada
+            ) {
+                const peticion = args[0];
+                const url = typeof peticion === "string"
+                    ? peticion
+                    : (peticion && peticion.url) || "";
 
-        const ahora = Date.now();
-        ultimaActividad = ahora;
-
-        // Limitar las peticiones al servidor
-        if (ahora - ultimoEnvioServidor > INTERVALO_SERVIDOR) {
-            ultimoEnvioServidor = ahora;
-            fetch("/api/sesion/actividad", {
-                method: "POST",
-                credentials: "same-origin"
-            }).catch(() => {});
-        }
-    }
-
-    function iniciarVerificador() {
-        setInterval(() => {
-            if (sesionCerrada) return;
-
-            const transcurrido = Date.now() - ultimaActividad;
-            const limiteAdvertencia = TIEMPO_INACTIVIDAD - TIEMPO_ADVERTENCIA;
-
-            if (transcurrido >= TIEMPO_INACTIVIDAD) {
-                cerrarSesion("inactividad");
-            } else if (transcurrido >= limiteAdvertencia) {
-                mostrarAdvertencia();
+                if (!url.includes("/api/login") && !url.includes("/api/logout")) {
+                    cerrarSesion("expirada");
+                }
             }
-        }, INTERVALO_VERIFICACION);
+        } catch (e) { /* no interrumpir la petición original */ }
+
+        return respuesta;
+    };
+    function verificar() {
+        if (sesionCerrada) return;
+
+        const transcurrido = Date.now() - leerUltimaActividad();
+        const restante = TIEMPO_INACTIVIDAD - transcurrido;
+
+        if (restante <= 0) {
+            cerrarSesion("inactividad");
+        } else if (restante <= TIEMPO_ADVERTENCIA) {
+            mostrarAdvertencia(restante);
+        } else if (advertenciaVisible) {
+            // Hubo actividad en otra pestaña o ventana
+            ocultarAdvertencia();
+        }
+    }
+    function iniciar() {
+        // Cargar una página cuenta como actividad
+        guardarActividad(Date.now());
+        avisarServidor(true);
+
+        [
+            "mousemove", "mousedown", "keydown",
+            "scroll", "wheel", "touchstart", "click"
+        ].forEach(evento => {
+            document.addEventListener(evento, registrarActividad, {
+                passive: true,
+                capture: true
+            });
+        });
+        window.addEventListener("storage", evento => {
+            if (evento.key === "usuarioActivo" && !evento.newValue && !sesionCerrada) {
+                sesionCerrada = true;
+                (window.top || window).location.href = PAGINA_LOGIN;
+            }
+        });
+        if (esIframe) return;
+
+        crearModalInactividad();
+
+        setInterval(verificar, INTERVALO_VERIFICACION);
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) verificar();
+        });
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-        crearModalInactividad();
-        iniciarVerificador();
-
-        ["mousemove", "mousedown", "keydown", "scroll", "touchstart", "click"]
-            .forEach(evento => {
-                document.addEventListener(evento, registrarActividad, { passive: true });
-            });
-    });
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", iniciar);
+    } else {
+        iniciar();
+    }
 })();
