@@ -22,9 +22,10 @@ from selenium.webdriver.support import expected_conditions as EC
 from selenium.common.exceptions import (TimeoutException,
     NoSuchElementException,
     StaleElementReferenceException,
-    WebDriverException,
-)
+    WebDriverException,)
 from dotenv import load_dotenv
+import sys
+from selenium.webdriver.chrome.service import Service
 
 load_dotenv()
 
@@ -100,6 +101,8 @@ FORZAR_DESCARGA_CADA = 3600
 TIMEOUT_DESCARGA = int(
     os.getenv("SELENIUM_TIMEOUT_DESCARGA", "180")
 )
+# En .env: SELENIUM_VISIBLE=0 (oculto, por defecto) o 1 (visible, para depurar)
+VISIBLE = os.getenv("SELENIUM_VISIBLE", "0") == "1"
 TEMPORALES = (
     ".crdownload",
     ".tmp",
@@ -235,9 +238,21 @@ def ahora():
     return datetime.now().strftime(
         "%Y-%m-%d %H:%M:%S"
     )
+import sys
+from selenium.webdriver.chrome.service import Service
+
+# En .env: SELENIUM_VISIBLE=0 (oculto, por defecto) o 1 (para depurar)
+VISIBLE = os.getenv("SELENIUM_VISIBLE", "0") == "1"
+
+
 def crear_driver():
     opciones = Options()
-    opciones.add_argument("--headless=new")
+
+    if not VISIBLE:
+        opciones.add_argument("--headless=new")
+    else:
+        opciones.add_argument("--start-maximized")
+
     opciones.add_argument("--window-size=1920,1080")
     opciones.add_argument("--disable-gpu")
     opciones.add_argument("--no-first-run")
@@ -245,6 +260,22 @@ def crear_driver():
     opciones.add_argument("--disable-popup-blocking")
     opciones.add_argument("--ignore-certificate-errors")
     opciones.add_argument("--allow-running-insecure-content")
+
+    # Quita la barra "Chrome está siendo controlado por software automatizado"
+    # y la marca navigator.webdriver
+    opciones.add_argument("--disable-blink-features=AutomationControlled")
+    opciones.add_experimental_option(
+        "excludeSwitches", ["enable-logging", "enable-automation"]
+    )
+    opciones.add_experimental_option("useAutomationExtension", False)
+
+    # En headless el user-agent dice "HeadlessChrome"; se normaliza
+    opciones.add_argument(
+        "--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) "
+        "Chrome/124.0.0.0 Safari/537.36"
+    )
+
     prefs = {
         "download.default_directory": DOWNLOAD_DIR,
         "download.prompt_for_download": False,
@@ -254,24 +285,33 @@ def crear_driver():
         "profile.default_content_setting_values.automatic_downloads": 1,
     }
     opciones.add_experimental_option("prefs", prefs)
-    opciones.add_experimental_option(
-        "excludeSwitches",
-        ["enable-logging"]
-    )
+
+    # Evita que se abra la ventana negra de chromedriver en Windows
+    servicio = Service()
+    if sys.platform == "win32":
+        servicio.creation_flags = 0x08000000  # CREATE_NO_WINDOW
+
     try:
-        driver = webdriver.Chrome(
-            options=opciones
-        )
+        driver = webdriver.Chrome(service=servicio, options=opciones)
+
         driver.execute_cdp_cmd(
             "Browser.setDownloadBehavior",
             {
                 "behavior": "allow",
                 "downloadPath": DOWNLOAD_DIR,
-                "eventsEnabled": True
-            }
+                "eventsEnabled": True,
+            },
         )
+
+        # Oculta navigator.webdriver en cada página
+        driver.execute_cdp_cmd(
+            "Page.addScriptToEvaluateOnNewDocument",
+            {"source": "Object.defineProperty(navigator,'webdriver',{get:()=>undefined})"},
+        )
+
         driver.set_page_load_timeout(60)
         return driver
+
     except Exception as e:
         print("[ERROR] No se pudo iniciar Selenium.")
         print(e)

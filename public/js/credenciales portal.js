@@ -1,7 +1,3 @@
-/* =========================================================
-   CREDENCIALES DEL PORTAL TELMEX
-========================================================= */
-
 const API_CREDENCIALES = "/api/credenciales-portal";
 const API_USUARIO_ACTIVO = "/api/selenium/usuario-activo";
 const API_INICIAR_SELENIUM = "/api/selenium/iniciar";

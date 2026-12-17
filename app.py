@@ -4433,8 +4433,6 @@ def archivo_demasiado_grande(_e):
 MAPA_CACHE_SEG = 30
 _mapa_cache = {"t": 0.0, "datos": None}
 _mapa_lock = threading.Lock()
-
-
 def crear_tablas_mapa():
 
     conn = conectar_bd()
@@ -5527,8 +5525,31 @@ def archivos(nombre_archivo):
         app.static_folder,
         nombre_archivo
     )
+def ocultar_consola_y_guardar_log():
+    """
+    Si en .env pones OCULTAR_CONSOLA=1:
+      - Oculta la ventana de consola (Windows).
+      - Guarda todos los print() en sistema_log.txt para poder revisarlos.
+    """
+    if os.getenv("OCULTAR_CONSOLA", "0") != "1":
+        return
 
+    ruta_log = os.path.join(BASE_DIR, "sistema_log.txt")
+    archivo_log = open(ruta_log, "a", encoding="utf-8", buffering=1)
+    sys.stdout = archivo_log
+    sys.stderr = archivo_log
+
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            hwnd = ctypes.windll.kernel32.GetConsoleWindow()
+            if hwnd:
+                ctypes.windll.user32.ShowWindow(hwnd, 0)  # 0 = ocultar
+        except Exception:
+            pass
 if __name__ == "__main__":
+
+    ocultar_consola_y_guardar_log()
 
     print("\n" + "=" * 46)
     print("              SISTEMA TELMEX")
@@ -5567,7 +5588,7 @@ if __name__ == "__main__":
             )
 
     print(
-        "\n[SELENIUM] Sñe iniciará cuando el usuario "
+        "\n[SELENIUM] Se iniciará cuando el usuario "
         "guarde o ya tenga credenciales del portal."
     )
 

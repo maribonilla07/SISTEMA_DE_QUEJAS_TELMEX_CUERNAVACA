@@ -1,0 +1,215 @@
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+[QJ DASHBOARD] Tabla qj_dashboard verificada.
+[ESCALADAS B] Tabla escaladas_b verificada.
+[PISAPLEX] Tabla pisaplex_portal verificada.
+✓ Tablas del mapa (kmz_archivos, copes_mapa) verificadas.
+[PRESENCIA] Tabla de sesiones activas verificada.
+✓ Seed TABLAS QJ CUAUTLA completado.
+
+Rutas /api registradas:
+  /api/credenciales-portal ['POST']
+  /api/credenciales-portal/<int:id_usuario> ['GET']
+  /api/dtt-vol/distritos ['GET']
+  /api/dtt-vol/resumen ['GET']
+  /api/dtt-vol/sedes ['GET']
+  /api/dtt-vol/tabla-dinamica ['GET']
+  /api/dtt-vol/todos-copes ['GET']
+  /api/dtt-vol/volumen ['GET']
+  /api/escaladas-b ['GET']
+  /api/escaladas-b/columnas ['GET']
+  /api/escaladas-b/version ['GET']
+  /api/filtros ['GET']
+  /api/formato-layout ['GET']
+  /api/ftth ['GET']
+  /api/historial-descargas ['GET', 'POST']
+  /api/historial-descargas/archivo/<path:nombre_archivo> ['GET']
+  /api/informacion-portal ['GET']
+  /api/kmz ['GET']
+  /api/kmz ['POST']
+  /api/login ['POST']
+  /api/logout ['POST']
+  /api/mapa/copes ['GET']
+  /api/pisaplex ['GET']
+  /api/portal/version ['GET']
+  /api/qj-dashboard ['GET']
+  /api/quejas ['GET']
+  /api/quejas/columnas ['GET', 'POST']
+  /api/quejas/comentario ['POST']
+  /api/rep-qpendientes ['GET']
+  /api/rep-qpendientes/refrescar ['POST']
+  /api/reportes ['GET']
+  /api/resumen-b ['GET']
+  /api/selenium/credenciales-portal/<int:id_usuario> ['GET']
+  /api/selenium/forzar-actualizacion ['POST']
+  /api/selenium/iniciar ['POST']
+  /api/selenium/usuario-activo ['GET']
+  /api/sesion/actividad ['POST']
+  /api/tablas/<identificador> ['DELETE']
+  /api/tablas/<identificador>/columnas ['PUT']
+  /api/tablas/<identificador>/estilos ['PUT']
+  /api/tablas/<identificador>/guardar ['POST']
+  /api/tablas/<identificador>/nombre ['PUT']
+  /api/tablas/qj-cuautla ['GET']
+  /api/tablas/qj-cuautla/crear ['POST']
+  /api/tablas/qj-cuautla/sincronizar ['POST']
+  /api/usuarios ['GET']
+  /api/usuarios ['POST']
+  /api/usuarios/<int:id_usuario> ['PUT']
+  /api/usuarios/<int:id_usuario> ['DELETE']
+  /api/usuarios/en-linea ['GET']
+  /api/usuarios/presencia ['POST']
+
+[SELENIUM] Se iniciará cuando el usuario guarde o ya tenga credenciales del portal.
+
+Abre el sistema en:
+http://127.0.0.1:5000
+
+python-dotenv could not parse statement starting at line 23
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [16/Dec/2026 23:01:30] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:30] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:30] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /iniciar_sesion.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /css/iniciar_sesion.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:01:32] "GET /js/iniciar_sesion.js HTTP/1.1" 304 -
+[LOGIN] Usuario activo: jsrayo (ID: 4)
+127.0.0.1 - - [16/Dec/2026 23:01:34] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /menuprincipal.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /js/credenciales%20portal.js HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /js/usuario-sesion.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /css/menuprincipal.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /imagenes/campana-de-notificaacion.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /js/menuprincipal.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:35] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [16/Dec/2026 23:01:47] "GET /api/informacion-portal HTTP/1.1" 200 -
+python-dotenv could not parse statement starting at line 23
+
+==============================================
+       SISTEMA TELMEX - SELENIUM
+==============================================
+[SELENIUM] Hilo iniciado correctamente.
+
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+127.0.0.1 - - [16/Dec/2026 23:01:53] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:53] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /HISTORIAL%20DE%20DESCARGAS.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /css/HISTORIAL%20DE%20DESCARGAS.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /js/HISTORIAL%20DE%20DESCARGAS.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:01:57] "GET /api/historial-descargas HTTP/1.1" 200 -
+
+[INFO] Abriendo Portal Telmex...
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /HISTORIAL%20DE%20DESCARGAS.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /css/HISTORIAL%20DE%20DESCARGAS.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /js/HISTORIAL%20DE%20DESCARGAS.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:02:04] "GET /api/historial-descargas HTTP/1.1" 200 -
+
+[ERROR SELENIUM] Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  (Session info: chrome=159.0.8154.60)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff6ca334635]
+	(No symbol) [0x7ff6ca22f340]
+	(No symbol) [0x7ff6ca0b14fd]
+	(No symbol) [0x7ff6ca8bf53c]
+	(No symbol) [0x7ff6ca0a7eaa]
+	(No symbol) [0x7ff6ca631eff]
+	(No symbol) [0x7ff6ca6312e7]
+	(No symbol) [0x7ff6ca6313ab]
+	(No symbol) [0x7ff6ca0a552c]
+	(No symbol) [0x7ff6ca0a6492]
+	(No symbol) [0x7ff6ca0b2502]
+	(No symbol) [0x7ff6ca0e6ea4]
+	(No symbol) [0x7ff6ca0dce2a]
+	(No symbol) [0x7ff6ca0e5f81]
+	(No symbol) [0x7ff6ca0ca7ab]
+	(No symbol) [0x7ff6ca0cbb03]
+	(No symbol) [0x7ff6ca7e1f1f]
+	(No symbol) [0x7ff6ca7fe537]
+	(No symbol) [0x7ff6ca7f2930]
+	(No symbol) [0x7ff6ca463cfe]
+	(No symbol) [0x7ff6ca23fa53]
+	(No symbol) [0x7ff6ca23a714]
+	(No symbol) [0x7ff6ca23a89e]
+	(No symbol) [0x7ff6ca221a7c]
+	(No symbol) [0x7ffef638dda7]
+	(No symbol) [0x7ffef85d9c6c]
+
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /incidencias.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:02:06] "GET /css/incidencias.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:07] "GET /js/incidencias.js HTTP/1.1" 304 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [16/Dec/2026 23:02:19] "GET /api/informacion-portal HTTP/1.1" 200 -
+✓ Chrome cerrado.
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /FORMATOLAYOUT.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /css/FORMATOLAYOUT.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:02:29] "GET /js/FORMATOLAYOUT.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /FILTROS.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /js/FILTROS.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:17] "GET /css/FILTROS.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:21] "GET /api/filtros HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /FTTH.html HTTP/1.1" 200 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/css/FTTH.css HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/js/FTTH.js HTTP/1.1" 304 -
+127.0.0.1 - - [16/Dec/2026 23:03:36] "GET /api/formato-layout?_=1797483749393 HTTP/1.1" 200 -
