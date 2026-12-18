@@ -8,6 +8,7 @@ let columnasManuales = [];
 let cargandoDashboard = false;
 let ultimaFirma = null;
 
+
 const camposPortal = `
 dias
 garantia

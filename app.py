@@ -39,6 +39,8 @@ DB_CONFIG = {
     "dbname": os.getenv("DB_NAME", "telmex-sistema"),
     "user": os.getenv("DB_USER", "postgres"),
     "password": os.getenv("DB_PASSWORD", ""),
+    "connect_timeout": 5,
+    "options": "-c lock_timeout=10000",
 }
 
 DOWNLOAD_DIR = os.path.expanduser(
@@ -2473,7 +2475,6 @@ def iniciar_selenium_api():
         "ok": True,
         "mensaje": "Automatización iniciada correctamente."
     })
-def crear_tabla_qj_dashboard():
 
     """
     Crea la tabla independiente de QJ DASHBOARD.
@@ -2535,6 +2536,136 @@ def crear_tabla_qj_dashboard():
         conn.rollback()
         print("[ERROR QJ DASHBOARD] No se pudo crear la tabla:", e)
         traceback.print_exc()
+        return False
+
+    finally:
+        cerrar(conn, cur)
+def crear_tabla_qj_dashboard():
+
+    conn = conectar_bd()
+
+    if not conn:
+        print("[QJ DASHBOARD] No se pudo conectar para crear la tabla.")
+        return False
+
+    cur = None
+
+    try:
+        cur = conn.cursor()
+
+        # =====================================================
+        # 1. CREAR TABLA PRINCIPAL
+        # =====================================================
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS public.qj_dashboard (
+                id_dashboard BIGSERIAL PRIMARY KEY,
+                id_cope INTEGER NOT NULL
+                    REFERENCES public.cope(id_cope),
+                folio VARCHAR(150) NOT NULL,
+                datos_portal JSONB NOT NULL DEFAULT '{}'::jsonb,
+                fecha_importacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # =====================================================
+        # 2. VERIFICAR SI EXISTE EL ÍNDICE ÚNICO
+        # =====================================================
+        cur.execute("""
+            SELECT 1
+            FROM pg_indexes
+            WHERE schemaname = 'public'
+              AND indexname = 'uq_qj_dashboard_cope_folio'
+        """)
+
+        indice_existe = cur.fetchone() is not None
+
+        # =====================================================
+        # 3. ELIMINAR DUPLICADOS SOLO SI NO EXISTE EL ÍNDICE
+        # =====================================================
+        if not indice_existe:
+
+            print(
+                "[QJ DASHBOARD] Verificando duplicados "
+                "antes de crear el índice único."
+            )
+
+            cur.execute("""
+                DELETE FROM public.qj_dashboard a
+                USING public.qj_dashboard b
+                WHERE a.id_cope = b.id_cope
+                  AND a.folio = b.folio
+                  AND a.id_dashboard < b.id_dashboard
+            """)
+
+            cur.execute("""
+                CREATE UNIQUE INDEX uq_qj_dashboard_cope_folio
+                ON public.qj_dashboard (id_cope, folio)
+            """)
+
+            print("[QJ DASHBOARD] Índice único creado.")
+
+        # =====================================================
+        # 4. CREAR ÍNDICES SECUNDARIOS
+        # =====================================================
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_qj_dashboard_cope
+            ON public.qj_dashboard (id_cope)
+        """)
+
+        cur.execute("""
+            CREATE INDEX IF NOT EXISTS idx_qj_dashboard_datos
+            ON public.qj_dashboard USING GIN (datos_portal)
+        """)
+
+        # =====================================================
+        # 5. CREAR TABLA DE COLUMNAS
+        # =====================================================
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS public.qj_dashboard_columnas (
+                id_columna SERIAL PRIMARY KEY,
+                nombre VARCHAR(150) NOT NULL UNIQUE,
+                origen VARCHAR(150),
+                color VARCHAR(30) DEFAULT 'azul',
+                tipo VARCHAR(20) DEFAULT 'manual',
+                orden INTEGER DEFAULT 0,
+                fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+
+        # =====================================================
+        # 6. CREAR TABLA DE VALORES
+        # =====================================================
+        cur.execute("""
+            CREATE TABLE IF NOT EXISTS public.qj_dashboard_valores (
+                id_valor BIGSERIAL PRIMARY KEY,
+                id_dashboard BIGINT NOT NULL
+                    REFERENCES public.qj_dashboard(id_dashboard)
+                    ON DELETE CASCADE,
+                id_columna INTEGER NOT NULL
+                    REFERENCES public.qj_dashboard_columnas(id_columna)
+                    ON DELETE CASCADE,
+                valor TEXT,
+                fecha_actualizacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                UNIQUE (id_dashboard, id_columna)
+            )
+        """)
+
+        conn.commit()
+
+        print("[QJ DASHBOARD] Tablas verificadas correctamente.")
+
+        return True
+
+    except Exception as e:
+
+        if conn:
+            conn.rollback()
+
+        print(
+            f"[QJ DASHBOARD] Error al crear las tablas: {e}"
+        )
+
         return False
 
     finally:
@@ -2651,45 +2782,48 @@ def obtener_qj_dashboard():
 
             cur.execute("SELECT pg_advisory_xact_lock(7003)")
 
-            cur.execute(f"""
-                SELECT COUNT(*) AS total
-                FROM public."{TABLA_PORTAL}"
-            """)
+            cur.execute(f'SELECT COUNT(*) AS total FROM public."{TABLA_PORTAL}"')
             total_portal = cur.fetchone()["total"]
 
-            cur.execute("""
-                TRUNCATE TABLE public.qj_dashboard RESTART IDENTITY
-            """)
-
+            # Los COPES vienen de public.cope (por id_cope).
             cur.execute(f"""
-                INSERT INTO public.qj_dashboard (
-                    id_cope,
-                    folio,
-                    datos_portal,
-                    fecha_importacion,
-                    fecha_actualizacion
-                )
-                SELECT
+                INSERT INTO public.qj_dashboard
+                    (id_cope, folio, datos_portal,
+                    fecha_importacion, fecha_actualizacion)
+                SELECT DISTINCT ON (p.id_cope, NULLIF(BTRIM(p.folio::text), ''))
                     p.id_cope,
                     NULLIF(BTRIM(p.folio::text), ''),
                     to_jsonb(p),
                     CURRENT_TIMESTAMP,
                     CURRENT_TIMESTAMP
                 FROM public."{TABLA_PORTAL}" AS p
-                INNER JOIN public.cope AS c
-                    ON c.id_cope = p.id_cope
+                JOIN public.cope AS c ON c.id_cope = p.id_cope
+                WHERE NULLIF(BTRIM(p.folio::text), '') IS NOT NULL
+                ORDER BY p.id_cope,
+                NULLIF(BTRIM(p.folio::text), ''),
+                p.id_queja DESC
+                ON CONFLICT (id_cope, folio) DO UPDATE
+                SET datos_portal = EXCLUDED.datos_portal,
+                    fecha_actualizacion = CURRENT_TIMESTAMP
             """)
 
-            total = cur.rowcount
+            # Quita lo que ya no está en el portal
+            cur.execute(f"""
+                DELETE FROM public.qj_dashboard d
+                WHERE NOT EXISTS (
+                    SELECT 1 FROM public."{TABLA_PORTAL}" p
+                    WHERE p.id_cope = d.id_cope
+                    AND NULLIF(BTRIM(p.folio::text), '') = d.folio
+                )
+            """)
+
+            cur.execute("SELECT COUNT(*) AS total FROM public.qj_dashboard")
+            total = cur.fetchone()["total"]
             omitidos = max(total_portal - total, 0)
 
             if omitidos:
-                print(
-                    f"[QJ DASHBOARD] {omitidos} registro(s) del portal "
-                    "se omitieron porque su id_cope es NULL o no existe "
-                    "en la tabla cope."
-                )
-
+                print(f"[QJ DASHBOARD] {omitidos} registro(s) omitidos "
+                    "(sin id_cope válido, sin folio o folio repetido).")
         # Lectura relacionada con la tabla cope.
         cur.execute("""
             SELECT
@@ -2709,10 +2843,15 @@ def obtener_qj_dashboard():
         filas = cur.fetchall()
 
         registros = []
-
         for fila in filas:
 
-            datos = dict(fila["datos_portal"] or {})
+            datos = {
+                k: (v.strip() if isinstance(v, str) else v)
+                for k, v in (fila["datos_portal"] or {}).items()
+            }
+
+            for destino, origen in ALIAS_DASHBOARD.items():
+                datos.setdefault(destino, datos.get(origen))
 
             datos["id_dashboard"] = fila["id_dashboard"]
             datos["id_cope"] = fila["id_cope"]
@@ -2725,7 +2864,6 @@ def obtener_qj_dashboard():
             datos["fecha_actualizacion"] = a_json(fila["fecha_actualizacion"])
 
             registros.append(datos)
-
         conn.commit()
 
         if sincronizar:
@@ -2917,6 +3055,12 @@ FILTRAR_SOLO_ESCALADAS = False
 
 TABLA_PORTAL = "INFORMACION DEL PORTAL"
 
+ALIAS_DASHBOARD = {
+    "tipserv":      "tiposervicio",
+    "garantia":     "evaluagarantia",
+    "escalaciones": "escalacion",
+    "ctl":          "pisacentrotrabajo",
+}
 SQL_FUNCION_JSONB_CAMPO = r"""
     CREATE OR REPLACE FUNCTION public.jsonb_campo(datos jsonb, clave text)
     RETURNS text AS $$
@@ -5556,23 +5700,27 @@ if __name__ == "__main__":
     print("=" * 46 + "\n")
 
     verificar_configuracion()
-    preparar_estructura_portal()
-    crear_tabla_historial()
-    crear_tabla_credenciales_portal()
-    crear_tablas_qj_cuautla()
-    preparar_estructura_quejas()
-    crear_tabla_qj_dashboard()
-    crear_tabla_escaladas_b()
-    crear_tabla_pisaplex_portal()
-    crear_tablas_mapa()
-    crear_tabla_sesiones_activas()
 
-    try:
-        seed_tablas_qj()
-
-    except Exception as e:
-        print(f"[ERROR SEED QJ CUAUTLA] {e}")
-        traceback.print_exc()
+    # Solo crea/verifica tablas cuando INICIALIZAR_BD=1 en el .env
+    if os.getenv("INICIALIZAR_BD", "0") == "1":
+        preparar_estructura_portal()
+        crear_tabla_historial()
+        crear_tabla_credenciales_portal()
+        crear_tablas_qj_cuautla()
+        preparar_estructura_quejas()
+        crear_tabla_qj_dashboard()
+        crear_tabla_escaladas_b()
+        crear_tabla_pisaplex_portal()
+        crear_tablas_mapa()
+        crear_tabla_sesiones_activas()
+        crear_estructura_dtt_vol()
+        try:
+            seed_tablas_qj()
+        except Exception as e:
+            print(f"[ERROR SEED QJ CUAUTLA] {e}")
+            traceback.print_exc()
+    else:
+        print("[BD] Inicialización omitida (INICIALIZAR_BD=0).")
 
     print("\nRutas /api registradas:")
 
@@ -5580,7 +5728,6 @@ if __name__ == "__main__":
         app.url_map.iter_rules(),
         key=lambda r: r.rule
     ):
-
         if regla.rule.startswith("/api"):
             print(
                 f"  {regla.rule} "

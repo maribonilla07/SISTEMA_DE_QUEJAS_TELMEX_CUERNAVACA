@@ -213,3 +213,954 @@ Symbols not available. Dumping unresolved backtrace:
 127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/imagenes/telmex-logo.png HTTP/1.1" 304 -
 127.0.0.1 - - [16/Dec/2026 23:03:32] "GET /public/js/FTTH.js HTTP/1.1" 304 -
 127.0.0.1 - - [16/Dec/2026 23:03:36] "GET /api/formato-layout?_=1797483749393 HTTP/1.1" 200 -
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+[QJ DASHBOARD] Tabla qj_dashboard verificada.
+[ESCALADAS B] Tabla escaladas_b verificada.
+[PISAPLEX] Tabla pisaplex_portal verificada.
+✓ Tablas del mapa (kmz_archivos, copes_mapa) verificadas.
+[PRESENCIA] Tabla de sesiones activas verificada.
+✓ Seed TABLAS QJ CUAUTLA completado.
+
+Rutas /api registradas:
+  /api/credenciales-portal ['POST']
+  /api/credenciales-portal/<int:id_usuario> ['GET']
+  /api/dtt-vol/distritos ['GET']
+  /api/dtt-vol/resumen ['GET']
+  /api/dtt-vol/sedes ['GET']
+  /api/dtt-vol/tabla-dinamica ['GET']
+  /api/dtt-vol/todos-copes ['GET']
+  /api/dtt-vol/volumen ['GET']
+  /api/escaladas-b ['GET']
+  /api/escaladas-b/columnas ['GET']
+  /api/escaladas-b/version ['GET']
+  /api/filtros ['GET']
+  /api/formato-layout ['GET']
+  /api/ftth ['GET']
+  /api/historial-descargas ['GET', 'POST']
+  /api/historial-descargas/archivo/<path:nombre_archivo> ['GET']
+  /api/informacion-portal ['GET']
+  /api/kmz ['GET']
+  /api/kmz ['POST']
+  /api/login ['POST']
+  /api/logout ['POST']
+  /api/mapa/copes ['GET']
+  /api/pisaplex ['GET']
+  /api/portal/version ['GET']
+  /api/qj-dashboard ['GET']
+  /api/quejas ['GET']
+  /api/quejas/columnas ['GET', 'POST']
+  /api/quejas/comentario ['POST']
+  /api/rep-qpendientes ['GET']
+  /api/rep-qpendientes/refrescar ['POST']
+  /api/reportes ['GET']
+  /api/resumen-b ['GET']
+  /api/selenium/credenciales-portal/<int:id_usuario> ['GET']
+  /api/selenium/forzar-actualizacion ['POST']
+  /api/selenium/iniciar ['POST']
+  /api/selenium/usuario-activo ['GET']
+  /api/sesion/actividad ['POST']
+  /api/tablas/<identificador> ['DELETE']
+  /api/tablas/<identificador>/columnas ['PUT']
+  /api/tablas/<identificador>/estilos ['PUT']
+  /api/tablas/<identificador>/guardar ['POST']
+  /api/tablas/<identificador>/nombre ['PUT']
+  /api/tablas/qj-cuautla ['GET']
+  /api/tablas/qj-cuautla/crear ['POST']
+  /api/tablas/qj-cuautla/sincronizar ['POST']
+  /api/usuarios ['GET']
+  /api/usuarios ['POST']
+  /api/usuarios/<int:id_usuario> ['PUT']
+  /api/usuarios/<int:id_usuario> ['DELETE']
+  /api/usuarios/en-linea ['GET']
+  /api/usuarios/presencia ['POST']
+
+[SELENIUM] Se iniciará cuando el usuario guarde o ya tenga credenciales del portal.
+
+Abre el sistema en:
+http://127.0.0.1:5000
+
+python-dotenv could not parse statement starting at line 23
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [17/Dec/2026 15:47:55] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:47:55] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /iniciar_sesion.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /css/iniciar_sesion.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:47:56] "GET /js/iniciar_sesion.js HTTP/1.1" 304 -
+[LOGIN] Usuario activo: jsrayo (ID: 4)
+127.0.0.1 - - [17/Dec/2026 15:47:59] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:47:59] "GET /menuprincipal.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:47:59] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /css/menuprincipal.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /imagenes/campana-de-notificaacion.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /js/menuprincipal.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /js/credenciales%20portal.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /js/usuario-sesion.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:48:00] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [17/Dec/2026 15:48:08] "GET /api/informacion-portal HTTP/1.1" 200 -
+python-dotenv could not parse statement starting at line 23
+
+==============================================[SELENIUM] Hilo iniciado correctamente.
+
+127.0.0.1 - - [17/Dec/2026 15:48:10] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+       SISTEMA TELMEX - SELENIUM
+==============================================
+
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+127.0.0.1 - - [17/Dec/2026 15:48:10] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /informacion%20del%20portal.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:48:15] "GET /js/INFORMACION%20DEL%20PORTAL.js HTTP/1.1" 304 -
+
+[INFO] Abriendo Portal Telmex...
+
+[ERROR SELENIUM] Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  (Session info: chrome=159.0.8154.60)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff7c5f3e485]
+	(No symbol) [0x7ff7c5e3de40]
+	(No symbol) [0x7ff7c5cd156d]
+	(No symbol) [0x7ff7c64f3bac]
+	(No symbol) [0x7ff7c5cc7f1a]
+	(No symbol) [0x7ff7c622be3a]
+	(No symbol) [0x7ff7c622b222]
+	(No symbol) [0x7ff7c622b2ea]
+	(No symbol) [0x7ff7c5cc55e8]
+	(No symbol) [0x7ff7c5cc64f2]
+	(No symbol) [0x7ff7c5cd2582]
+	(No symbol) [0x7ff7c5d06864]
+	(No symbol) [0x7ff7c5cfcdda]
+	(No symbol) [0x7ff7c5d05941]
+	(No symbol) [0x7ff7c5cea7eb]
+	(No symbol) [0x7ff7c5cebb33]
+	(No symbol) [0x7ff7c6406a3f]
+	(No symbol) [0x7ff7c64272f7]
+	(No symbol) [0x7ff7c641b288]
+	(No symbol) [0x7ff7c6063a2e]
+	(No symbol) [0x7ff7c5e4e1a3]
+	(No symbol) [0x7ff7c5e48bd4]
+	(No symbol) [0x7ff7c5e48d5e]
+	(No symbol) [0x7ff7c5e30eec]
+	(No symbol) [0x7ffef638dda7]
+	(No symbol) [0x7ffef85d9c6c]
+
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [17/Dec/2026 15:48:27] "GET /api/informacion-portal HTTP/1.1" 200 -
+✓ Chrome cerrado.
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /BUSQUEDAS.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /css/BUSQUEDAS.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:49:44] "GET /js/BUSQUEDA.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:49:45] "GET /api/quejas?pagina=1&limite=50&buscar= HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:49:46] "GET /api/quejas/columnas HTTP/1.1" 200 -
+[ERROR QUEJAS] Columna inexistente: no existe la columna p.empresa
+LINE 8:                     CAST(p.empresa AS TEXT) ILIKE '%77731244...
+                                 ^
+
+127.0.0.1 - - [17/Dec/2026 15:50:39] "GET /api/quejas?pagina=1&limite=50&buscar=7773124469 HTTP/1.1" 500 -
+[ERROR QUEJAS] Columna inexistente: no existe la columna p.empresa
+LINE 8:                     CAST(p.empresa AS TEXT) ILIKE '%77731244...
+                                 ^
+
+127.0.0.1 - - [17/Dec/2026 15:50:40] "GET /api/quejas?pagina=1&limite=50&buscar=7773124469 HTTP/1.1" 500 -
+[ERROR QUEJAS] Columna inexistente: no existe la columna p.empresa
+LINE 8:                     CAST(p.empresa AS TEXT) ILIKE '%77731244...
+                                 ^
+
+127.0.0.1 - - [17/Dec/2026 15:50:41] "GET /api/quejas?pagina=1&limite=50&buscar=7773124469 HTTP/1.1" 500 -
+[ERROR QUEJAS] Columna inexistente: no existe la columna p.empresa
+LINE 8:                     CAST(p.empresa AS TEXT) ILIKE '%77731244...
+                                 ^
+
+127.0.0.1 - - [17/Dec/2026 15:50:56] "GET /api/quejas?pagina=1&limite=50&buscar=777312446 HTTP/1.1" 500 -
+127.0.0.1 - - [17/Dec/2026 15:50:57] "GET /api/quejas?pagina=1&limite=50&buscar= HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:50:58] "GET /api/quejas/columnas HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:04] "GET /api/quejas?pagina=2&limite=50&buscar= HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:04] "GET /api/quejas/columnas HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /tablas%20qj%20cuautla.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /css/tablas%20qj%20cuautla.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /js/tablas%20qj%20cuautla.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:09] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:10] "GET /api/tablas/qj-cuautla HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /REP%20QPENDIENTES.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /css/REP%20QPENDIENTES.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:19] "GET /js/REP%20QPENDIENTES.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:20] "GET /api/rep-qpendientes HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /DTTV%20VOL.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /css/DTT%20VOL.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:26] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:51:27] "GET /js/DTT%20VOL.js HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:30] "GET /api/dtt-vol/tabla-dinamica?cope=CUAUTLA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:30] "GET /api/dtt-vol/tabla-dinamica?cope=DIANA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:30] "GET /api/dtt-vol/tabla-dinamica?cope=JOJUTLA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:51:30] "GET /api/dtt-vol/tabla-dinamica?cope=ZEPEDA HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /QJ%20DASHBOARD.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /css/QJ%20DASHBOARD.css HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:52:10] "GET /js/QJ%20DASHBOARD.js HTTP/1.1" 200 -
+[QJ DASHBOARD] 1 registro(s) del portal se omitieron porque su id_cope es NULL o no existe en la tabla cope.
+[QJ DASHBOARD] Sincronizados 16498 de 16499 registros del portal.
+127.0.0.1 - - [17/Dec/2026 15:52:33] "GET /api/qj-dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:52:39] "GET /api/portal/version HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:58:59] "GET /RESUMEN%20B.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 15:59:00] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:59:00] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:59:00] "GET /css/RESUMEN%20B.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:59:00] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:59:00] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 15:59:01] "GET /js/RESUMEN%20B.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 15:59:09] "GET /api/resumen-b HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:03:32] "GET /PISABLEX.html HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /DASH%20QUEJAS.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /css/DASH%20QUEJAS.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /js/DASH%20QUEJAS.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:36] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:43] "GET /REPORTES.HTML HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:03:43] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:43] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:44] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:44] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 16:03:44] "GET /css/REPORTES.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:44] "GET /js/REPORTES.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:03:46] "GET /api/reportes HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /FTTH.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /public/imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /public/css/FTTH.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /public/imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /public/js/FTTH.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:15] "GET /public/imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /FILTROS.html HTTP/1.1" 200 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /css/FILTROS.css HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /js/FILTROS.js HTTP/1.1" 304 -
+127.0.0.1 - - [17/Dec/2026 16:04:18] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [17/Dec/2026 16:04:21] "GET /api/filtros HTTP/1.1" 200 -
+[SESION] Cerrada por inactividad.
+127.0.0.1 - - [17/Dec/2026 16:04:49] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:05:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:05:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:06:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:06:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:07:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:07:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:08:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:08:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:09:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:09:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:10:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:10:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:11:18] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:11:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:13:27] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:49:51] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:50:52] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:51:55] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:52:55] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:53:56] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:54:57] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:55:58] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:56:59] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:58:00] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 16:59:01] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:00:02] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:01:03] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:02:04] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:03:05] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:04:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:05:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:06:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:07:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:08:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:09:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:10:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:11:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:12:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:13:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:14:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:15:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:16:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:17:07] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:18:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:19:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:20:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:21:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:22:06] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:51:48] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:52:52] "GET /api/filtros HTTP/1.1" 401 -
+127.0.0.1 - - [17/Dec/2026 17:53:34] "GET /api/filtros HTTP/1.1" 401 -
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+[QJ DASHBOARD] Tablas verificadas.
+[ESCALADAS B] Tabla escaladas_b verificada.
+[PISAPLEX] Tabla pisaplex_portal verificada.
+✓ Tablas del mapa (kmz_archivos, copes_mapa) verificadas.
+[PRESENCIA] Tabla de sesiones activas verificada.
+✓ Seed TABLAS QJ CUAUTLA completado.
+
+Rutas /api registradas:
+  /api/credenciales-portal ['POST']
+  /api/credenciales-portal/<int:id_usuario> ['GET']
+  /api/dtt-vol/distritos ['GET']
+  /api/dtt-vol/resumen ['GET']
+  /api/dtt-vol/sedes ['GET']
+  /api/dtt-vol/tabla-dinamica ['GET']
+  /api/dtt-vol/todos-copes ['GET']
+  /api/dtt-vol/volumen ['GET']
+  /api/escaladas-b ['GET']
+  /api/escaladas-b/columnas ['GET']
+  /api/escaladas-b/version ['GET']
+  /api/filtros ['GET']
+  /api/formato-layout ['GET']
+  /api/ftth ['GET']
+  /api/historial-descargas ['GET', 'POST']
+  /api/historial-descargas/archivo/<path:nombre_archivo> ['GET']
+  /api/informacion-portal ['GET']
+  /api/kmz ['GET']
+  /api/kmz ['POST']
+  /api/login ['POST']
+  /api/logout ['POST']
+  /api/mapa/copes ['GET']
+  /api/pisaplex ['GET']
+  /api/portal/version ['GET']
+  /api/qj-dashboard ['GET']
+  /api/quejas ['GET']
+  /api/quejas/columnas ['GET', 'POST']
+  /api/quejas/comentario ['POST']
+  /api/rep-qpendientes ['GET']
+  /api/rep-qpendientes/refrescar ['POST']
+  /api/reportes ['GET']
+  /api/resumen-b ['GET']
+  /api/selenium/credenciales-portal/<int:id_usuario> ['GET']
+  /api/selenium/forzar-actualizacion ['POST']
+  /api/selenium/iniciar ['POST']
+  /api/selenium/usuario-activo ['GET']
+  /api/sesion/actividad ['POST']
+  /api/tablas/<identificador> ['DELETE']
+  /api/tablas/<identificador>/columnas ['PUT']
+  /api/tablas/<identificador>/estilos ['PUT']
+  /api/tablas/<identificador>/guardar ['POST']
+  /api/tablas/<identificador>/nombre ['PUT']
+  /api/tablas/qj-cuautla ['GET']
+  /api/tablas/qj-cuautla/crear ['POST']
+  /api/tablas/qj-cuautla/sincronizar ['POST']
+  /api/usuarios ['GET']
+  /api/usuarios ['POST']
+  /api/usuarios/<int:id_usuario> ['PUT']
+  /api/usuarios/<int:id_usuario> ['DELETE']
+  /api/usuarios/en-linea ['GET']
+  /api/usuarios/presencia ['POST']
+
+[SELENIUM] Se iniciará cuando el usuario guarde o ya tenga credenciales del portal.
+
+Abre el sistema en:
+http://127.0.0.1:5000
+
+python-dotenv could not parse statement starting at line 23
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [18/Dec/2026 06:04:29] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:29] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /iniciar_sesion.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /css/iniciar_sesion.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /js/iniciar_sesion.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:04:30] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+[LOGIN] Usuario activo: jsrayo (ID: 4)
+127.0.0.1 - - [18/Dec/2026 06:04:33] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /menuprincipal.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /css/menuprincipal.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /imagenes/campana-de-notificaacion.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /js/usuario-sesion.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /js/credenciales%20portal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /js/menuprincipal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:34] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [18/Dec/2026 06:04:47] "GET /api/informacion-portal HTTP/1.1" 200 -
+python-dotenv could not parse statement starting at line 23
+
+==============================================
+       SISTEMA TELMEX - SELENIUM
+==============================================
+
+[SELENIUM] Hilo iniciado correctamente.
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+127.0.0.1 - - [18/Dec/2026 06:04:52] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:04:52] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+
+[INFO] Abriendo Portal Telmex...
+
+[ERROR SELENIUM] Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  (Session info: chrome=159.0.8154.60)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff7a6b0e485]
+	(No symbol) [0x7ff7a6a0de40]
+	(No symbol) [0x7ff7a68a156d]
+	(No symbol) [0x7ff7a70c3bac]
+	(No symbol) [0x7ff7a6897f1a]
+	(No symbol) [0x7ff7a6dfbe3a]
+	(No symbol) [0x7ff7a6dfb222]
+	(No symbol) [0x7ff7a6dfb2ea]
+	(No symbol) [0x7ff7a68955e8]
+	(No symbol) [0x7ff7a68964f2]
+	(No symbol) [0x7ff7a68a2582]
+	(No symbol) [0x7ff7a68d6864]
+	(No symbol) [0x7ff7a68ccdda]
+	(No symbol) [0x7ff7a68d5941]
+	(No symbol) [0x7ff7a68ba7eb]
+	(No symbol) [0x7ff7a68bbb33]
+	(No symbol) [0x7ff7a6fd6a3f]
+	(No symbol) [0x7ff7a6ff72f7]
+	(No symbol) [0x7ff7a6feb288]
+	(No symbol) [0x7ff7a6c33a2e]
+	(No symbol) [0x7ff7a6a1e1a3]
+	(No symbol) [0x7ff7a6a18bd4]
+	(No symbol) [0x7ff7a6a18d5e]
+	(No symbol) [0x7ff7a6a00eec]
+	(No symbol) [0x7ffef638dda7]
+	(No symbol) [0x7ffef85d9c6c]
+
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /DASH%20QUEJAS.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /js/DASH%20QUEJAS.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:05:05] "GET /css/DASH%20QUEJAS.css HTTP/1.1" 304 -
+✓ Chrome cerrado.
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [18/Dec/2026 06:05:16] "GET /api/informacion-portal HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:01] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+
+==============================================
+       SISTEMA TELMEX - SELENIUM
+==============================================
+
+[SELENIUM] Hilo iniciado correctamente.
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+127.0.0.1 - - [18/Dec/2026 06:06:01] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:06:01] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+
+[INFO] Abriendo Portal Telmex...
+
+[ERROR SELENIUM] Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  (Session info: chrome=159.0.8154.60)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff7a6b0e485]
+	(No symbol) [0x7ff7a6a0de40]
+	(No symbol) [0x7ff7a68a156d]
+	(No symbol) [0x7ff7a70c3bac]
+	(No symbol) [0x7ff7a6897f1a]
+	(No symbol) [0x7ff7a6dfbe3a]
+	(No symbol) [0x7ff7a6dfb222]
+	(No symbol) [0x7ff7a6dfb2ea]
+	(No symbol) [0x7ff7a68955e8]
+	(No symbol) [0x7ff7a68964f2]
+	(No symbol) [0x7ff7a68a2582]
+	(No symbol) [0x7ff7a68d6864]
+	(No symbol) [0x7ff7a68ccdda]
+	(No symbol) [0x7ff7a68d5941]
+	(No symbol) [0x7ff7a68ba7eb]
+	(No symbol) [0x7ff7a68bbb33]
+	(No symbol) [0x7ff7a6fd6a3f]
+	(No symbol) [0x7ff7a6ff72f7]
+	(No symbol) [0x7ff7a6feb288]
+	(No symbol) [0x7ff7a6c33a2e]
+	(No symbol) [0x7ff7a6a1e1a3]
+	(No symbol) [0x7ff7a6a18bd4]
+	(No symbol) [0x7ff7a6a18d5e]
+	(No symbol) [0x7ff7a6a00eec]
+	(No symbol) [0x7ffef638dda7]
+	(No symbol) [0x7ffef85d9c6c]
+
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [18/Dec/2026 06:06:11] "GET /api/informacion-portal HTTP/1.1" 200 -
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+[QJ DASHBOARD] Tablas verificadas.
+[ESCALADAS B] Tabla escaladas_b verificada.
+[PISAPLEX] Tabla pisaplex_portal verificada.
+✓ Tablas del mapa (kmz_archivos, copes_mapa) verificadas.
+[PRESENCIA] Tabla de sesiones activas verificada.
+✓ Seed TABLAS QJ CUAUTLA completado.
+
+Rutas /api registradas:
+  /api/credenciales-portal ['POST']
+  /api/credenciales-portal/<int:id_usuario> ['GET']
+  /api/dtt-vol/distritos ['GET']
+  /api/dtt-vol/resumen ['GET']
+  /api/dtt-vol/sedes ['GET']
+  /api/dtt-vol/tabla-dinamica ['GET']
+  /api/dtt-vol/todos-copes ['GET']
+  /api/dtt-vol/volumen ['GET']
+  /api/escaladas-b ['GET']
+  /api/escaladas-b/columnas ['GET']
+  /api/escaladas-b/version ['GET']
+  /api/filtros ['GET']
+  /api/formato-layout ['GET']
+  /api/ftth ['GET']
+  /api/historial-descargas ['GET', 'POST']
+  /api/historial-descargas/archivo/<path:nombre_archivo> ['GET']
+  /api/informacion-portal ['GET']
+  /api/kmz ['GET']
+  /api/kmz ['POST']
+  /api/login ['POST']
+  /api/logout ['POST']
+  /api/mapa/copes ['GET']
+  /api/pisaplex ['GET']
+  /api/portal/version ['GET']
+  /api/qj-dashboard ['GET']
+  /api/quejas ['GET']
+  /api/quejas/columnas ['GET', 'POST']
+  /api/quejas/comentario ['POST']
+  /api/rep-qpendientes ['GET']
+  /api/rep-qpendientes/refrescar ['POST']
+  /api/reportes ['GET']
+  /api/resumen-b ['GET']
+  /api/selenium/credenciales-portal/<int:id_usuario> ['GET']
+  /api/selenium/forzar-actualizacion ['POST']
+  /api/selenium/iniciar ['POST']
+  /api/selenium/usuario-activo ['GET']
+  /api/sesion/actividad ['POST']
+  /api/tablas/<identificador> ['DELETE']
+  /api/tablas/<identificador>/columnas ['PUT']
+  /api/tablas/<identificador>/estilos ['PUT']
+  /api/tablas/<identificador>/guardar ['POST']
+  /api/tablas/<identificador>/nombre ['PUT']
+  /api/tablas/qj-cuautla ['GET']
+  /api/tablas/qj-cuautla/crear ['POST']
+  /api/tablas/qj-cuautla/sincronizar ['POST']
+  /api/usuarios ['GET']
+  /api/usuarios ['POST']
+  /api/usuarios/<int:id_usuario> ['PUT']
+  /api/usuarios/<int:id_usuario> ['DELETE']
+  /api/usuarios/en-linea ['GET']
+  /api/usuarios/presencia ['POST']
+
+[SELENIUM] Se iniciará cuando el usuario guarde o ya tenga credenciales del portal.
+
+Abre el sistema en:
+http://127.0.0.1:5000
+
+python-dotenv could not parse statement starting at line 23
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [18/Dec/2026 06:07:08] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:08] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /iniciar_sesion.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /css/iniciar_sesion.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:07:11] "GET /js/iniciar_sesion.js HTTP/1.1" 304 -
+[LOGIN] Usuario activo: jsrayo (ID: 4)
+127.0.0.1 - - [18/Dec/2026 06:07:13] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /menuprincipal.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /css/menuprincipal.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /imagenes/campana-de-notificaacion.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /js/credenciales%20portal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /js/menuprincipal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /js/usuario-sesion.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:07:13] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:14] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [18/Dec/2026 06:07:26] "GET /api/informacion-portal HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /QJ%20DASHBOARD.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /css/QJ%20DASHBOARD.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /js/QJ%20DASHBOARD.js HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:27] "GET /js/inactividad.js HTTP/1.1" 404 -
+python-dotenv could not parse statement starting at line 23
+
+==============================================
+       SISTEMA TELMEX - SELENIUM
+==============================================
+
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+[SELENIUM] Hilo iniciado correctamente.
+127.0.0.1 - - [18/Dec/2026 06:07:29] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:07:29] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+
+[INFO] Abriendo Portal Telmex...
+
+[ERROR SELENIUM] Message: unknown error: net::ERR_NAME_NOT_RESOLVED
+  (Session info: chrome=159.0.8154.60)
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff7a6b0e485]
+	(No symbol) [0x7ff7a6a0de40]
+	(No symbol) [0x7ff7a68a156d]
+	(No symbol) [0x7ff7a70c3bac]
+	(No symbol) [0x7ff7a6897f1a]
+	(No symbol) [0x7ff7a6dfbe3a]
+	(No symbol) [0x7ff7a6dfb222]
+	(No symbol) [0x7ff7a6dfb2ea]
+	(No symbol) [0x7ff7a68955e8]
+	(No symbol) [0x7ff7a68964f2]
+	(No symbol) [0x7ff7a68a2582]
+	(No symbol) [0x7ff7a68d6864]
+	(No symbol) [0x7ff7a68ccdda]
+	(No symbol) [0x7ff7a68d5941]
+	(No symbol) [0x7ff7a68ba7eb]
+	(No symbol) [0x7ff7a68bbb33]
+	(No symbol) [0x7ff7a6fd6a3f]
+	(No symbol) [0x7ff7a6ff72f7]
+	(No symbol) [0x7ff7a6feb288]
+	(No symbol) [0x7ff7a6c33a2e]
+	(No symbol) [0x7ff7a6a1e1a3]
+	(No symbol) [0x7ff7a6a18bd4]
+	(No symbol) [0x7ff7a6a18d5e]
+	(No symbol) [0x7ff7a6a00eec]
+	(No symbol) [0x7ffef638dda7]
+	(No symbol) [0x7ffef85d9c6c]
+
+✓ Chrome cerrado.
+[QJ DASHBOARD] 1 registro(s) omitidos (sin id_cope válido, sin folio o folio repetido).
+[QJ DASHBOARD] Sincronizados 16498 de 16499 registros del portal.
+127.0.0.1 - - [18/Dec/2026 06:07:58] "GET /api/qj-dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:08:18] "GET /api/portal/version HTTP/1.1" 200 -
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+[QJ DASHBOARD] Tablas verificadas.
+[ESCALADAS B] Tabla escaladas_b verificada.
+[PISAPLEX] Tabla pisaplex_portal verificada.
+✓ Tablas del mapa (kmz_archivos, copes_mapa) verificadas.
+[PRESENCIA] Tabla de sesiones activas verificada.
+✓ Seed TABLAS QJ CUAUTLA completado.
+
+Rutas /api registradas:
+  /api/credenciales-portal ['POST']
+  /api/credenciales-portal/<int:id_usuario> ['GET']
+  /api/dtt-vol/distritos ['GET']
+  /api/dtt-vol/resumen ['GET']
+  /api/dtt-vol/sedes ['GET']
+  /api/dtt-vol/tabla-dinamica ['GET']
+  /api/dtt-vol/todos-copes ['GET']
+  /api/dtt-vol/volumen ['GET']
+  /api/escaladas-b ['GET']
+  /api/escaladas-b/columnas ['GET']
+  /api/escaladas-b/version ['GET']
+  /api/filtros ['GET']
+  /api/formato-layout ['GET']
+  /api/ftth ['GET']
+  /api/historial-descargas ['GET', 'POST']
+  /api/historial-descargas/archivo/<path:nombre_archivo> ['GET']
+  /api/informacion-portal ['GET']
+  /api/kmz ['GET']
+  /api/kmz ['POST']
+  /api/login ['POST']
+  /api/logout ['POST']
+  /api/mapa/copes ['GET']
+  /api/pisaplex ['GET']
+  /api/portal/version ['GET']
+  /api/qj-dashboard ['GET']
+  /api/quejas ['GET']
+  /api/quejas/columnas ['GET', 'POST']
+  /api/quejas/comentario ['POST']
+  /api/rep-qpendientes ['GET']
+  /api/rep-qpendientes/refrescar ['POST']
+  /api/reportes ['GET']
+  /api/resumen-b ['GET']
+  /api/selenium/credenciales-portal/<int:id_usuario> ['GET']
+  /api/selenium/forzar-actualizacion ['POST']
+  /api/selenium/iniciar ['POST']
+  /api/selenium/usuario-activo ['GET']
+  /api/sesion/actividad ['POST']
+  /api/tablas/<identificador> ['DELETE']
+  /api/tablas/<identificador>/columnas ['PUT']
+  /api/tablas/<identificador>/estilos ['PUT']
+  /api/tablas/<identificador>/guardar ['POST']
+  /api/tablas/<identificador>/nombre ['PUT']
+  /api/tablas/qj-cuautla ['GET']
+  /api/tablas/qj-cuautla/crear ['POST']
+  /api/tablas/qj-cuautla/sincronizar ['POST']
+  /api/usuarios ['GET']
+  /api/usuarios ['POST']
+  /api/usuarios/<int:id_usuario> ['PUT']
+  /api/usuarios/<int:id_usuario> ['DELETE']
+  /api/usuarios/en-linea ['GET']
+  /api/usuarios/presencia ['POST']
+
+[SELENIUM] Se iniciará cuando el usuario guarde o ya tenga credenciales del portal.
+
+Abre el sistema en:
+http://127.0.0.1:5000
+
+python-dotenv could not parse statement starting at line 23
+ * Serving Flask app 'app'
+ * Debug mode: off
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [18/Dec/2026 06:13:08] "GET / HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:08] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /iniciar_sesion.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /css/iniciar_sesion.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:13:09] "GET /js/iniciar_sesion.js HTTP/1.1" 304 -
+[LOGIN] Usuario activo: jsrayo (ID: 4)
+127.0.0.1 - - [18/Dec/2026 06:13:12] "POST /api/login HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /menuprincipal.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /css/menuprincipal.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /js/credenciales%20portal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /js/menuprincipal.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /imagenes/campana-de-notificaacion.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /js/usuario-sesion.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:13] "GET /api/credenciales-portal/4 HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:18] "GET /QJ%20DASHBOARD.html HTTP/1.1" 200 -
+127.0.0.1 - - [18/Dec/2026 06:13:18] "GET /js/inactividad.js HTTP/1.1" 404 -
+127.0.0.1 - - [18/Dec/2026 06:13:18] "GET /imagenes/usuario-logo.avif HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:18] "GET /imagenes/telmex-logo.png HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:18] "GET /css/QJ%20DASHBOARD.css HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:19] "GET /js/QJ%20DASHBOARD.js HTTP/1.1" 304 -
+127.0.0.1 - - [18/Dec/2026 06:13:19] "GET /imagenes/busqueda.jpg HTTP/1.1" 304 -
+[INFORMACION PORTAL] Se consultaron 16499 registros.
+127.0.0.1 - - [18/Dec/2026 06:13:27] "GET /api/informacion-portal HTTP/1.1" 200 -
+python-dotenv could not parse statement starting at line 23
+
+==============================================[SELENIUM] Hilo iniciado correctamente.
+
+127.0.0.1 - - [18/Dec/2026 06:13:30] "POST /api/selenium/iniciar HTTP/1.1" 200 -
+       SISTEMA TELMEX - SELENIUM
+==============================================
+
+ ESPERANDO INICIO DE SESIÓN
+Selenium está esperando que un usuario inicie sesión en el sistema web.
+==============================================
+
+127.0.0.1 - - [18/Dec/2026 06:13:30] "GET /api/selenium/usuario-activo HTTP/1.1" 200 -
+
+✓ Usuario detectado.
+✓ ID usuario: 4
+✓ Usuario: jsrayo
+✓ Nombre: jesus
+✓ Rol: administrador
+✓ Se utilizará el acceso directo al Portal Telmex.
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
+
+==============================================
+              SISTEMA TELMEX
+==============================================
+
+
+==============================================
+ CONFIGURACIÓN DEL SISTEMA
+==============================================
+✓ Configuración de PostgreSQL detectada.
+==============================================
+
+✓ Estructura de usuarios y portal verificada correctamente.
+✓ Tabla historial_descargas verificada.
+✓ Tabla credenciales_portal verificada.
+✓ Estructura de TABLAS QJ CUAUTLA verificada.
+✓ Estructura de quejas verificada.
